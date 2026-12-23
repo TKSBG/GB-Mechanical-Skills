@@ -1,0 +1,1247 @@
+{
+  "release": false,
+  "units_code": 4,
+  "entities": {
+    "LWPOLYLINE": 16,
+    "LINE": 172,
+    "TEXT": 31,
+    "CIRCLE": 5,
+    "SOLID": 8,
+    "DIMENSION": 13
+  },
+  "summary": {
+    "dimensions": 13,
+    "controls": 20,
+    "texts": 31,
+    "center_candidates": 3,
+    "cut_candidates": 2,
+    "hatch_candidates": 120,
+    "issues": 0,
+    "warnings": 0
+  },
+  "issues": [],
+  "warnings": [],
+  "layers": [
+    {
+      "name": "0",
+      "count": 0,
+      "visible": true,
+      "plot": true,
+      "linetype": "Continuous"
+    },
+    {
+      "name": "Defpoints",
+      "count": 0,
+      "visible": true,
+      "plot": false,
+      "linetype": "Continuous"
+    },
+    {
+      "name": "VISIBLE",
+      "count": 30,
+      "visible": true,
+      "plot": true,
+      "linetype": "Continuous"
+    },
+    {
+      "name": "HIDDEN",
+      "count": 0,
+      "visible": true,
+      "plot": true,
+      "linetype": "Continuous"
+    },
+    {
+      "name": "AXIS",
+      "count": 3,
+      "visible": true,
+      "plot": true,
+      "linetype": "Continuous"
+    },
+    {
+      "name": "CUT",
+      "count": 4,
+      "visible": true,
+      "plot": true,
+      "linetype": "Continuous"
+    },
+    {
+      "name": "SECTION",
+      "count": 120,
+      "visible": true,
+      "plot": true,
+      "linetype": "Continuous"
+    },
+    {
+      "name": "DIM",
+      "count": 13,
+      "visible": true,
+      "plot": true,
+      "linetype": "Continuous"
+    },
+    {
+      "name": "SYMBOL",
+      "count": 43,
+      "visible": true,
+      "plot": true,
+      "linetype": "Continuous"
+    },
+    {
+      "name": "NOTES",
+      "count": 24,
+      "visible": true,
+      "plot": true,
+      "linetype": "Continuous"
+    },
+    {
+      "name": "FRAME",
+      "count": 8,
+      "visible": true,
+      "plot": true,
+      "linetype": "Continuous"
+    }
+  ],
+  "dimensions": [
+    {
+      "handle": "F3",
+      "id": "C02",
+      "dimtype": 0,
+      "template": "<>±0.05",
+      "block": "*D1",
+      "display": [
+        "40±0.05"
+      ],
+      "raw": 40.0,
+      "factor": 1.0,
+      "measured": 40.0,
+      "points": [
+        [
+          69.0,
+          179.0
+        ],
+        [
+          109.0,
+          187.0
+        ]
+      ]
+    },
+    {
+      "handle": "FD",
+      "id": "C03",
+      "dimtype": 0,
+      "template": "<>±0.05",
+      "block": "*D2",
+      "display": [
+        "86±0.05"
+      ],
+      "raw": 86.0,
+      "factor": 1.0,
+      "measured": 86.0,
+      "points": [
+        [
+          69.0,
+          179.0
+        ],
+        [
+          155.0,
+          198.0
+        ]
+      ]
+    },
+    {
+      "handle": "107",
+      "id": "C04",
+      "dimtype": 0,
+      "template": "<>±0.05",
+      "block": "*D3",
+      "display": [
+        "24±0.05"
+      ],
+      "raw": 24.0,
+      "factor": 1.0,
+      "measured": 24.0,
+      "points": [
+        [
+          155.0,
+          198.0
+        ],
+        [
+          179.0,
+          198.0
+        ]
+      ]
+    },
+    {
+      "handle": "111",
+      "id": "C05",
+      "dimtype": 0,
+      "template": "<>±0.05",
+      "block": "*D4",
+      "display": [
+        "35±0.05"
+      ],
+      "raw": 35.0,
+      "factor": 1.0,
+      "measured": 35.0,
+      "points": [
+        [
+          240.0,
+          180.0
+        ],
+        [
+          275.0,
+          180.0
+        ]
+      ]
+    },
+    {
+      "handle": "11B",
+      "id": "C06",
+      "dimtype": 0,
+      "template": "<>±0.05",
+      "block": "*D5",
+      "display": [
+        "7±0.05"
+      ],
+      "raw": 7.0,
+      "factor": 1.0,
+      "measured": 7.0,
+      "points": [
+        [
+          233.0,
+          185.0
+        ],
+        [
+          240.0,
+          180.0
+        ]
+      ]
+    },
+    {
+      "handle": "125",
+      "id": "C01",
+      "dimtype": 0,
+      "template": "<>±0.10",
+      "block": "*D6",
+      "display": [
+        "206±0.10"
+      ],
+      "raw": 206.0,
+      "factor": 1.0,
+      "measured": 206.0,
+      "points": [
+        [
+          69.0,
+          179.0
+        ],
+        [
+          275.0,
+          180.0
+        ]
+      ]
+    },
+    {
+      "handle": "12F",
+      "id": "D01",
+      "dimtype": 0,
+      "template": "Ø<> 0/−0.02",
+      "block": "*D7",
+      "display": [
+        "Ø48",
+        "0",
+        "−0.02"
+      ],
+      "raw": 48.0,
+      "factor": 1.0,
+      "measured": 48.0,
+      "points": [
+        [
+          69.0,
+          131.0
+        ],
+        [
+          69.0,
+          179.0
+        ]
+      ]
+    },
+    {
+      "handle": "13B",
+      "id": "C07",
+      "dimtype": 0,
+      "template": "Ø<> +0.02/0",
+      "block": "*D8",
+      "display": [
+        "Ø24",
+        "+0.02",
+        "0"
+      ],
+      "raw": 24.0,
+      "factor": 1.0,
+      "measured": 24.0,
+      "points": [
+        [
+          69.0,
+          143.0
+        ],
+        [
+          69.0,
+          167.0
+        ]
+      ]
+    },
+    {
+      "handle": "147",
+      "id": "D06",
+      "dimtype": 0,
+      "template": "Ø<> 0/−0.02",
+      "block": "*D9",
+      "display": [
+        "Ø50",
+        "0",
+        "−0.02"
+      ],
+      "raw": 50.0,
+      "factor": 1.0,
+      "measured": 50.0,
+      "points": [
+        [
+          275.0,
+          130.0
+        ],
+        [
+          275.0,
+          180.0
+        ]
+      ]
+    },
+    {
+      "handle": "153",
+      "id": "D03",
+      "dimtype": 0,
+      "template": "Ø<>",
+      "block": "*D10",
+      "display": [
+        "Ø86"
+      ],
+      "raw": 86.0,
+      "factor": 1.0,
+      "measured": 86.0,
+      "points": [
+        [
+          340.0,
+          112.0
+        ],
+        [
+          340.0,
+          198.0
+        ]
+      ]
+    },
+    {
+      "handle": "15D",
+      "id": "D04",
+      "dimtype": 0,
+      "template": "Ø<>",
+      "block": "*D11",
+      "display": [
+        "Ø60"
+      ],
+      "raw": 60.0,
+      "factor": 1.0,
+      "measured": 60.0,
+      "points": [
+        [
+          188.0,
+          125.0
+        ],
+        [
+          188.0,
+          185.0
+        ]
+      ]
+    },
+    {
+      "handle": "164",
+      "id": "D05",
+      "dimtype": 0,
+      "template": "Ø<>",
+      "block": "*D12",
+      "display": [
+        "Ø44"
+      ],
+      "raw": 44.0,
+      "factor": 1.0,
+      "measured": 44.0,
+      "points": [
+        [
+          236.5,
+          133.0
+        ],
+        [
+          236.5,
+          177.0
+        ]
+      ]
+    },
+    {
+      "handle": "16B",
+      "id": "D02",
+      "dimtype": 0,
+      "template": "Ø<>",
+      "block": "*D13",
+      "display": [
+        "Ø64"
+      ],
+      "raw": 64.0,
+      "factor": 1.0,
+      "measured": 64.0,
+      "points": [
+        [
+          340.0,
+          123.0
+        ],
+        [
+          340.0,
+          187.0
+        ]
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "handle": "49",
+      "id": "",
+      "layer": "NOTES",
+      "kind": "TEXT",
+      "text": "GB Mechanical Skills"
+    },
+    {
+      "handle": "4A",
+      "id": "",
+      "layer": "NOTES",
+      "kind": "TEXT",
+      "text": "第一角画法    单位 mm"
+    },
+    {
+      "handle": "4B",
+      "id": "",
+      "layer": "NOTES",
+      "kind": "TEXT",
+      "text": "教学草图   禁止加工"
+    },
+    {
+      "handle": "4C",
+      "id": "",
+      "layer": "NOTES",
+      "kind": "TEXT",
+      "text": "材料 / MATERIAL"
+    },
+    {
+      "handle": "4D",
+      "id": "",
+      "layer": "NOTES",
+      "kind": "TEXT",
+      "text": "45 钢"
+    },
+    {
+      "handle": "4E",
+      "id": "",
+      "layer": "NOTES",
+      "kind": "TEXT",
+      "text": "A3"
+    },
+    {
+      "handle": "4F",
+      "id": "",
+      "layer": "NOTES",
+      "kind": "TEXT",
+      "text": "1:1"
+    },
+    {
+      "handle": "50",
+      "id": "",
+      "layer": "NOTES",
+      "kind": "TEXT",
+      "text": "STEP   /   投影复核"
+    },
+    {
+      "handle": "51",
+      "id": "",
+      "layer": "NOTES",
+      "kind": "TEXT",
+      "text": "空心阶梯轴"
+    },
+    {
+      "handle": "52",
+      "id": "",
+      "layer": "NOTES",
+      "kind": "TEXT",
+      "text": "DS-002   /   B"
+    },
+    {
+      "handle": "EC",
+      "id": "",
+      "layer": "NOTES",
+      "kind": "TEXT",
+      "text": "B–B"
+    },
+    {
+      "handle": "EF",
+      "id": "",
+      "layer": "NOTES",
+      "kind": "TEXT",
+      "text": "B"
+    },
+    {
+      "handle": "F2",
+      "id": "",
+      "layer": "NOTES",
+      "kind": "TEXT",
+      "text": "B"
+    },
+    {
+      "handle": "179",
+      "id": "C08",
+      "layer": "SYMBOL",
+      "kind": "TEXT",
+      "text": "0.01"
+    },
+    {
+      "handle": "17D",
+      "id": "C08",
+      "layer": "SYMBOL",
+      "kind": "TEXT",
+      "text": "A"
+    },
+    {
+      "handle": "185",
+      "id": "C09",
+      "layer": "SYMBOL",
+      "kind": "TEXT",
+      "text": "0.02"
+    },
+    {
+      "handle": "186",
+      "id": "C09",
+      "layer": "SYMBOL",
+      "kind": "TEXT",
+      "text": "A"
+    },
+    {
+      "handle": "18E",
+      "id": "C10",
+      "layer": "SYMBOL",
+      "kind": "TEXT",
+      "text": "0.02"
+    },
+    {
+      "handle": "18F",
+      "id": "C10",
+      "layer": "SYMBOL",
+      "kind": "TEXT",
+      "text": "A"
+    },
+    {
+      "handle": "192",
+      "id": "C12",
+      "layer": "SYMBOL",
+      "kind": "TEXT",
+      "text": "Ra 1.6"
+    },
+    {
+      "handle": "195",
+      "id": "C13",
+      "layer": "SYMBOL",
+      "kind": "TEXT",
+      "text": "Ra 1.6"
+    },
+    {
+      "handle": "198",
+      "id": "C11",
+      "layer": "SYMBOL",
+      "kind": "TEXT",
+      "text": "Ra 1.6"
+    },
+    {
+      "handle": "19B",
+      "id": "C14",
+      "layer": "SYMBOL",
+      "kind": "TEXT",
+      "text": "Ra 3.2"
+    },
+    {
+      "handle": "19C",
+      "id": "C14",
+      "layer": "NOTES",
+      "kind": "TEXT",
+      "text": "("
+    },
+    {
+      "handle": "19E",
+      "id": "C14",
+      "layer": "NOTES",
+      "kind": "TEXT",
+      "text": ")"
+    },
+    {
+      "handle": "19F",
+      "id": "",
+      "layer": "NOTES",
+      "kind": "TEXT",
+      "text": "技术要求"
+    },
+    {
+      "handle": "1A0",
+      "id": "",
+      "layer": "NOTES",
+      "kind": "TEXT",
+      "text": "1    未注线性尺寸公差 ±0.10，未注角度公差 ±0.5°。"
+    },
+    {
+      "handle": "1A1",
+      "id": "",
+      "layer": "NOTES",
+      "kind": "TEXT",
+      "text": "2    基准 A 取自直孔轴线。两端轴颈分别检查径向圆跳动。"
+    },
+    {
+      "handle": "1A2",
+      "id": "",
+      "layer": "NOTES",
+      "kind": "TEXT",
+      "text": "3    以右端面定位环槽右壁，复查槽宽及槽底直径。"
+    },
+    {
+      "handle": "1A3",
+      "id": "",
+      "layer": "NOTES",
+      "kind": "TEXT",
+      "text": "4    去毛刺，禁止擅加倒角。清洗并防锈。Ra 的单位为 μm。"
+    },
+    {
+      "handle": "1A4",
+      "id": "",
+      "layer": "NOTES",
+      "kind": "TEXT",
+      "text": "检验时避开孔口过渡区"
+    }
+  ],
+  "controls": [
+    {
+      "id": "C01",
+      "handles": [
+        "125"
+      ],
+      "found": [
+        "125"
+      ],
+      "expected": {
+        "nominal": 206,
+        "template": "<>±0.10",
+        "display": [
+          "206±0.10"
+        ],
+        "points": [
+          [
+            69,
+            179.0
+          ],
+          [
+            275,
+            180.0
+          ]
+        ]
+      },
+      "labels": [],
+      "measured": [
+        206.0
+      ]
+    },
+    {
+      "id": "C02",
+      "handles": [
+        "F3"
+      ],
+      "found": [
+        "F3"
+      ],
+      "expected": {
+        "nominal": 40,
+        "template": "<>±0.05",
+        "display": [
+          "40±0.05"
+        ],
+        "points": [
+          [
+            69,
+            179.0
+          ],
+          [
+            109,
+            187.0
+          ]
+        ]
+      },
+      "labels": [],
+      "measured": [
+        40.0
+      ]
+    },
+    {
+      "id": "C03",
+      "handles": [
+        "FD"
+      ],
+      "found": [
+        "FD"
+      ],
+      "expected": {
+        "nominal": 86,
+        "template": "<>±0.05",
+        "display": [
+          "86±0.05"
+        ],
+        "points": [
+          [
+            69,
+            179.0
+          ],
+          [
+            155,
+            198.0
+          ]
+        ]
+      },
+      "labels": [],
+      "measured": [
+        86.0
+      ]
+    },
+    {
+      "id": "C04",
+      "handles": [
+        "107"
+      ],
+      "found": [
+        "107"
+      ],
+      "expected": {
+        "nominal": 24,
+        "template": "<>±0.05",
+        "display": [
+          "24±0.05"
+        ],
+        "points": [
+          [
+            155,
+            198.0
+          ],
+          [
+            179,
+            198.0
+          ]
+        ]
+      },
+      "labels": [],
+      "measured": [
+        24.0
+      ]
+    },
+    {
+      "id": "C05",
+      "handles": [
+        "111"
+      ],
+      "found": [
+        "111"
+      ],
+      "expected": {
+        "nominal": 35,
+        "template": "<>±0.05",
+        "display": [
+          "35±0.05"
+        ],
+        "points": [
+          [
+            240,
+            180.0
+          ],
+          [
+            275,
+            180.0
+          ]
+        ]
+      },
+      "labels": [],
+      "measured": [
+        35.0
+      ]
+    },
+    {
+      "id": "C06",
+      "handles": [
+        "11B"
+      ],
+      "found": [
+        "11B"
+      ],
+      "expected": {
+        "nominal": 7,
+        "template": "<>±0.05",
+        "display": [
+          "7±0.05"
+        ],
+        "points": [
+          [
+            233,
+            185.0
+          ],
+          [
+            240,
+            180.0
+          ]
+        ]
+      },
+      "labels": [],
+      "measured": [
+        7.0
+      ]
+    },
+    {
+      "id": "C07",
+      "handles": [
+        "13B"
+      ],
+      "found": [
+        "13B"
+      ],
+      "expected": {
+        "nominal": 24.0,
+        "template": "Ø<> +0.02/0",
+        "display": [
+          "Ø24",
+          "+0.02",
+          "0"
+        ],
+        "points": [
+          [
+            69,
+            143.0
+          ],
+          [
+            69,
+            167.0
+          ]
+        ]
+      },
+      "labels": [],
+      "measured": [
+        24.0
+      ]
+    },
+    {
+      "id": "C08",
+      "handles": [
+        "172",
+        "173",
+        "174",
+        "175",
+        "176",
+        "177",
+        "178",
+        "179",
+        "17A",
+        "17B",
+        "17C",
+        "17D"
+      ],
+      "found": [
+        "172",
+        "173",
+        "174",
+        "175",
+        "176",
+        "177",
+        "178",
+        "179",
+        "17A",
+        "17B",
+        "17C",
+        "17D"
+      ],
+      "expected": {
+        "labels": [
+          "0.01",
+          "A"
+        ]
+      },
+      "labels": [
+        "0.01",
+        "A"
+      ],
+      "measured": []
+    },
+    {
+      "id": "C09",
+      "handles": [
+        "17E",
+        "17F",
+        "180",
+        "181",
+        "182",
+        "183",
+        "184",
+        "185",
+        "186"
+      ],
+      "found": [
+        "17E",
+        "17F",
+        "180",
+        "181",
+        "182",
+        "183",
+        "184",
+        "185",
+        "186"
+      ],
+      "expected": {
+        "labels": [
+          "0.02",
+          "A"
+        ]
+      },
+      "labels": [
+        "0.02",
+        "A"
+      ],
+      "measured": []
+    },
+    {
+      "id": "C10",
+      "handles": [
+        "187",
+        "188",
+        "189",
+        "18A",
+        "18B",
+        "18C",
+        "18D",
+        "18E",
+        "18F"
+      ],
+      "found": [
+        "187",
+        "188",
+        "189",
+        "18A",
+        "18B",
+        "18C",
+        "18D",
+        "18E",
+        "18F"
+      ],
+      "expected": {
+        "labels": [
+          "0.02",
+          "A"
+        ]
+      },
+      "labels": [
+        "0.02",
+        "A"
+      ],
+      "measured": []
+    },
+    {
+      "id": "C11",
+      "handles": [
+        "196",
+        "197",
+        "198"
+      ],
+      "found": [
+        "196",
+        "197",
+        "198"
+      ],
+      "expected": {
+        "labels": [
+          "Ra 1.6"
+        ]
+      },
+      "labels": [
+        "Ra 1.6"
+      ],
+      "measured": []
+    },
+    {
+      "id": "C12",
+      "handles": [
+        "190",
+        "191",
+        "192"
+      ],
+      "found": [
+        "190",
+        "191",
+        "192"
+      ],
+      "expected": {
+        "labels": [
+          "Ra 1.6"
+        ]
+      },
+      "labels": [
+        "Ra 1.6"
+      ],
+      "measured": []
+    },
+    {
+      "id": "C13",
+      "handles": [
+        "193",
+        "194",
+        "195"
+      ],
+      "found": [
+        "193",
+        "194",
+        "195"
+      ],
+      "expected": {
+        "labels": [
+          "Ra 1.6"
+        ]
+      },
+      "labels": [
+        "Ra 1.6"
+      ],
+      "measured": []
+    },
+    {
+      "id": "C14",
+      "handles": [
+        "199",
+        "19A",
+        "19B",
+        "19C",
+        "19D",
+        "19E"
+      ],
+      "found": [
+        "199",
+        "19A",
+        "19B",
+        "19C",
+        "19D",
+        "19E"
+      ],
+      "expected": {
+        "labels": [
+          "Ra 3.2",
+          "(",
+          ")"
+        ]
+      },
+      "labels": [
+        "Ra 3.2",
+        "(",
+        ")"
+      ],
+      "measured": []
+    },
+    {
+      "id": "D01",
+      "handles": [
+        "12F"
+      ],
+      "found": [
+        "12F"
+      ],
+      "expected": {
+        "nominal": 48,
+        "template": "Ø<> 0/−0.02",
+        "display": [
+          "Ø48",
+          "0",
+          "−0.02"
+        ],
+        "points": [
+          [
+            69,
+            131.0
+          ],
+          [
+            69,
+            179.0
+          ]
+        ]
+      },
+      "labels": [],
+      "measured": [
+        48.0
+      ]
+    },
+    {
+      "id": "D02",
+      "handles": [
+        "16B"
+      ],
+      "found": [
+        "16B"
+      ],
+      "expected": {
+        "nominal": 64,
+        "template": "Ø<>",
+        "display": [
+          "Ø64"
+        ],
+        "points": [
+          [
+            340,
+            123.0
+          ],
+          [
+            340,
+            187.0
+          ]
+        ]
+      },
+      "labels": [],
+      "measured": [
+        64.0
+      ]
+    },
+    {
+      "id": "D03",
+      "handles": [
+        "153"
+      ],
+      "found": [
+        "153"
+      ],
+      "expected": {
+        "nominal": 86,
+        "template": "Ø<>",
+        "display": [
+          "Ø86"
+        ],
+        "points": [
+          [
+            340,
+            112.0
+          ],
+          [
+            340,
+            198.0
+          ]
+        ]
+      },
+      "labels": [],
+      "measured": [
+        86.0
+      ]
+    },
+    {
+      "id": "D04",
+      "handles": [
+        "15D"
+      ],
+      "found": [
+        "15D"
+      ],
+      "expected": {
+        "nominal": 60,
+        "template": "Ø<>",
+        "display": [
+          "Ø60"
+        ],
+        "points": [
+          [
+            188,
+            125.0
+          ],
+          [
+            188,
+            185.0
+          ]
+        ]
+      },
+      "labels": [],
+      "measured": [
+        60.0
+      ]
+    },
+    {
+      "id": "D05",
+      "handles": [
+        "164"
+      ],
+      "found": [
+        "164"
+      ],
+      "expected": {
+        "nominal": 44,
+        "template": "Ø<>",
+        "display": [
+          "Ø44"
+        ],
+        "points": [
+          [
+            236.5,
+            133.0
+          ],
+          [
+            236.5,
+            177.0
+          ]
+        ]
+      },
+      "labels": [],
+      "measured": [
+        44.0
+      ]
+    },
+    {
+      "id": "D06",
+      "handles": [
+        "147"
+      ],
+      "found": [
+        "147"
+      ],
+      "expected": {
+        "nominal": 50,
+        "template": "Ø<> 0/−0.02",
+        "display": [
+          "Ø50",
+          "0",
+          "−0.02"
+        ],
+        "points": [
+          [
+            275,
+            130.0
+          ],
+          [
+            275,
+            180.0
+          ]
+        ]
+      },
+      "labels": [],
+      "measured": [
+        50.0
+      ]
+    }
+  ],
+  "outlines": {
+    "expected": 30,
+    "actual": 30,
+    "missing": 0,
+    "extra": 0
+  },
+  "sha256": "ca9c3b1928d41bbe14a48bc84ded499fbd61dc453b5309676539648917723cb3",
+  "reference_sha256": "76f50bab5b135c8d507b91ea98403378c4823cdba9c0f340ae3a47203422c42f"
+}

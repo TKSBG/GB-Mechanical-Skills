@@ -1,0 +1,35 @@
+{
+  "mode": "shaft",
+  "release": false,
+  "dxf": {
+    "dimensions": 11,
+    "controls": 11,
+    "texts": 17,
+    "center_candidates": 3,
+    "cut_candidates": 2,
+    "hatch_candidates": 102,
+    "issues": 0,
+    "warnings": 0
+  },
+  "pdf": {
+    "status": 0,
+    "pages": 1,
+    "candidates": 0
+  },
+  "sha256": {
+    "blind/prompt.txt": "5e34d642506d8cededd9e57beb6821ec254b7f7351685c2b3363e53d12493e8c",
+    "blind/readback.md": "53d995b42686830de14986c8129cf22b2c38c9cec8debb97c83e8ed732daab44",
+    "blind/sheet.pdf": "41b66c5e05caead55d4cd4895d41934c3b9cf31f449ce5fa623512e52f715b54",
+    "blind/source.json": "d214b6d653f60ae776df805f1b246c2caeeda33a01bae45e6b3a77dfdcf1062f",
+    "drawing.dxf": "c7abb6e3c5745ca2289c00b626312a2068a069719a8b63f15828f9f372b70aaa",
+    "drawing.pdf": "41b66c5e05caead55d4cd4895d41934c3b9cf31f449ce5fa623512e52f715b54",
+    "drawing.svg": "b70204f50445bf4be201a4bafc7742f3f7a2fa2f91aa653512a487fe5df40f6a",
+    "dxf-review.html": "35c60efa32eb78df4afef3e133ff65157023602dd6b69c9caec11c81eaa7114c",
+    "dxf-review.json": "ce32608228f2492597aaab62f6de86cfae629b4b33653145a2e82e32fb301636",
+    "pdf-review.html": "44ebfbb82c174a2afeff35cfa28017f9e5b0b6f76d255f2c4aaa136f007f9a50",
+    "pdf-review.json": "5d58f8fdf554d6ed9c1acde7efab23eecfb0798513202574fe58cc7e715a47a2",
+    "projection.json": "131805d0d868efa6615cac789c2ab23912bcba3432a16d5a790cf76f5a800ca1",
+    "review.html": "f06ad0293b77032000d22916010618586e8f2318b5af5b3e7fd5fba033fefed5",
+    "route.json": "e9a097e3e15569cb595f6324ad25dd03cf3856804f3d228a9041a5ca06c8f1b5"
+  }
+}

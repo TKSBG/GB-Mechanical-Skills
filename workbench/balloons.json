@@ -1,0 +1,592 @@
+{
+  "drawing": "DS-002",
+  "revision": "B",
+  "release": false,
+  "holds": [],
+  "sha256": {
+    "svg": "0d7889a116e3371ab68fb8dee1c3188757da649cbbabfd1ede5323bd3754d3ee",
+    "trace": "9e160f63a013202877ba8d3b173fe5426d7c34b8538cc64afcc428728cb150c5"
+  },
+  "coverage": {
+    "expected": 20,
+    "balloons": 20,
+    "checks": 30,
+    "missing": [],
+    "extra": []
+  },
+  "clearance": {
+    "required_mm": 0.8,
+    "minimum_mm": 0.97,
+    "blocked": []
+  },
+  "items": [
+    {
+      "id": "C01",
+      "title": "总长",
+      "raw": "206 ±0.10",
+      "unit": "mm",
+      "method": "两端面间距，多母线复测",
+      "datum": "",
+      "operation": "OP30",
+      "handles": [
+        "125"
+      ],
+      "checks": [
+        "C01"
+      ],
+      "center_mm": [
+        151,
+        29
+      ],
+      "end_mm": [
+        160,
+        35
+      ],
+      "nearest": "text#232 206±0.10",
+      "clearance_mm": 1.5284,
+      "blocked": false
+    },
+    {
+      "id": "C02",
+      "title": "左轴颈长",
+      "raw": "40 ±0.05",
+      "unit": "mm",
+      "method": "左端面至第一台肩",
+      "datum": "",
+      "operation": "OP30",
+      "handles": [
+        "F3"
+      ],
+      "checks": [
+        "C02"
+      ],
+      "center_mm": [
+        89,
+        72
+      ],
+      "end_mm": [
+        89,
+        77
+      ],
+      "nearest": "text#192 40±0.05",
+      "clearance_mm": 2.0788,
+      "blocked": false
+    },
+    {
+      "id": "C03",
+      "title": "左端至凸肩",
+      "raw": "86 ±0.05",
+      "unit": "mm",
+      "method": "左端面至凸肩左侧",
+      "datum": "",
+      "operation": "OP30",
+      "handles": [
+        "FD"
+      ],
+      "checks": [
+        "C03"
+      ],
+      "center_mm": [
+        112,
+        49
+      ],
+      "end_mm": [
+        112,
+        57
+      ],
+      "nearest": "text#200 86±0.05",
+      "clearance_mm": 2.0788,
+      "blocked": false
+    },
+    {
+      "id": "C04",
+      "title": "凸肩宽",
+      "raw": "24 ±0.05",
+      "unit": "mm",
+      "method": "凸肩左右两侧面间距",
+      "datum": "",
+      "operation": "OP30",
+      "handles": [
+        "107"
+      ],
+      "checks": [
+        "C04"
+      ],
+      "center_mm": [
+        167,
+        72
+      ],
+      "end_mm": [
+        167,
+        77
+      ],
+      "nearest": "text#208 24±0.05",
+      "clearance_mm": 2.0788,
+      "blocked": false
+    },
+    {
+      "id": "C05",
+      "title": "右轴颈长",
+      "raw": "35 ±0.05",
+      "unit": "mm",
+      "method": "右端面至槽右壁，独立测量",
+      "datum": "",
+      "operation": "OP40",
+      "handles": [
+        "111"
+      ],
+      "checks": [
+        "C05"
+      ],
+      "center_mm": [
+        257.5,
+        49
+      ],
+      "end_mm": [
+        257.5,
+        57
+      ],
+      "nearest": "text#216 35±0.05",
+      "clearance_mm": 2.0788,
+      "blocked": false
+    },
+    {
+      "id": "C06",
+      "title": "环槽宽",
+      "raw": "7 ±0.05",
+      "unit": "mm",
+      "method": "槽宽量具，沿周向多点",
+      "datum": "",
+      "operation": "OP40",
+      "handles": [
+        "11B"
+      ],
+      "checks": [
+        "C06"
+      ],
+      "center_mm": [
+        252,
+        73
+      ],
+      "end_mm": [
+        252,
+        80
+      ],
+      "nearest": "text#224 7±0.05",
+      "clearance_mm": 2.0788,
+      "blocked": false
+    },
+    {
+      "id": "C07",
+      "title": "直孔直径",
+      "raw": "24.00–24.02",
+      "unit": "mm",
+      "method": "长杆内径量仪，多截面多方向",
+      "datum": "",
+      "operation": "OP20",
+      "handles": [
+        "13B"
+      ],
+      "checks": [
+        "C07"
+      ],
+      "center_mm": [
+        48.5,
+        124
+      ],
+      "end_mm": [
+        49.6,
+        129.8
+      ],
+      "nearest": "polyline#236",
+      "clearance_mm": 1.095,
+      "blocked": false
+    },
+    {
+      "id": "C08",
+      "title": "直孔圆柱度",
+      "raw": "0.01",
+      "unit": "mm",
+      "method": "圆柱度仪轴向与周向扫描，无基准",
+      "datum": "",
+      "operation": "OP20",
+      "handles": [
+        "172",
+        "173",
+        "174",
+        "175",
+        "176",
+        "177",
+        "178",
+        "179",
+        "17A",
+        "17B",
+        "17C",
+        "17D"
+      ],
+      "checks": [
+        "C08"
+      ],
+      "center_mm": [
+        174,
+        148
+      ],
+      "end_mm": [
+        166.5,
+        148
+      ],
+      "nearest": "polyline#163",
+      "clearance_mm": 0.97,
+      "blocked": false
+    },
+    {
+      "id": "C09",
+      "title": "左轴颈圆跳动",
+      "raw": "0.02 对 A",
+      "unit": "mm",
+      "method": "绕 A 整周，逐截面取示差并附记录",
+      "datum": "A",
+      "operation": "OP30",
+      "handles": [
+        "17E",
+        "17F",
+        "180",
+        "181",
+        "182",
+        "183",
+        "184",
+        "185",
+        "186"
+      ],
+      "checks": [
+        "C09"
+      ],
+      "center_mm": [
+        136,
+        196
+      ],
+      "end_mm": [
+        127,
+        196
+      ],
+      "nearest": "polyline#304",
+      "clearance_mm": 1.745,
+      "blocked": false
+    },
+    {
+      "id": "C10",
+      "title": "右轴颈圆跳动",
+      "raw": "0.02 对 A",
+      "unit": "mm",
+      "method": "绕 A 整周，逐截面取示差并附记录",
+      "datum": "A",
+      "operation": "OP30",
+      "handles": [
+        "187",
+        "188",
+        "189",
+        "18A",
+        "18B",
+        "18C",
+        "18D",
+        "18E",
+        "18F"
+      ],
+      "checks": [
+        "C10"
+      ],
+      "center_mm": [
+        311,
+        203
+      ],
+      "end_mm": [
+        302,
+        203
+      ],
+      "nearest": "polyline#315",
+      "clearance_mm": 1.745,
+      "blocked": false
+    },
+    {
+      "id": "C11",
+      "title": "直孔表面",
+      "raw": "Ra 1.6",
+      "unit": "μm",
+      "method": "内孔粗糙度测头，避开孔口",
+      "datum": "",
+      "operation": "OP20",
+      "handles": [
+        "196",
+        "197",
+        "198"
+      ],
+      "checks": [
+        "C11"
+      ],
+      "center_mm": [
+        216,
+        148
+      ],
+      "end_mm": [
+        207.6,
+        146
+      ],
+      "nearest": "polyline#163",
+      "clearance_mm": 0.97,
+      "blocked": false
+    },
+    {
+      "id": "C12",
+      "title": "左轴颈表面",
+      "raw": "Ra 1.6",
+      "unit": "μm",
+      "method": "粗糙度仪，跨加工纹理取样",
+      "datum": "",
+      "operation": "OP30",
+      "handles": [
+        "190",
+        "191",
+        "192"
+      ],
+      "checks": [
+        "C12"
+      ],
+      "center_mm": [
+        94.5,
+        96
+      ],
+      "end_mm": [
+        94.5,
+        105
+      ],
+      "nearest": "polyline#324",
+      "clearance_mm": 1.745,
+      "blocked": false
+    },
+    {
+      "id": "C13",
+      "title": "右轴颈表面",
+      "raw": "Ra 1.6",
+      "unit": "μm",
+      "method": "粗糙度仪，跨加工纹理取样",
+      "datum": "",
+      "operation": "OP30",
+      "handles": [
+        "193",
+        "194",
+        "195"
+      ],
+      "checks": [
+        "C13"
+      ],
+      "center_mm": [
+        260.5,
+        96
+      ],
+      "end_mm": [
+        260.5,
+        104
+      ],
+      "nearest": "polyline#329",
+      "clearance_mm": 1.745,
+      "blocked": false
+    },
+    {
+      "id": "C14",
+      "title": "其余表面",
+      "raw": "Ra 3.2",
+      "unit": "μm",
+      "method": "粗糙度仪，短面先核测头与评定长度",
+      "datum": "",
+      "operation": "OP40",
+      "handles": [
+        "199",
+        "19A",
+        "19B",
+        "19C",
+        "19D",
+        "19E"
+      ],
+      "checks": [
+        "C14.01",
+        "C14.02",
+        "C14.03",
+        "C14.04",
+        "C14.05",
+        "C14.06",
+        "C14.07",
+        "C14.08",
+        "C14.09",
+        "C14.10",
+        "C14.11"
+      ],
+      "center_mm": [
+        377.5,
+        221
+      ],
+      "end_mm": [
+        377.5,
+        230
+      ],
+      "nearest": "polyline#339",
+      "clearance_mm": 1.745,
+      "blocked": false
+    },
+    {
+      "id": "D01",
+      "title": "左轴颈",
+      "raw": "47.98–48.00",
+      "unit": "mm",
+      "method": "外径千分尺，多截面多方向",
+      "datum": "",
+      "operation": "OP30",
+      "handles": [
+        "12F"
+      ],
+      "checks": [
+        "D01"
+      ],
+      "center_mm": [
+        32.5,
+        124
+      ],
+      "end_mm": [
+        35,
+        129.8
+      ],
+      "nearest": "polyline#237",
+      "clearance_mm": 1.595,
+      "blocked": false
+    },
+    {
+      "id": "D02",
+      "title": "左台阶",
+      "raw": "64 ±0.10",
+      "unit": "mm",
+      "method": "外径千分尺，避开台肩",
+      "datum": "",
+      "operation": "OP30",
+      "handles": [
+        "16B"
+      ],
+      "checks": [
+        "D02"
+      ],
+      "center_mm": [
+        308,
+        62
+      ],
+      "end_mm": [
+        308,
+        71
+      ],
+      "nearest": "text#285 Ø64",
+      "clearance_mm": 1.4788,
+      "blocked": false
+    },
+    {
+      "id": "D03",
+      "title": "凸肩",
+      "raw": "86 ±0.10",
+      "unit": "mm",
+      "method": "外径千分尺，多截面多方向",
+      "datum": "",
+      "operation": "OP30",
+      "handles": [
+        "153"
+      ],
+      "checks": [
+        "D03"
+      ],
+      "center_mm": [
+        393.5,
+        126
+      ],
+      "end_mm": [
+        396.5,
+        134.2
+      ],
+      "nearest": "text#270 Ø86",
+      "clearance_mm": 1.2616,
+      "blocked": false
+    },
+    {
+      "id": "D04",
+      "title": "右台阶",
+      "raw": "60 ±0.10",
+      "unit": "mm",
+      "method": "外径千分尺，避开环槽",
+      "datum": "",
+      "operation": "OP30",
+      "handles": [
+        "15D"
+      ],
+      "checks": [
+        "D04"
+      ],
+      "center_mm": [
+        217,
+        198
+      ],
+      "end_mm": [
+        209.2,
+        198
+      ],
+      "nearest": "text#275 Ø60",
+      "clearance_mm": 1.6616,
+      "blocked": false
+    },
+    {
+      "id": "D05",
+      "title": "槽底",
+      "raw": "44 ±0.10",
+      "unit": "mm",
+      "method": "窄测头外径量具，验证槽壁避让",
+      "datum": "",
+      "operation": "OP40",
+      "handles": [
+        "164"
+      ],
+      "checks": [
+        "D05"
+      ],
+      "center_mm": [
+        243,
+        196
+      ],
+      "end_mm": [
+        243,
+        187
+      ],
+      "nearest": "polyline#278",
+      "clearance_mm": 1.745,
+      "blocked": false
+    },
+    {
+      "id": "D06",
+      "title": "右轴颈",
+      "raw": "49.98–50.00",
+      "unit": "mm",
+      "method": "外径千分尺，多截面多方向",
+      "datum": "",
+      "operation": "OP30",
+      "handles": [
+        "147"
+      ],
+      "checks": [
+        "D06"
+      ],
+      "center_mm": [
+        282.5,
+        124
+      ],
+      "end_mm": [
+        285,
+        129.8
+      ],
+      "nearest": "polyline#257",
+      "clearance_mm": 1.595,
+      "blocked": false
+    }
+  ]
+}

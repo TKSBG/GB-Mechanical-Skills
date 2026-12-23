@@ -1,0 +1,659 @@
+{
+  "release": false,
+  "files": [
+    "first-article-review.json"
+  ],
+  "rule": "对称扩展区间包含法（示例假设）。形状、跳动和 Ra 的物理下界为零。",
+  "drawing": "DS-002",
+  "revision": "B",
+  "report_sha256": "8a3e65d5ee6a5fa5bd3e3ddc8d6b8a6904b5ce4ee6cc9404650f6b6e581adcba",
+  "csv_sha256": "b2b1975570c08500694d929024786557e294b8a1dc7dcff8bc81ce2d99619111",
+  "piece": null,
+  "source": null,
+  "counts": {
+    "pending": 30,
+    "within": 0,
+    "outside": 0,
+    "uncertain": 0
+  },
+  "rows": [
+    {
+      "mark": "D01",
+      "unit": "mm",
+      "missing": [
+        "工件号",
+        "数据来源",
+        "测得值",
+        "扩展不确定度",
+        "不确定度依据",
+        "温度°C",
+        "量具编号",
+        "校准依据",
+        "测点与条件",
+        "原始记录",
+        "检验员",
+        "检验日期"
+      ],
+      "interval": null,
+      "interval_result": null,
+      "status": "pending"
+    },
+    {
+      "mark": "D02",
+      "unit": "mm",
+      "missing": [
+        "工件号",
+        "数据来源",
+        "测得值",
+        "扩展不确定度",
+        "不确定度依据",
+        "温度°C",
+        "量具编号",
+        "校准依据",
+        "测点与条件",
+        "原始记录",
+        "检验员",
+        "检验日期"
+      ],
+      "interval": null,
+      "interval_result": null,
+      "status": "pending"
+    },
+    {
+      "mark": "D03",
+      "unit": "mm",
+      "missing": [
+        "工件号",
+        "数据来源",
+        "测得值",
+        "扩展不确定度",
+        "不确定度依据",
+        "温度°C",
+        "量具编号",
+        "校准依据",
+        "测点与条件",
+        "原始记录",
+        "检验员",
+        "检验日期"
+      ],
+      "interval": null,
+      "interval_result": null,
+      "status": "pending"
+    },
+    {
+      "mark": "D04",
+      "unit": "mm",
+      "missing": [
+        "工件号",
+        "数据来源",
+        "测得值",
+        "扩展不确定度",
+        "不确定度依据",
+        "温度°C",
+        "量具编号",
+        "校准依据",
+        "测点与条件",
+        "原始记录",
+        "检验员",
+        "检验日期"
+      ],
+      "interval": null,
+      "interval_result": null,
+      "status": "pending"
+    },
+    {
+      "mark": "D05",
+      "unit": "mm",
+      "missing": [
+        "工件号",
+        "数据来源",
+        "测得值",
+        "扩展不确定度",
+        "不确定度依据",
+        "温度°C",
+        "量具编号",
+        "校准依据",
+        "测点与条件",
+        "原始记录",
+        "检验员",
+        "检验日期"
+      ],
+      "interval": null,
+      "interval_result": null,
+      "status": "pending"
+    },
+    {
+      "mark": "D06",
+      "unit": "mm",
+      "missing": [
+        "工件号",
+        "数据来源",
+        "测得值",
+        "扩展不确定度",
+        "不确定度依据",
+        "温度°C",
+        "量具编号",
+        "校准依据",
+        "测点与条件",
+        "原始记录",
+        "检验员",
+        "检验日期"
+      ],
+      "interval": null,
+      "interval_result": null,
+      "status": "pending"
+    },
+    {
+      "mark": "C01",
+      "unit": "mm",
+      "missing": [
+        "工件号",
+        "数据来源",
+        "测得值",
+        "扩展不确定度",
+        "不确定度依据",
+        "温度°C",
+        "量具编号",
+        "校准依据",
+        "测点与条件",
+        "原始记录",
+        "检验员",
+        "检验日期"
+      ],
+      "interval": null,
+      "interval_result": null,
+      "status": "pending"
+    },
+    {
+      "mark": "C02",
+      "unit": "mm",
+      "missing": [
+        "工件号",
+        "数据来源",
+        "测得值",
+        "扩展不确定度",
+        "不确定度依据",
+        "温度°C",
+        "量具编号",
+        "校准依据",
+        "测点与条件",
+        "原始记录",
+        "检验员",
+        "检验日期"
+      ],
+      "interval": null,
+      "interval_result": null,
+      "status": "pending"
+    },
+    {
+      "mark": "C03",
+      "unit": "mm",
+      "missing": [
+        "工件号",
+        "数据来源",
+        "测得值",
+        "扩展不确定度",
+        "不确定度依据",
+        "温度°C",
+        "量具编号",
+        "校准依据",
+        "测点与条件",
+        "原始记录",
+        "检验员",
+        "检验日期"
+      ],
+      "interval": null,
+      "interval_result": null,
+      "status": "pending"
+    },
+    {
+      "mark": "C04",
+      "unit": "mm",
+      "missing": [
+        "工件号",
+        "数据来源",
+        "测得值",
+        "扩展不确定度",
+        "不确定度依据",
+        "温度°C",
+        "量具编号",
+        "校准依据",
+        "测点与条件",
+        "原始记录",
+        "检验员",
+        "检验日期"
+      ],
+      "interval": null,
+      "interval_result": null,
+      "status": "pending"
+    },
+    {
+      "mark": "C05",
+      "unit": "mm",
+      "missing": [
+        "工件号",
+        "数据来源",
+        "测得值",
+        "扩展不确定度",
+        "不确定度依据",
+        "温度°C",
+        "量具编号",
+        "校准依据",
+        "测点与条件",
+        "原始记录",
+        "检验员",
+        "检验日期"
+      ],
+      "interval": null,
+      "interval_result": null,
+      "status": "pending"
+    },
+    {
+      "mark": "C06",
+      "unit": "mm",
+      "missing": [
+        "工件号",
+        "数据来源",
+        "测得值",
+        "扩展不确定度",
+        "不确定度依据",
+        "温度°C",
+        "量具编号",
+        "校准依据",
+        "测点与条件",
+        "原始记录",
+        "检验员",
+        "检验日期"
+      ],
+      "interval": null,
+      "interval_result": null,
+      "status": "pending"
+    },
+    {
+      "mark": "C07",
+      "unit": "mm",
+      "missing": [
+        "工件号",
+        "数据来源",
+        "测得值",
+        "扩展不确定度",
+        "不确定度依据",
+        "温度°C",
+        "量具编号",
+        "校准依据",
+        "测点与条件",
+        "原始记录",
+        "检验员",
+        "检验日期"
+      ],
+      "interval": null,
+      "interval_result": null,
+      "status": "pending"
+    },
+    {
+      "mark": "C08",
+      "unit": "mm",
+      "missing": [
+        "工件号",
+        "数据来源",
+        "测得值",
+        "扩展不确定度",
+        "不确定度依据",
+        "温度°C",
+        "量具编号",
+        "校准依据",
+        "测点与条件",
+        "原始记录",
+        "检验员",
+        "检验日期"
+      ],
+      "interval": null,
+      "interval_result": null,
+      "status": "pending"
+    },
+    {
+      "mark": "C09",
+      "unit": "mm",
+      "missing": [
+        "工件号",
+        "数据来源",
+        "测得值",
+        "扩展不确定度",
+        "不确定度依据",
+        "温度°C",
+        "量具编号",
+        "校准依据",
+        "测点与条件",
+        "原始记录",
+        "检验员",
+        "检验日期"
+      ],
+      "interval": null,
+      "interval_result": null,
+      "status": "pending"
+    },
+    {
+      "mark": "C10",
+      "unit": "mm",
+      "missing": [
+        "工件号",
+        "数据来源",
+        "测得值",
+        "扩展不确定度",
+        "不确定度依据",
+        "温度°C",
+        "量具编号",
+        "校准依据",
+        "测点与条件",
+        "原始记录",
+        "检验员",
+        "检验日期"
+      ],
+      "interval": null,
+      "interval_result": null,
+      "status": "pending"
+    },
+    {
+      "mark": "C11",
+      "unit": "μm",
+      "missing": [
+        "工件号",
+        "数据来源",
+        "测得值",
+        "扩展不确定度",
+        "不确定度依据",
+        "温度°C",
+        "量具编号",
+        "校准依据",
+        "测点与条件",
+        "原始记录",
+        "检验员",
+        "检验日期"
+      ],
+      "interval": null,
+      "interval_result": null,
+      "status": "pending"
+    },
+    {
+      "mark": "C12",
+      "unit": "μm",
+      "missing": [
+        "工件号",
+        "数据来源",
+        "测得值",
+        "扩展不确定度",
+        "不确定度依据",
+        "温度°C",
+        "量具编号",
+        "校准依据",
+        "测点与条件",
+        "原始记录",
+        "检验员",
+        "检验日期"
+      ],
+      "interval": null,
+      "interval_result": null,
+      "status": "pending"
+    },
+    {
+      "mark": "C13",
+      "unit": "μm",
+      "missing": [
+        "工件号",
+        "数据来源",
+        "测得值",
+        "扩展不确定度",
+        "不确定度依据",
+        "温度°C",
+        "量具编号",
+        "校准依据",
+        "测点与条件",
+        "原始记录",
+        "检验员",
+        "检验日期"
+      ],
+      "interval": null,
+      "interval_result": null,
+      "status": "pending"
+    },
+    {
+      "mark": "C14.01",
+      "unit": "μm",
+      "missing": [
+        "工件号",
+        "数据来源",
+        "测得值",
+        "扩展不确定度",
+        "不确定度依据",
+        "温度°C",
+        "量具编号",
+        "校准依据",
+        "测点与条件",
+        "原始记录",
+        "检验员",
+        "检验日期"
+      ],
+      "interval": null,
+      "interval_result": null,
+      "status": "pending"
+    },
+    {
+      "mark": "C14.02",
+      "unit": "μm",
+      "missing": [
+        "工件号",
+        "数据来源",
+        "测得值",
+        "扩展不确定度",
+        "不确定度依据",
+        "温度°C",
+        "量具编号",
+        "校准依据",
+        "测点与条件",
+        "原始记录",
+        "检验员",
+        "检验日期"
+      ],
+      "interval": null,
+      "interval_result": null,
+      "status": "pending"
+    },
+    {
+      "mark": "C14.03",
+      "unit": "μm",
+      "missing": [
+        "工件号",
+        "数据来源",
+        "测得值",
+        "扩展不确定度",
+        "不确定度依据",
+        "温度°C",
+        "量具编号",
+        "校准依据",
+        "测点与条件",
+        "原始记录",
+        "检验员",
+        "检验日期"
+      ],
+      "interval": null,
+      "interval_result": null,
+      "status": "pending"
+    },
+    {
+      "mark": "C14.04",
+      "unit": "μm",
+      "missing": [
+        "工件号",
+        "数据来源",
+        "测得值",
+        "扩展不确定度",
+        "不确定度依据",
+        "温度°C",
+        "量具编号",
+        "校准依据",
+        "测点与条件",
+        "原始记录",
+        "检验员",
+        "检验日期"
+      ],
+      "interval": null,
+      "interval_result": null,
+      "status": "pending"
+    },
+    {
+      "mark": "C14.05",
+      "unit": "μm",
+      "missing": [
+        "工件号",
+        "数据来源",
+        "测得值",
+        "扩展不确定度",
+        "不确定度依据",
+        "温度°C",
+        "量具编号",
+        "校准依据",
+        "测点与条件",
+        "原始记录",
+        "检验员",
+        "检验日期"
+      ],
+      "interval": null,
+      "interval_result": null,
+      "status": "pending"
+    },
+    {
+      "mark": "C14.06",
+      "unit": "μm",
+      "missing": [
+        "工件号",
+        "数据来源",
+        "测得值",
+        "扩展不确定度",
+        "不确定度依据",
+        "温度°C",
+        "量具编号",
+        "校准依据",
+        "测点与条件",
+        "原始记录",
+        "检验员",
+        "检验日期"
+      ],
+      "interval": null,
+      "interval_result": null,
+      "status": "pending"
+    },
+    {
+      "mark": "C14.07",
+      "unit": "μm",
+      "missing": [
+        "工件号",
+        "数据来源",
+        "测得值",
+        "扩展不确定度",
+        "不确定度依据",
+        "温度°C",
+        "量具编号",
+        "校准依据",
+        "测点与条件",
+        "原始记录",
+        "检验员",
+        "检验日期"
+      ],
+      "interval": null,
+      "interval_result": null,
+      "status": "pending"
+    },
+    {
+      "mark": "C14.08",
+      "unit": "μm",
+      "missing": [
+        "工件号",
+        "数据来源",
+        "测得值",
+        "扩展不确定度",
+        "不确定度依据",
+        "温度°C",
+        "量具编号",
+        "校准依据",
+        "测点与条件",
+        "原始记录",
+        "检验员",
+        "检验日期"
+      ],
+      "interval": null,
+      "interval_result": null,
+      "status": "pending"
+    },
+    {
+      "mark": "C14.09",
+      "unit": "μm",
+      "missing": [
+        "工件号",
+        "数据来源",
+        "测得值",
+        "扩展不确定度",
+        "不确定度依据",
+        "温度°C",
+        "量具编号",
+        "校准依据",
+        "测点与条件",
+        "原始记录",
+        "检验员",
+        "检验日期"
+      ],
+      "interval": null,
+      "interval_result": null,
+      "status": "pending"
+    },
+    {
+      "mark": "C14.10",
+      "unit": "μm",
+      "missing": [
+        "工件号",
+        "数据来源",
+        "测得值",
+        "扩展不确定度",
+        "不确定度依据",
+        "温度°C",
+        "量具编号",
+        "校准依据",
+        "测点与条件",
+        "原始记录",
+        "检验员",
+        "检验日期"
+      ],
+      "interval": null,
+      "interval_result": null,
+      "status": "pending"
+    },
+    {
+      "mark": "C14.11",
+      "unit": "μm",
+      "missing": [
+        "工件号",
+        "数据来源",
+        "测得值",
+        "扩展不确定度",
+        "不确定度依据",
+        "温度°C",
+        "量具编号",
+        "校准依据",
+        "测点与条件",
+        "原始记录",
+        "检验员",
+        "检验日期"
+      ],
+      "interval": null,
+      "interval_result": null,
+      "status": "pending"
+    }
+  ],
+  "process_holds": [
+    "核对材质证明、供货状态、外形偏差和夹头留量。候选圆钢与预制孔毛坯均待比选。",
+    "图样未指定热处理。先核对合同及硬度要求。若需热处理，重排粗精顺序并重算变形余量。",
+    "验证孔内定位件的接触长度、传扭、夹紧变形与换装找正误差。确认退让空间并留存试装记录。",
+    "确认深孔排屑、孔形检测和槽底测头可达性。切削参数与各序余量需由设备和试件证明。",
+    "核定通孔两端过渡区避让长度与有效测段。确认校准、采样、温度、不确定度和判定规则，首件待实测。"
+  ],
+  "process_issues": []
+}

@@ -1,0 +1,940 @@
+{
+  "release": false,
+  "units_code": 4,
+  "entities": {
+    "LWPOLYLINE": 4,
+    "LINE": 136,
+    "TEXT": 17,
+    "CIRCLE": 3,
+    "SOLID": 2,
+    "DIMENSION": 11
+  },
+  "summary": {
+    "dimensions": 11,
+    "controls": 11,
+    "texts": 17,
+    "center_candidates": 3,
+    "cut_candidates": 2,
+    "hatch_candidates": 102,
+    "issues": 0,
+    "warnings": 0
+  },
+  "issues": [],
+  "warnings": [],
+  "layers": [
+    {
+      "name": "0",
+      "count": 0,
+      "visible": true,
+      "plot": true,
+      "linetype": "Continuous"
+    },
+    {
+      "name": "Defpoints",
+      "count": 0,
+      "visible": true,
+      "plot": false,
+      "linetype": "Continuous"
+    },
+    {
+      "name": "VISIBLE",
+      "count": 25,
+      "visible": true,
+      "plot": true,
+      "linetype": "Continuous"
+    },
+    {
+      "name": "HIDDEN",
+      "count": 0,
+      "visible": true,
+      "plot": true,
+      "linetype": "Continuous"
+    },
+    {
+      "name": "AXIS",
+      "count": 3,
+      "visible": true,
+      "plot": true,
+      "linetype": "Continuous"
+    },
+    {
+      "name": "CUT",
+      "count": 4,
+      "visible": true,
+      "plot": true,
+      "linetype": "Continuous"
+    },
+    {
+      "name": "SECTION",
+      "count": 102,
+      "visible": true,
+      "plot": true,
+      "linetype": "Continuous"
+    },
+    {
+      "name": "DIM",
+      "count": 11,
+      "visible": true,
+      "plot": true,
+      "linetype": "Continuous"
+    },
+    {
+      "name": "SYMBOL",
+      "count": 0,
+      "visible": true,
+      "plot": true,
+      "linetype": "Continuous"
+    },
+    {
+      "name": "NOTES",
+      "count": 20,
+      "visible": true,
+      "plot": true,
+      "linetype": "Continuous"
+    },
+    {
+      "name": "FRAME",
+      "count": 8,
+      "visible": true,
+      "plot": true,
+      "linetype": "Continuous"
+    }
+  ],
+  "dimensions": [
+    {
+      "handle": "DB",
+      "id": "ID01",
+      "dimtype": 0,
+      "template": "Ø<> +0.02/0",
+      "block": "*D1",
+      "display": [
+        "Ø22",
+        "+0.02",
+        "0"
+      ],
+      "raw": 22.0,
+      "factor": 1.0,
+      "measured": 22.0,
+      "points": [
+        [
+          78.0,
+          150.0
+        ],
+        [
+          78.0,
+          172.0
+        ]
+      ]
+    },
+    {
+      "handle": "E7",
+      "id": "L05",
+      "dimtype": 0,
+      "template": "<>±0.03",
+      "block": "*D2",
+      "display": [
+        "6±0.03"
+      ],
+      "raw": 6.0,
+      "factor": 1.0,
+      "measured": 6.0,
+      "points": [
+        [
+          210.0,
+          189.0
+        ],
+        [
+          216.0,
+          182.0
+        ]
+      ]
+    },
+    {
+      "handle": "F1",
+      "id": "L03",
+      "dimtype": 0,
+      "template": "<>±0.05",
+      "block": "*D3",
+      "display": [
+        "30±0.05"
+      ],
+      "raw": 30.0,
+      "factor": 1.0,
+      "measured": 30.0,
+      "points": [
+        [
+          116.0,
+          196.0
+        ],
+        [
+          146.0,
+          196.0
+        ]
+      ]
+    },
+    {
+      "handle": "FB",
+      "id": "L02",
+      "dimtype": 0,
+      "template": "<>±0.05",
+      "block": "*D4",
+      "display": [
+        "38±0.05"
+      ],
+      "raw": 38.0,
+      "factor": 1.0,
+      "measured": 38.0,
+      "points": [
+        [
+          78.0,
+          184.0
+        ],
+        [
+          116.0,
+          196.0
+        ]
+      ]
+    },
+    {
+      "handle": "105",
+      "id": "L04",
+      "dimtype": 0,
+      "template": "<>±0.05",
+      "block": "*D5",
+      "display": [
+        "38±0.05"
+      ],
+      "raw": 38.0,
+      "factor": 1.0,
+      "measured": 38.0,
+      "points": [
+        [
+          216.0,
+          182.0
+        ],
+        [
+          254.0,
+          182.0
+        ]
+      ]
+    },
+    {
+      "handle": "10F",
+      "id": "L01",
+      "dimtype": 0,
+      "template": "<>±0.1",
+      "block": "*D6",
+      "display": [
+        "176±0.1"
+      ],
+      "raw": 176.0,
+      "factor": 1.0,
+      "measured": 176.0,
+      "points": [
+        [
+          78.0,
+          184.0
+        ],
+        [
+          254.0,
+          182.0
+        ]
+      ]
+    },
+    {
+      "handle": "11A",
+      "id": "OD01",
+      "dimtype": 0,
+      "template": "Ø<> 0/-0.02",
+      "block": "*D7",
+      "display": [
+        "Ø46",
+        "0",
+        "-0.02"
+      ],
+      "raw": 46.0,
+      "factor": 1.0,
+      "measured": 46.0,
+      "points": [
+        [
+          97.0,
+          138.0
+        ],
+        [
+          97.0,
+          184.0
+        ]
+      ]
+    },
+    {
+      "handle": "123",
+      "id": "OD02",
+      "dimtype": 0,
+      "template": "Ø<>±0.1",
+      "block": "*D8",
+      "display": [
+        "Ø70±0.1"
+      ],
+      "raw": 70.0,
+      "factor": 1.0,
+      "measured": 70.0,
+      "points": [
+        [
+          131.0,
+          126.0
+        ],
+        [
+          131.0,
+          196.0
+        ]
+      ]
+    },
+    {
+      "handle": "12A",
+      "id": "OD03",
+      "dimtype": 0,
+      "template": "Ø<>±0.1",
+      "block": "*D9",
+      "display": [
+        "Ø56±0.1"
+      ],
+      "raw": 56.0,
+      "factor": 1.0,
+      "measured": 56.0,
+      "points": [
+        [
+          178.0,
+          133.0
+        ],
+        [
+          178.0,
+          189.0
+        ]
+      ]
+    },
+    {
+      "handle": "131",
+      "id": "OD04",
+      "dimtype": 0,
+      "template": "Ø<>±0.05",
+      "block": "*D10",
+      "display": [
+        "Ø36±0.05"
+      ],
+      "raw": 36.0,
+      "factor": 1.0,
+      "measured": 36.0,
+      "points": [
+        [
+          213.0,
+          143.0
+        ],
+        [
+          213.0,
+          179.0
+        ]
+      ]
+    },
+    {
+      "handle": "138",
+      "id": "OD05",
+      "dimtype": 0,
+      "template": "Ø<> 0/-0.02",
+      "block": "*D11",
+      "display": [
+        "Ø42",
+        "0",
+        "-0.02"
+      ],
+      "raw": 42.0,
+      "factor": 1.0,
+      "measured": 42.0,
+      "points": [
+        [
+          235.0,
+          140.0
+        ],
+        [
+          235.0,
+          182.0
+        ]
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "handle": "49",
+      "id": "",
+      "layer": "NOTES",
+      "kind": "TEXT",
+      "text": "GB Mechanical Skills"
+    },
+    {
+      "handle": "4A",
+      "id": "",
+      "layer": "NOTES",
+      "kind": "TEXT",
+      "text": "第一角画法    单位 mm"
+    },
+    {
+      "handle": "4B",
+      "id": "",
+      "layer": "NOTES",
+      "kind": "TEXT",
+      "text": "教学草图   禁止加工"
+    },
+    {
+      "handle": "4C",
+      "id": "",
+      "layer": "NOTES",
+      "kind": "TEXT",
+      "text": "材料 / MATERIAL"
+    },
+    {
+      "handle": "4D",
+      "id": "",
+      "layer": "NOTES",
+      "kind": "TEXT",
+      "text": "45 钢"
+    },
+    {
+      "handle": "4E",
+      "id": "",
+      "layer": "NOTES",
+      "kind": "TEXT",
+      "text": "A3"
+    },
+    {
+      "handle": "4F",
+      "id": "",
+      "layer": "NOTES",
+      "kind": "TEXT",
+      "text": "1:1"
+    },
+    {
+      "handle": "50",
+      "id": "",
+      "layer": "NOTES",
+      "kind": "TEXT",
+      "text": "STEP   /   投影复核"
+    },
+    {
+      "handle": "51",
+      "id": "",
+      "layer": "NOTES",
+      "kind": "TEXT",
+      "text": "带槽导向套"
+    },
+    {
+      "handle": "52",
+      "id": "",
+      "layer": "NOTES",
+      "kind": "TEXT",
+      "text": "GA-01 / A"
+    },
+    {
+      "handle": "D7",
+      "id": "",
+      "layer": "NOTES",
+      "kind": "TEXT",
+      "text": "A"
+    },
+    {
+      "handle": "DA",
+      "id": "",
+      "layer": "NOTES",
+      "kind": "TEXT",
+      "text": "A"
+    },
+    {
+      "handle": "119",
+      "id": "",
+      "layer": "NOTES",
+      "kind": "TEXT",
+      "text": "A–A"
+    },
+    {
+      "handle": "141",
+      "id": "",
+      "layer": "NOTES",
+      "kind": "TEXT",
+      "text": "技术要求"
+    },
+    {
+      "handle": "142",
+      "id": "",
+      "layer": "NOTES",
+      "kind": "TEXT",
+      "text": "1    环槽由右端面定位，槽宽与槽底直径分别检验。"
+    },
+    {
+      "handle": "143",
+      "id": "",
+      "layer": "NOTES",
+      "kind": "TEXT",
+      "text": "2    孔与外圆的关联公差、表面要求须按装配功能另行确认。"
+    },
+    {
+      "handle": "144",
+      "id": "",
+      "layer": "NOTES",
+      "kind": "TEXT",
+      "text": "3    图样供方案复核，技术条件与检测方法须经审签。"
+    }
+  ],
+  "controls": [
+    {
+      "id": "ID01",
+      "handles": [
+        "DB"
+      ],
+      "found": [
+        "DB"
+      ],
+      "expected": {
+        "nominal": 22,
+        "template": "Ø<> +0.02/0",
+        "display": [
+          "Ø22",
+          "+0.02",
+          "0"
+        ],
+        "points": [
+          [
+            78.0,
+            150.0
+          ],
+          [
+            78.0,
+            172.0
+          ]
+        ],
+        "lower": 0,
+        "upper": 0.02,
+        "scale": 1,
+        "control": {
+          "id": "ID01",
+          "diameter": 22,
+          "lower": 0,
+          "upper": 0.02
+        }
+      },
+      "labels": [],
+      "measured": [
+        22.0
+      ]
+    },
+    {
+      "id": "L01",
+      "handles": [
+        "10F"
+      ],
+      "found": [
+        "10F"
+      ],
+      "expected": {
+        "nominal": 176,
+        "template": "<>±0.1",
+        "display": [
+          "176±0.1"
+        ],
+        "points": [
+          [
+            78.0,
+            184.0
+          ],
+          [
+            254.0,
+            182.0
+          ]
+        ],
+        "lower": -0.1,
+        "upper": 0.1,
+        "scale": 1,
+        "control": {
+          "id": "L01",
+          "from": 0,
+          "to": 5,
+          "length": 176,
+          "lower": -0.1,
+          "upper": 0.1
+        }
+      },
+      "labels": [],
+      "measured": [
+        176.0
+      ]
+    },
+    {
+      "id": "L02",
+      "handles": [
+        "FB"
+      ],
+      "found": [
+        "FB"
+      ],
+      "expected": {
+        "nominal": 38,
+        "template": "<>±0.05",
+        "display": [
+          "38±0.05"
+        ],
+        "points": [
+          [
+            78.0,
+            184.0
+          ],
+          [
+            116.0,
+            196.0
+          ]
+        ],
+        "lower": -0.05,
+        "upper": 0.05,
+        "scale": 1,
+        "control": {
+          "id": "L02",
+          "from": 0,
+          "to": 1,
+          "length": 38,
+          "lower": -0.05,
+          "upper": 0.05
+        }
+      },
+      "labels": [],
+      "measured": [
+        38.0
+      ]
+    },
+    {
+      "id": "L03",
+      "handles": [
+        "F1"
+      ],
+      "found": [
+        "F1"
+      ],
+      "expected": {
+        "nominal": 30,
+        "template": "<>±0.05",
+        "display": [
+          "30±0.05"
+        ],
+        "points": [
+          [
+            116.0,
+            196.0
+          ],
+          [
+            146.0,
+            196.0
+          ]
+        ],
+        "lower": -0.05,
+        "upper": 0.05,
+        "scale": 1,
+        "control": {
+          "id": "L03",
+          "from": 1,
+          "to": 2,
+          "length": 30,
+          "lower": -0.05,
+          "upper": 0.05
+        }
+      },
+      "labels": [],
+      "measured": [
+        30.0
+      ]
+    },
+    {
+      "id": "L04",
+      "handles": [
+        "105"
+      ],
+      "found": [
+        "105"
+      ],
+      "expected": {
+        "nominal": 38,
+        "template": "<>±0.05",
+        "display": [
+          "38±0.05"
+        ],
+        "points": [
+          [
+            216.0,
+            182.0
+          ],
+          [
+            254.0,
+            182.0
+          ]
+        ],
+        "lower": -0.05,
+        "upper": 0.05,
+        "scale": 1,
+        "control": {
+          "id": "L04",
+          "from": 5,
+          "to": 4,
+          "length": 38,
+          "lower": -0.05,
+          "upper": 0.05
+        }
+      },
+      "labels": [],
+      "measured": [
+        38.0
+      ]
+    },
+    {
+      "id": "L05",
+      "handles": [
+        "E7"
+      ],
+      "found": [
+        "E7"
+      ],
+      "expected": {
+        "nominal": 6,
+        "template": "<>±0.03",
+        "display": [
+          "6±0.03"
+        ],
+        "points": [
+          [
+            210.0,
+            189.0
+          ],
+          [
+            216.0,
+            182.0
+          ]
+        ],
+        "lower": -0.03,
+        "upper": 0.03,
+        "scale": 1,
+        "control": {
+          "id": "L05",
+          "from": 4,
+          "to": 3,
+          "length": 6,
+          "lower": -0.03,
+          "upper": 0.03
+        }
+      },
+      "labels": [],
+      "measured": [
+        6.0
+      ]
+    },
+    {
+      "id": "OD01",
+      "handles": [
+        "11A"
+      ],
+      "found": [
+        "11A"
+      ],
+      "expected": {
+        "nominal": 46,
+        "template": "Ø<> 0/-0.02",
+        "display": [
+          "Ø46",
+          "0",
+          "-0.02"
+        ],
+        "points": [
+          [
+            97.0,
+            138.0
+          ],
+          [
+            97.0,
+            184.0
+          ]
+        ],
+        "lower": -0.02,
+        "upper": 0,
+        "scale": 1,
+        "control": {
+          "id": "OD01",
+          "diameter": 46,
+          "lower": -0.02,
+          "upper": 0
+        }
+      },
+      "labels": [],
+      "measured": [
+        46.0
+      ]
+    },
+    {
+      "id": "OD02",
+      "handles": [
+        "123"
+      ],
+      "found": [
+        "123"
+      ],
+      "expected": {
+        "nominal": 70,
+        "template": "Ø<>±0.1",
+        "display": [
+          "Ø70±0.1"
+        ],
+        "points": [
+          [
+            131.0,
+            126.0
+          ],
+          [
+            131.0,
+            196.0
+          ]
+        ],
+        "lower": -0.1,
+        "upper": 0.1,
+        "scale": 1,
+        "control": {
+          "id": "OD02",
+          "diameter": 70,
+          "lower": -0.1,
+          "upper": 0.1
+        }
+      },
+      "labels": [],
+      "measured": [
+        70.0
+      ]
+    },
+    {
+      "id": "OD03",
+      "handles": [
+        "12A"
+      ],
+      "found": [
+        "12A"
+      ],
+      "expected": {
+        "nominal": 56,
+        "template": "Ø<>±0.1",
+        "display": [
+          "Ø56±0.1"
+        ],
+        "points": [
+          [
+            178.0,
+            133.0
+          ],
+          [
+            178.0,
+            189.0
+          ]
+        ],
+        "lower": -0.1,
+        "upper": 0.1,
+        "scale": 1,
+        "control": {
+          "id": "OD03",
+          "diameter": 56,
+          "lower": -0.1,
+          "upper": 0.1
+        }
+      },
+      "labels": [],
+      "measured": [
+        56.0
+      ]
+    },
+    {
+      "id": "OD04",
+      "handles": [
+        "131"
+      ],
+      "found": [
+        "131"
+      ],
+      "expected": {
+        "nominal": 36,
+        "template": "Ø<>±0.05",
+        "display": [
+          "Ø36±0.05"
+        ],
+        "points": [
+          [
+            213.0,
+            143.0
+          ],
+          [
+            213.0,
+            179.0
+          ]
+        ],
+        "lower": -0.05,
+        "upper": 0.05,
+        "scale": 1,
+        "control": {
+          "id": "OD04",
+          "diameter": 36,
+          "lower": -0.05,
+          "upper": 0.05
+        }
+      },
+      "labels": [],
+      "measured": [
+        36.0
+      ]
+    },
+    {
+      "id": "OD05",
+      "handles": [
+        "138"
+      ],
+      "found": [
+        "138"
+      ],
+      "expected": {
+        "nominal": 42,
+        "template": "Ø<> 0/-0.02",
+        "display": [
+          "Ø42",
+          "0",
+          "-0.02"
+        ],
+        "points": [
+          [
+            235.0,
+            140.0
+          ],
+          [
+            235.0,
+            182.0
+          ]
+        ],
+        "lower": -0.02,
+        "upper": 0,
+        "scale": 1,
+        "control": {
+          "id": "OD05",
+          "diameter": 42,
+          "lower": -0.02,
+          "upper": 0
+        }
+      },
+      "labels": [],
+      "measured": [
+        42.0
+      ]
+    }
+  ],
+  "outlines": {
+    "expected": 25,
+    "actual": 25,
+    "missing": 0,
+    "extra": 0
+  },
+  "sha256": "c7abb6e3c5745ca2289c00b626312a2068a069719a8b63f15828f9f372b70aaa",
+  "reference_sha256": "131805d0d868efa6615cac789c2ab23912bcba3432a16d5a790cf76f5a800ca1"
+}
