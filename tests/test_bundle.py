@@ -26,7 +26,7 @@ class CatalogTest(unittest.TestCase):
 
     def test_skills(self):
         skills = search("", "skill")
-        self.assertEqual(len(skills), 13)
+        self.assertEqual(len(skills), 14)
         for row in skills:
             base = ROOT / "skills" / row["id"]
             self.assertIn("name: " + row["id"], (base / "SKILL.md").read_text("utf8"))

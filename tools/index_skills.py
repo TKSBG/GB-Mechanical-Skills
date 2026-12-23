@@ -20,7 +20,7 @@ def main():
     records = json.loads((catalog / "sources.json").read_text("utf8"))
     for skill in skills:
         base = ROOT / "skills" / skill["id"]
-        if not re.fullmatch(r"gb-[a-z-]+", skill["id"]):
+        if not re.fullmatch(r"(?:gb-[a-z-]+|mechanical-engineering-drawing)", skill["id"]):
             raise ValueError("Invalid skill id")
         if skill["id"] in ("gb-reference-search", "gb-handbook-guide"):
             (base / "scripts").mkdir(exist_ok=True)

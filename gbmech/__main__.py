@@ -15,16 +15,32 @@ def main():
     sub = cli.add_subparsers(dest="action", required=True)
     sub.add_parser("search", help="Look up standards, handbooks and skills")
     for name, help_text in [
+        ("shaft", "Dimension a supported shaft or sleeve from STEP and explicit intent"),
+        ("audit-dxf", "Read back dimensions and compare against a projection"),
         ("demo", "Rebuild the DS-002 example from its verified input files"),
         ("part", "Propose projections and a candidate route for your STEP solid"),
         ("process", "Check an explicit plan and prepare process and inspection cards"),
     ]:
         command = sub.add_parser(name, help=help_text)
+        if name == "shaft":
+            command.add_argument("--intent", type=Path, required=True)
+        if name == "audit-dxf":
+            command.add_argument("--projection", type=Path)
         if name != "demo":
             command.add_argument("file", type=Path)
         command.add_argument("--out", type=Path, required=True)
     args = cli.parse_args()
     try:
+        if args.action == "audit-dxf":
+            from .dxf_review import review
+            r = review(args.file, args.out, projection=args.projection)
+            print(json.dumps(r["summary"], ensure_ascii=False))
+            return int(bool(r["issues"] or r["warnings"]))
+        if args.action == "shaft":
+            from .shaft import generate
+            r = generate(args.file, args.intent, args.out)
+            print(args.out / "drawing.dxf", r["dimension_count"], "dimensions")
+            return 0
         if args.action == "process":
             from .process import generate
             result = generate(args.file, args.out)

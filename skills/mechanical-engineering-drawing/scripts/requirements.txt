@@ -1,0 +1,5 @@
+cadquery-ocp>=7.9,<7.10
+ezdxf>=1.4,<2
+Pillow>=10.3
+pypdfium2>=5.13,<6
+reportlab>=4.2,<5

@@ -1,0 +1,4 @@
+interface:
+  display_name: "机械设计工程图 · 总技能"
+  short_description: "从三维模型到二维图、尺寸与公差审查、工艺卡和首件复核，一套本地工具。"
+  default_prompt: "使用 $mechanical-engineering-drawing 从我提供的 STEP 建立投影、核对标注依据并生成工艺和首件检查包。"

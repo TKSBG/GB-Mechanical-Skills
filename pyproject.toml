@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "gb-mechanical-skills"
-version = "0.1.0"
+version = "0.2.0"
 description = "Search mechanical design references and trace STEP geometry to drawings, process plans and first-article checks."
 requires-python = ">=3.10"
 readme = "README.md"

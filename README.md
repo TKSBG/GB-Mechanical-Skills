@@ -1,10 +1,38 @@
-# GB Mechanical Skills · 从 STEP 到首件检验
+# GB Mechanical Skills · 机械设计工程图
+
+[**下载总 Skill**](https://github.com/TKSBG/GB-Mechanical-Skills/releases/latest/download/mechanical-engineering-drawing.zip) · [阶梯轴审查报告](https://tksbg.github.io/GB-Mechanical-Skills/workbench/review.html) · [导向套尺寸图](https://tksbg.github.io/GB-Mechanical-Skills/sleeve/review.html) · [首检圈号图](https://tksbg.github.io/GB-Mechanical-Skills/workbench/balloons.pdf)
+
+一个文件夹带齐 13 个专题的出图方法、标准和手册索引、计算程序与两套实物几何案例。无需安装 CAD 或 MCP。输入 STEP，查看投影、核对尺寸和公差，追到工序与首检记录。
 
 **把槽宽标出来，车工就知道槽开在哪里了吗？** 打开轴的剖视图，点选 35 和 7 两个尺寸，沿着每个标注找到负责工序、测量方法和首检记录。
 
 [**在线查国标、手册和技能**](https://tksbg.github.io/GB-Mechanical-Skills/) · [**交互读图**](https://tksbg.github.io/GB-Mechanical-Skills/case/index.html#C05) · [下载安装包](https://github.com/TKSBG/GB-Mechanical-Skills/releases/latest) · [English](README.en.md)
 
 [![点击图上标注，查看槽定位尺寸对应的加工工序和首检要求](docs/case.png)](https://tksbg.github.io/GB-Mechanical-Skills/case/index.html#C05)
+
+## 只装一个 Skill
+
+将 [mechanical-engineering-drawing](skills/mechanical-engineering-drawing/SKILL.md) 整个文件夹放入智能体的技能目录，例如 `~/.codex/skills/`。重开会话可用 `$mechanical-engineering-drawing`。也可以直接进入解压后的文件夹，在 Python 3.12 虚拟环境中执行。
+
+```sh
+python -m pip install -r scripts/requirements.txt
+python scripts/draw.py demo --out out/spindle
+python scripts/draw.py verify out/spindle
+```
+
+打开 `out/spindle/review.html`。先看 [DXF 回读](docs/dxf-review.md) 与 PDF 图面检查，再对照[工艺](docs/process.md)、[圈号](docs/balloons.md)和[实测表](docs/first-article.md)。另有 [19 个可运行算例](skills/mechanical-engineering-drawing/references/calculations.md)，覆盖尺寸链、配合、几何公差、装配与过程能力。检索和数值计算只需 Python 标准库。
+
+### 换一根带槽导向套
+
+[GA-01 模型](https://tksbg.github.io/GB-Mechanical-Skills/guide.step)含五段外圆和一个直通孔。[设计输入](examples/shaft/intent.json)独立给出 11 项控制。试着删掉 L04，槽宽仍在，程序会拒绝缺少轴向定位依据的方案。
+
+```sh
+python assets/shaft/make_step.py out/guide.step
+python scripts/draw.py shaft out/guide.step --intent assets/shaft/intent.json --out out/guide
+python scripts/draw.py part out/guide.step --out out/projection
+```
+
+[轴套模式](docs/shaft.md)支持 1～8 段同轴圆柱和可选等径通孔。`part` 模式为其他单件生成未标尺寸的投影草案。倒角、圆角、偏孔等复杂特征和功能公差须独立设计。自动结果供复核，不可直接投产。
 
 ## 先看一根空心阶梯轴
 
@@ -34,12 +62,13 @@ python -m gbmech demo --out out/spindle
 
 **中望机械版**　原图供对照。自动重建的 DXF 使用通用图元，曲线可能离散化。原生 DWG 标注须在相应 CAD 环境建立、回读并打印复核。可另用[中望只读 MCP](https://github.com/TKSBG/zwcad-mechanical-mcp) 和 [DimSift](https://github.com/TKSBG/DimSift) 查 DXF 与 PDF。
 
-## 13 个可以单独使用的 Skill
+## 总技能与 13 个独立专题
 
-[下载整包](https://tksbg.github.io/GB-Mechanical-Skills/files/skills.zip)。也可以单独复制下表中的文件夹到智能体技能目录，例如 `~/.codex/skills/`。保留相对目录，遇到同名先比较版本。重新打开会话后可按文件夹名调用。技能提供审查步骤和资料入口，投影与报告生成需要配套 Python 程序。
+[下载整包](https://tksbg.github.io/GB-Mechanical-Skills/files/skills.zip)。也可以单独复制下表中的文件夹到智能体技能目录，例如 `~/.codex/skills/`。保留相对目录，遇到同名先比较版本。重新打开会话后可按文件夹名调用。总技能附带 Python 工具。只做专题审查时，可单独取用对应条目。
 
 | 介绍与用法 | 可以这样问 | 单独下载 |
 |---|---|---|
+| [机械设计工程图 · 总技能](skills/mechanical-engineering-drawing/SKILL.md) | 读取 STEP，出轴套图，检查槽定位，再做工艺与首件复核。 | [ZIP](https://tksbg.github.io/GB-Mechanical-Skills/files/mechanical-engineering-drawing.zip) |
 | [从三维模型到首件](skills/gb-mechanical-workflow/SKILL.md) | 用这个轴的 STEP 和 B 版图生成审图、工艺和首检包。 | [ZIP](https://tksbg.github.io/GB-Mechanical-Skills/files/gb-mechanical-workflow.zip) |
 | [国标版本检索](skills/gb-reference-search/SKILL.md) | 按发图日查粗糙度表示法，哪些版本仍待实施？ | [ZIP](https://tksbg.github.io/GB-Mechanical-Skills/files/gb-reference-search.zip) |
 | [设计与工艺手册查用](skills/gb-handbook-guide/SKILL.md) | 给薄壁轴套选加工和测量资料，列出查表前缺哪些信息。 | [ZIP](https://tksbg.github.io/GB-Mechanical-Skills/files/gb-handbook-guide.zip) |
@@ -73,9 +102,11 @@ python -m gbmech search 定位 --kind skill --json
 
 ```sh
 python -m unittest discover -s tests -v
+python -m pip install -r skills/mechanical-engineering-drawing/scripts/requirements.txt
+python tools/sync_master.py --check
 python tools/build_site.py site
 ```
 
-测试按环境跳过未安装的可选依赖。网站构建需要 drawing 依赖，目标目录须为新目录。更新题录后运行 `python tools/index_skills.py` 刷新专题清单与独立资料包。欢迎用合成模型和可核验的官方链接补充案例。勿上传涉密图样。
+测试按环境跳过未安装的可选依赖。网站构建需要完整出图依赖，目标目录须为新目录。更新题录后运行 `python tools/index_skills.py`，再执行 `python tools/sync_master.py` 刷新独立包。欢迎用合成模型和可核验的官方链接补充案例。勿上传涉密图样。
 
 [Apache-2.0](LICENSE) · [示例来源](NOTICE) · 独立开源项目。教学资料不得用于生产放行。
