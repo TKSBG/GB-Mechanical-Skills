@@ -1,0 +1,4 @@
+interface:
+  display_name: "首件检验与判定"
+  short_description: "从图样特征到首件记录逐项追溯，设计量具、测点、采样和不确定度判定，排查漏检和重复实例。"
+  default_prompt: "使用 $gb-first-article，把两端圆跳动和孔圆柱度拆成首件检查项，标明基准和测点。"

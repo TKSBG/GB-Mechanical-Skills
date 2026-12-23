@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DS-002 · 从 STEP 到首件</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f4f6;font:15px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;color:#163147}
+header{background:#102c41;color:#fff;padding:16px max(18px,4vw);display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+header a{color:#99ece2}header strong{font-size:18px;flex:1}main{max-width:1520px;margin:auto;padding:22px 3.8vw}
+a{color:#04695d;text-decoration:none;font-weight:600}a:hover{text-decoration:underline}
+h1{font-size:clamp(23px,2.3vw,32px);margin:0 0 7px}p{margin:0 0 14px;color:#516678}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+button,select,nav a{background:white;cursor:pointer;border:1px solid #ccdadf;padding:7px 12px;border-radius:6px;color:#254357;font:inherit}
+nav a:hover,button:hover{border-color:#197769}
+button[aria-pressed=true]{background:#075e56;color:white;border-color:#075e56}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+#paper,aside{border-radius:10px;background:white;border:1px solid #d2dfe4;overflow:hidden}
+#paper svg,#paper img{width:100%;height:auto;display:block}#paper g[id]{cursor:pointer}#paper g.selected *{stroke:#d34215!important;stroke-width:.52!important}
+#paper g.selected text{fill:#c42e0c!important;stroke:none!important;font-weight:bold}
+#paper g.selected{filter:drop-shadow(0px 0px 1px #ff790983)}
+aside{padding:18px}select{width:100%;font-size:15px}small{color:#506a76;letter-spacing:.5px}h2{font-size:25px;line-height:1.35;overflow-wrap:anywhere;margin:16px 0 5px;color:#005b50}
+label{display:block;font-weight:600;margin-bottom:7px}
+dl{display:grid;grid-template-columns:72px minmax(0,1fr);gap:11px 8px;padding-top:14px;border-top:1px solid #d2e3ea}
+dt{color:#657b87}dd{margin:0;overflow-wrap:anywhere}aside a{display:inline-block;margin:5px 12px 0 0}footer{padding:19px 0 30px;font-size:14px;color:#516678}
+#back{margin:0 0 12px}#back a{margin-right:12px}#next,#prev{width:48%;margin-top:12px}#next{float:right}
+@media(max-width:870px){.grid{grid-template-columns:1fr}nav a,button{font-size:14px;padding:5px 9px}header{font-size:13px;gap:10px}main{padding:15px}h2{font-size:21px}aside{padding:15px}#paper{overflow-x:auto}#paper svg{min-width:610px}}
+@media print{body{background:white}header,nav,aside,footer,h1,p,#back{display:none}.grid{display:block}main{padding:0}}
+</style>
+<header><strong>GB Mechanical Skills</strong><a href="https://tksbg.github.io/GB-Mechanical-Skills/">查标准与技能 ↗</a><a href="https://github.com/TKSBG/GB-Mechanical-Skills">GitHub ↗</a></header>
+<main>
+<h1>一个槽怎样从图纸走到首检单？</h1>
+<p>DS-002 · 空心阶梯轴　选择图上标注或右侧特性，核对原始要求、负责工序和检验方法。橙色表示选中。</p>
+<nav>
+<button id="sheet" aria-pressed="true">二维投影</button><button id="ops" aria-pressed="false">六道工序</button>
+<a href="after.pdf" target="_blank" rel="noopener">中望原图 B ↗</a><a href="process.html" target="_blank" rel="noopener">工序卡与首检表 ↗</a>
+<a href="spindle.step" download>STEP ↓</a><a href="drawing.dxf" download>DXF ↓</a>
+</nav>
+<div class="grid">
+<div id="paper"><div id="drawing">__SHEET__</div><div id="process" hidden><img src="stages.svg" alt="六道工序接收和转序状态"></div></div>
+<aside>
+<label for="controls">图样要求 · 20 项</label>
+<select id="controls"></select>
+<button id="prev">上一项</button><button id="next">下一项</button>
+<section aria-live="polite"><h2 id="raw"></h2><p id="note"></p>
+<dl><dt>形成工序</dt><dd id="op"></dd><dt>基准引用</dt><dd id="datum"></dd><dt>首检编号</dt><dd id="marks"></dd><dt>检验方法</dt><dd id="method"></dd><dt>DXF 句柄</dt><dd id="handle"></dd></dl></section>
+<small>下载可编辑记录</small><br>
+<a href="operations.csv">工序路线</a><a href="coordinates.csv">坐标</a><a href="allowances.csv">余量</a><a href="inspection.csv">首检</a>
+</aside></div>
+<footer>产品要求取自教学用 B 图。页面展示由同版 STEP 和显式标注计划生成的通用 DXF 预览。工艺为待核方案，测量栏为空，禁止据此生产。<br>
+<a href="projection.json">投影记录</a> · <a href="route.json">几何推断</a> · <a href="trace.json">逐项关联</a> · <a href="process-review.json">工艺复核</a> · <a href="manifest.json">文件校验</a></footer>
+</main>
+<script>
+const rows=__TRACE__, $=id=>document.getElementById(id),sel=$('controls');
+const tips={C05:'从右端面到槽右壁，右端为零且向右为正时 Z = −35。',C06:'宽度给出两壁间距。配合 C05 才能得到左壁 Z = −42。',D05:'槽底直径单独控制，不能代替槽宽和槽的轴向定位。',D04:'该段长度由轴向尺寸链推得，极限为 53.70～54.30 mm。',C14:'通用表面要求分解为 11 处记录，逐面核实。'};
+function show(i){
+ sel.selectedIndex=(i+rows.length)%rows.length;
+ const r=rows[sel.selectedIndex];
+ document.querySelectorAll('#drawing g.selected').forEach(n=>n.classList.remove('selected'));
+ $(r.id).classList.add('selected');
+ $('raw').textContent=r.raw+' '+r.unit;
+ $('note').textContent=tips[r.id]||r.title;
+ $('op').textContent=r.operation+' → OP50 终检';
+ $('marks').textContent=r.checks.join('、');
+ $('method').textContent=r.method;
+ $('datum').textContent=r.datum||'见图样及工序说明';
+ $('handle').textContent=r.handles.join(' · ');
+}
+rows.forEach((r,i)=>{sel.add(new Option(r.id+'　'+r.title,r.id));$(r.id).addEventListener('click',()=>show(i))});
+sel.onchange=()=>show(sel.selectedIndex);$('prev').onclick=()=>show(sel.selectedIndex-1);$('next').onclick=()=>show(sel.selectedIndex+1);
+function tab(ops){
+ $('process').hidden=!ops;$('drawing').hidden=ops;
+ $('sheet').setAttribute('aria-pressed',!ops);$('ops').setAttribute('aria-pressed',ops);
+}
+$('sheet').onclick=()=>tab(false);$('ops').onclick=()=>tab(true);
+const pick=rows.findIndex(r=>r.id===location.hash.slice(1));
+show(pick>=0?pick:rows.findIndex(r=>r.id==='C05'));
+</script>
+</html>

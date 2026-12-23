@@ -1,0 +1,4 @@
+interface:
+  display_name: "尺寸漏标与定位"
+  short_description: "按特征检查尺寸漏标、孔槽定位、圆角与退刀、尺寸链闭合和重复约束。"
+  default_prompt: "使用 $gb-dimension-audit，槽宽 7 已有，车工能从已标尺寸找出左右槽壁吗？"

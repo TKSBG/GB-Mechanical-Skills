@@ -1,0 +1,4 @@
+interface:
+  display_name: "装夹与工序余量"
+  short_description: "校核装夹接触、转序裕量、毛坯偏心、热处理变形、车磨和单面加工的最坏剩余余量。"
+  default_prompt: "使用 $gb-setup-allowance，给定毛坯范围和最大偏心，判断精车余量是否足够。"

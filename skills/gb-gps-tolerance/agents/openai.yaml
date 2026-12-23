@@ -1,0 +1,4 @@
+interface:
+  display_name: "尺寸与几何公差设计"
+  short_description: "从功能间隙和接触关系制定配合、基准、尺寸链和几何公差方案，复核公差带、引线指向及检验能力。"
+  default_prompt: "使用 $gb-gps-tolerance，给轴颈相对内孔的圆跳动设计检查方法，并说明缺哪些装配输入。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "无上下文独立读图"
+  short_description: "让独立读者仅凭交付图还原特征、坐标和验收条件，再与模型、意图和工艺逐项对照。"
+  default_prompt: "使用 $gb-blind-read，只给审图人打印图，先锁定读数，再与设计意图做差异清单。"

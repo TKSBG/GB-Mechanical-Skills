@@ -1,0 +1,4 @@
+interface:
+  display_name: "中望机械版标注回读"
+  short_description: "用本机中望机械版命令目录和 DXF 实体复核剖切、尺寸、几何公差框、粗糙度、引线与打印图。"
+  default_prompt: "使用 $gb-zwcad-review，核对本机中望的剖切和半径命令，再检查导出 DXF 的原生对象。"

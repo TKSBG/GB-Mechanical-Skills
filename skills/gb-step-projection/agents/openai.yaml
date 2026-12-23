@@ -1,0 +1,4 @@
+interface:
+  display_name: "STEP 投影和剖切"
+  short_description: "从 STEP 实体规划第一角视图、真实剖切与局部放大。排查轴套缺线、剖面误填和视图投影方向。"
+  default_prompt: "使用 $gb-step-projection，轴向全剖为什么少了一条槽后缘？按模型复核并重排端视。"

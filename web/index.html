@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="搜索机械制图与加工工艺相关国标、行标和设计手册。独立下载各项 Agent Skills，查看从空心阶梯轴 STEP 到工程图、工序卡及首检记录的完整案例。">
+<title>机械制图与加工工艺 · GB Mechanical Skills</title>
+<style>
+:root{--ink:#122d44;--muted:#4d6374;--sea:#026d62;--line:#d9e3e7;--mint:#76f0d1;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+html{scroll-padding-top:12px}
+body{margin:0;background:#f2f6f7;color:var(--ink);font:15px/1.65 "Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif}
+button,input,select{font:inherit;color:inherit}
+button,a,select{cursor:pointer;touch-action:manipulation}
+a{color:var(--sea);text-decoration:none}
+button{border:0;background:none;padding:0}
+a:hover,button:hover{color:#00514a;text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:3px solid #118eae;outline-offset:3px}
+svg{width:18px;height:18px;flex-shrink:0;vertical-align:middle}
+.wrap{width:min(1192px,92%);margin:auto}
+.top{background:#10283e;color:white}
+.top a{color:inherit}
+.top a:hover{color:var(--mint)}
+header,.group,.btn,.bar,.nav,.above,.actions,.tags,.foot,.meta,.search,.logo{display:flex;align-items:center}
+header{height:68px;justify-content:space-between;border-bottom:1px solid #ffffff24;gap:12px}
+.logo{font-size:19px;font-weight:650;gap:10px;letter-spacing:-.35px}
+.logo svg{width:35px;height:35px;color:var(--mint)}
+header .group{font-size:14px;gap:28px;color:#dce9ef}
+.btn,.actions a,.actions button{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:600;white-space:nowrap}
+.hero{position:relative;background:radial-gradient(ellipse 50% 126% at 78% 45%,#1d5169 0%,transparent 88%),#10283e;isolation:isolate}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(#c2ffff0c 1px,transparent 1px),linear-gradient(90deg,#c2ffff0c 1px,transparent 1px);background-size:24px 24px;mask-image:linear-gradient(90deg,transparent 8%,#000 70%)}
+.split{display:grid;grid-template-columns:1fr 1.13fr;align-items:center;gap:34px;padding:19px 0 65px}
+.kicker{display:flex;align-items:center;gap:11px;font:13px var(--mono);color:var(--mint);letter-spacing:1.4px}
+.kicker:before{content:"";background:currentColor;width:26px;height:2px}
+h1{font-size:clamp(30px,3.2vw,44px);letter-spacing:.4px;line-height:1.32;margin:13px 0 9px}
+.hero p{margin:0 0 25px;color:#c4d8e4}
+.cta{gap:20px;flex-wrap:wrap;font-size:14px}
+.top .primary{padding:11px 18px;border-radius:7px;background:var(--mint);color:#0b3243;gap:15px}
+.top .primary:hover{background:#a7ffe8;color:#0b3243;text-decoration:none}
+.plate{position:relative;display:block;aspect-ratio:2.1;overflow:hidden;mix-blend-mode:screen}
+.plate img{position:absolute;width:108%;top:-16.9%;left:-7.4%;filter:invert(1);mix-blend-mode:screen}
+.plate:hover img{filter:invert(1) brightness(1.35)}
+.controls{position:relative;margin-top:-44px}
+.search{height:70px;background:#fff;box-shadow:0 6px 22px #0a263717;border-radius:10px;padding:0 23px;gap:16px;border:1px solid #ccdadf}
+.search:focus-within{box-shadow:0 0 0 3px #24a89866}
+.search svg{color:var(--sea);width:26px;height:26px}
+.search input{flex:1;background:none;border:0;outline:0;min-width:40px;font-size:18px}
+.search input::placeholder{color:#5a7180}
+.search input::-webkit-search-cancel-button{display:none}
+kbd{font:16px var(--mono);background:#f1f5f6;border:1px solid var(--line);padding:3px 10px;border-radius:5px;color:var(--muted)}
+.search button{font-size:14px;color:var(--sea);font-weight:600}
+.suggest{gap:18px;color:var(--muted);font-size:13px;margin:11px 0 20px;padding-left:4px;flex-wrap:wrap}
+.suggest button{color:#096961}
+.bar,.above,.foot{justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bar{border-bottom:1px solid #cad8de}
+.nav{gap:27px;align-self:stretch}
+.nav button{padding:9px 0 13px;font-size:16px;color:var(--muted);font-weight:600}
+.nav button[aria-pressed=true]{color:var(--sea);box-shadow:0 3px var(--sea)}
+.nav span{font:13px var(--mono);margin-left:6px}
+.filters{gap:9px;flex-wrap:wrap;padding-bottom:8px}
+select{background:#fff;border:1px solid #c7d5dd;padding:7px 10px;border-radius:7px;font-size:14px}
+.above{font-size:13px;color:var(--muted);margin:15px 2px 11px}
+.above .group{gap:15px}
+#reset{font-weight:600;color:var(--sea)}
+#results{border:1px solid var(--line);background:#fff;border-radius:10px;overflow:hidden}
+article{padding:17px 23px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 21px;scroll-margin:25px}
+article+article{border-top:1px solid #dfe7ea}
+article:hover,article.expanded{background:#f9fcfc}
+article>div{min-width:0}
+.meta,.tags,.actions{flex-wrap:wrap}
+.meta{gap:5px 12px;color:#52697a;font-size:13px}
+.meta b{color:#05665c;background:#e0f5ee;padding:1px 8px;font-weight:600;border-radius:4px}
+.standard .meta b{font:600 14px var(--mono);color:#154e83;background:#e7f1fd;padding:4px 8px}
+.handbook .meta b{color:#57437b;background:#f0ecff}
+.meta em{font-style:normal;font-weight:600}
+.current{color:#026959}.later{color:#a35500}.past{color:#ae3d3d}
+h2{font-size:18px;line-height:1.52;letter-spacing:.1px;margin:5px 0 3px}
+h2 button{text-align:left}
+h2 button:after{content:"";display:inline-block;width:6px;height:6px;border-right:1.5px solid #5d7483;border-bottom:1.5px solid #5d7483;transform:rotate(45deg);margin:0 0 4px 11px}
+h2 button[aria-expanded=true]:after{transform:rotate(225deg);margin-bottom:1px}
+.desc,.details p{margin:0;font-size:14px;color:var(--muted)}
+.actions{gap:16px;font-size:14px;color:var(--sea);justify-content:flex-end}
+.actions .box{background:white;border:1px solid #abcac7;padding:6px 13px;border-radius:6px;min-width:92px}
+.actions .box:hover{background:#e6f6f0;text-decoration:none}
+.details{grid-column:1/-1;border-left:3px solid #77beaf;background:#edf5f5;border-radius:3px;padding:13px 17px;margin:5px 0}
+.details p{word-break:break-word;color:#314a5c}
+.details p+p{margin-top:5px}
+.tags{gap:6px;margin-top:9px;font-size:13px}
+.tags button{border-radius:4px;background:#fff;color:#175d58;border:1px solid var(--line);padding:3px 9px}
+.empty{padding:48px 20px;text-align:center;color:var(--muted)}
+.empty button{color:var(--sea);font-weight:600;margin-top:10px}
+.more{display:block;margin:17px auto;padding:8px 20px;border-radius:6px;font-weight:600;background:#fff;border:1px solid #c8d6dc;color:var(--sea)}
+.foot{margin-top:27px;padding:18px 0 36px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+#notice{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#153347;color:#fff;padding:9px 20px;border-radius:6px;box-shadow:0 4px 18px #152e3d29;max-width:95%}
+#notice:empty,[hidden]{display:none!important}
+@media(max-width:1000px){
+.split{gap:15px;grid-template-columns:1.03fr 1fr}
+.hero p{font-size:14px}
+.nav{gap:19px}
+.actions{gap:10px}
+article{grid-template-columns:1fr}
+.actions{justify-content:flex-start;gap:17px;margin-top:3px}
+}
+@media(max-width:760px){
+.wrap{width:92%}
+header{height:58px}
+header .group{gap:15px}
+.logo{font-size:16px;gap:7px}.logo svg{width:29px;height:29px}
+.split{display:flex;flex-direction:column;gap:11px;padding:24px 0 53px}
+.split>div{width:100%}
+.plate{width:min(100%,410px)}
+.hero p{margin:5px 0 16px}
+h1{font-size:clamp(25px,6.4vw,32px);margin:10px 0 5px}
+.controls{margin-top:-30px}
+.search{height:56px;gap:9px;padding:0 13px}
+.search input{font-size:16px}.search svg{width:21px}
+.suggest{gap:5px 13px;padding:0;margin:10px 0 14px}
+kbd,.wide{display:none}
+.bar{gap:10px}
+.nav{width:100%;justify-content:space-between;gap:3px}
+.nav button{font-size:15px;padding:6px 0}
+.nav span{font-size:12px;margin-left:4px}
+.filters{padding-top:6px;width:100%}
+select{flex:1;min-width:0}
+article{padding:14px}
+.above{gap:2px;margin:11px 0}
+.actions{font-size:13px}
+.actions .box{padding:5px 9px}
+.details{padding:10px 12px}
+h2{font-size:17px}
+}
+@media(max-width:460px){
+header .group{gap:10px}
+header .group .btn{font-size:13px}
+header .group .btn:first-child svg{display:none}
+.cta{font-size:13px;gap:12px}
+.top .primary{padding:9px 12px;gap:8px}
+
+.search input::placeholder{font-size:14px}
+.actions{gap:12px}
+.nav button{font-size:14px}
+}
+@media(max-width:370px){
+.logo{font-size:14px}
+header .group{gap:8px}
+.nav button{font-size:13px}
+.nav span{margin-left:2px}
+}
+</style>
+</head>
+<body>
+<svg style="display:none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12H21M14 5l7 7-7 7"/></symbol>
+ <symbol id="dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v13m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+</svg>
+<div class="top">
+<header class="wrap">
+ <div class="logo"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M18 2 32 10v16l-14 8L4 26V10z"/><circle cx="18" cy="18" r="7.3"/><path stroke-width="1.1" d="M18 6v24M6 18h24"/></svg>GB Mechanical Skills</div>
+ <div class="group"><a class="btn" href="files/skills.zip" download><svg aria-hidden="true"><use href="#dl"/></svg>技能包<span class="wide">ZIP</span></a><a class="btn" href="https://github.com/TKSBG/GB-Mechanical-Skills" target="_blank" rel="noopener">GitHub ↗</a></div>
+</header>
+<div class="hero">
+ <div class="wrap split">
+  <div>
+    <div class="kicker">DS-002 · 空心阶梯轴</div>
+    <h1>机械制图与加工工艺</h1>
+    <p>从 STEP 到二维图、工序卡和首检，逐项追溯设计依据。</p>
+    <div class="group cta"><a class="btn primary" href="case/index.html">查看完整案例<svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="case/after.pdf" target="_blank" rel="noopener">中望机械版 A3 原图 ↗</a></div>
+  </div>
+  <a class="plate" href="case/index.html" aria-label="打开空心阶梯轴完整案例"><img alt="阶梯轴轴向剖视和端视投影示例" src="case/drawing.svg"></a>
+ </div>
+</div>
+</div>
+<main class="wrap">
+ <section class="controls" aria-label="检索">
+  <div role="search" class="search">
+   <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+   <input type="search" aria-label="搜索标准号、手册、作者或技能" id="q" autocomplete="off" maxlength="120" placeholder="搜标准号、工艺、手册或技能">
+   <kbd id="shortcut" title="按 / 开始搜索">/</kbd><button id="clear" hidden>清空</button>
+  </div>
+  <div class="group suggest"><span>试试</span><button>GB/T 1182</button><button>粗糙度</button><button>环槽</button><button>成大先</button><button>加工余量</button><button>首件</button></div>
+  <div class="bar">
+   <nav class="nav" aria-label="资料类型"></nav>
+   <div class="group filters"><select id="topic" aria-label="主题"><option value="">全部主题</option></select><select id="status" aria-label="状态"><option value="">全部状态</option></select></div>
+  </div>
+ </section>
+ <div class="above">
+  <div class="group"><span id="count" role="status"></span><button id="reset" hidden>清除筛选</button></div>
+  <span>资料快照 2026-12-23 · 发图前请复核官方状态</span>
+ </div>
+ <div id="results"></div>
+ <button id="more" class="more" hidden></button>
+ <div id="notice" role="status"></div>
+</main>
+<footer class="wrap foot"><span>标准与手册仅列题录、用途和来源。教学图样与工艺示例不可直接用于生产。</span><a href="https://github.com/TKSBG/GB-Mechanical-Skills/releases/latest">下载完整版本 ↗</a></footer>
+<script type="application/json" id="catalog">__CATALOG_JSON__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const entries=JSON.parse($('catalog').textContent);
+const categories={all:'全部',skill:'技能',standard:'标准',handbook:'手册'};
+const controls={q:$('q'),topic:$('topic'),status:$('status')};
+const {q,topic,status:state}=controls;
+const results=$('results'),pageSize=12;
+let kind='all',limit=pageSize,notification;
+const choose=(p,label,value)=>p.add(new Option(label,value));
+const element=(tag,cls,txt)=>{
+ const el=document.createElement(tag);
+ if(cls)el.className=cls;
+ if(txt)el.textContent=txt;
+ return el;
+};
+function button(label,fn){
+ const el=element('button','',label);
+ el.onclick=fn;
+ return el;
+}
+function link(label,url,download=false){
+ const el=element('a','',label);
+ el.href=url;
+ if(download)el.download='';
+ else {el.target='_blank';el.rel='noopener';}
+ return el;
+}
+function norm(value){
+ return String(value).normalize('NFKC').toLowerCase().replace(/[\s\-—–./·_:,，、]+/g,'');
+}
+const index=entries.map((entry,i)=>{
+ const {id,title,en,kind,topic,status,tags,use,refs,family,prompt,author,publisher,isbn,published,effective}=entry;
+ const fields=[id,title,en,topic,kind,categories[kind],status,family,author,publisher,isbn,...tags,use,prompt,published,effective,...(refs||[])];
+ if(family==='GB/T')fields.push('国标','国家标准');
+ if(family==='JB/T')fields.push('行标','行业标准');
+ return {entry,i,text:fields.filter(Boolean).map(norm).join('|'),id:norm(id),title:norm(title)};
+});
+const topics=[...new Set(entries.map(x=>x.topic))];
+topics.forEach(t=>choose(topic,t,t));
+['现行','即将实施','废止','已出版'].forEach(v=>choose(state,v,v));
+const tabs=[];
+for(const [key,label] of Object.entries(categories)){
+ const btn=button(label,()=>{
+  kind=key;
+  if(!entries.some(x=>(key==='all'||x.kind===key)&&(!topic.value||x.topic===topic.value)))topic.value='';
+  if(!entries.some(x=>(key==='all'||x.kind===key)&&(!state.value||x.status===state.value)))state.value='';
+  update();
+ });
+ btn.dataset.kind=key;
+ btn.append(element('span'));
+ document.querySelector('.nav').append(btn);tabs.push(btn);
+}
+function resetTo(query='',category='all'){
+ kind=category;topic.value='';state.value='';q.value=query;update();
+}
+function updateURL(){
+ const params=new URLSearchParams();
+ if(q.value.trim())params.set('q',q.value.trim());
+ if(kind!=='all')params.set('kind',kind);
+ if(topic.value)params.set('topic',topic.value);
+ if(state.value)params.set('status',state.value);
+ try{
+  const url=new URL(location.href);
+  url.search=params.toString();
+  history.replaceState(null,'',url.href);
+ }catch{/* Opening a local copy may restrict history updates. */}
+}
+function start(){
+ const params=new URLSearchParams(location.search);
+ q.value=(params.get('q')||'').slice(0,120);
+ topic.value=params.get('topic')||'';
+ state.value=params.get('status')||'';
+ if(topic.selectedIndex<0)topic.selectedIndex=0;
+ if(state.selectedIndex<0)state.selectedIndex=0;
+ kind=tabs.some(b=>b.dataset.kind===params.get('kind'))?params.get('kind'):'all';
+ update();
+}
+function notify(text){
+ $('notice').textContent=text;
+ clearTimeout(notification);
+ notification=setTimeout(()=>$('notice').textContent='',2500);
+}
+async function copy(text){
+ try{
+  await navigator.clipboard.writeText(text);
+  notify('已复制提示词');
+ }catch{
+  const area=element('textarea');area.value=text;
+  area.style.cssText='position:fixed;left:-9999px;top:0';
+  document.body.append(area);area.select();
+  let ok=false;
+  try{ok=document.execCommand('copy');}catch{}
+  area.remove();
+  if(ok)notify('已复制提示词');
+  else window.prompt('复制以下提示词',text);
+ }
+}
+function row({entry:e,i}){
+ const {kind:k,id,title,use,topic:subject,status,url,tags,refs}=e;
+ const article=element('article',k);
+ const summary=element('div'),meta=element('div','meta');
+ const badge=k==='standard'?id:k==='skill'?'Skill':e.family;
+ meta.append(element('b','',badge),element('span','',subject));
+ if(k==='standard'){
+  const cls=status==='现行'?'current':status==='废止'?'past':'later';
+  meta.append(element('em',cls,status),element('span','',e.effective+' 实施'));
+ }else if(k==='handbook'){
+  meta.append(element('span','',e.author),element('span','',e.publisher));
+ }else meta.append(element('span','wide',e.en));
+ const details=element('div','details');
+ details.id='info-'+i;
+ details.hidden=true;
+ const heading=element('h2');
+ const toggle=button(title,()=>{
+  details.hidden=!details.hidden;
+  toggle.setAttribute('aria-expanded',String(!details.hidden));
+  article.classList.toggle('expanded',!details.hidden);
+ });
+ toggle.setAttribute('aria-expanded','false');
+ toggle.setAttribute('aria-controls',details.id);
+ heading.append(toggle);
+ summary.append(meta,heading,element('p','desc',use));
+ const actions=element('div','actions');
+ const line=txt=>details.append(element('p','',txt));
+ if(k==='skill'){
+  const prompt='使用 $'+id+'，'+e.prompt;
+  const save=link('下载技能 ↓','files/'+id+'.zip',true);
+  save.className='box';save.setAttribute('aria-label','下载技能 '+title);
+  actions.append(link('使用说明 ↗',url),button('复制提示词',()=>copy(prompt)),save);
+  line(prompt);
+  line('解压后将完整的技能文件夹放入智能体的技能目录。运行几何投影或工序程序另需安装配套项目。');
+  if(refs?.length){
+   const group=element('div','tags','相关资料');
+   refs.forEach(r=>group.append(button(r,()=>jump(r,/^\d/.test(r)?'standard':'handbook'))));
+   details.append(group);
+  }
+ }else{
+  const go=link(k==='standard'?'官方记录 ↗':'书目来源 ↗',url);
+  go.className='box';
+  actions.append(go);
+  if(k==='standard'){
+   line('发布于 '+e.published+'  ·  实施日期 '+e.effective+'  ·  核对日期 '+e.checked);
+   line(status==='废止'?'用于追溯旧图。新项目先查替代关系与适用条件。':status==='即将实施'?'按快照尚未实施。到期后请在官方详情页确认执行日期和过渡规定。':'图样签发前请检查官方修改单、替代关系和合同指定版本。');
+  }else{
+   line([e.author,e.publisher,e.isbn&&'ISBN '+e.isbn,'核对日期 '+e.checked].filter(Boolean).join('  ·  '));
+   line('查阅原卷并记录适用条件和页表。此处不含手册正文或查表数值。');
+  }
+ }
+ if(tags.length){
+  const group=element('div','tags','关键词');
+  tags.forEach(tag=>group.append(button(tag,()=>jump(tag))));
+  details.append(group);
+ }
+ article.append(summary,actions,details);
+ return article;
+}
+function jump(query,category){
+ resetTo(query,category);
+ document.querySelector('.controls').scrollIntoView({block:'start'});
+ q.focus({preventScroll:true});
+}
+function update(append=false){
+ const raw=q.value.trim(),needle=norm(raw);
+ const terms=raw.toLowerCase().split(/\s+/).map(norm).filter(Boolean);
+ const first=append?limit:0;
+ const counts={all:0,skill:0,standard:0,handbook:0};
+ limit=append?limit+pageSize:pageSize;
+ $('clear').hidden=!raw;
+ $('shortcut').hidden=!!raw;
+ $('reset').hidden=!(raw||kind!=='all'||topic.value||state.value);
+ const valid=entry=>(kind==='all'||entry.kind===kind);
+ for(const option of topic.options){
+  option.disabled=!!option.value&&!entries.some(e=>valid(e)&&e.topic===option.value&&(!state.value||e.status===state.value));
+ }
+ for(const option of state.options){
+  option.disabled=!!option.value&&!entries.some(e=>valid(e)&&e.status===option.value&&(!topic.value||e.topic===topic.value));
+ }
+ const found=index.filter(d=>{
+  const e=d.entry;
+  if(topic.value&&e.topic!==topic.value||state.value&&e.status!==state.value)return false;
+  if(needle&&!d.text.includes(needle)&&!terms.every(term=>d.text.includes(term)))return false;
+  counts.all++;counts[e.kind]++;
+  return valid(e);
+ });
+ function rank(d){
+  if(d.id===needle||d.title===needle)return 0;
+  if(d.id.startsWith(needle)||/^\d/.test(needle)&&d.id.match(/^[gj]bt/)&&d.id.slice(3).startsWith(needle))return 1;
+  if(d.title.includes(needle))return 2;
+  return 3;
+ }
+ if(needle)found.sort((a,b)=>rank(a)-rank(b)||(a.entry.status==='废止')-(b.entry.status==='废止')||a.i-b.i);
+ for(const btn of tabs){
+  btn.setAttribute('aria-pressed',String(btn.dataset.kind===kind));
+  btn.querySelector('span').textContent=counts[btn.dataset.kind];
+ }
+ if(!append)results.replaceChildren();
+ const chunk=document.createDocumentFragment();
+ for(const record of found.slice(first,limit))chunk.append(row(record));
+ if(!found.length){
+  const empty=element('div','empty','没有匹配项。试试更短的编号或关键词。');
+  empty.append(element('br'),button('查看全部资料',()=>resetTo()));
+  chunk.append(empty);
+ }
+ results.append(chunk);
+ $('count').textContent='共 '+found.length+' 项 · 点击标题展开详情';
+ $('more').hidden=found.length<=limit;
+ $('more').textContent='再显示 '+Math.min(pageSize,Math.max(0,found.length-limit))+' 项';
+ if(append)results.children[first]?.querySelector('h2 button')?.focus({preventScroll:true});
+ updateURL();
+}
+document.querySelectorAll('.suggest button').forEach(b=>b.onclick=()=>jump(b.textContent));
+q.oninput=()=>update();
+topic.onchange=state.onchange=()=>update();
+$('reset').onclick=()=>resetTo();
+$('clear').onclick=()=>{q.value='';update();q.focus()};
+$('more').onclick=()=>update(true);
+window.addEventListener('popstate',start);
+document.addEventListener('keydown',e=>{
+ if(e.key==='/'&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&!['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName)){
+  e.preventDefault();q.focus();q.select();
+ }
+});
+start();
+</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+interface:
+  display_name: "工件坐标与换装"
+  short_description: "把受控图样尺寸转换为车间坐标表，检查翻面、镜像、直径模式、坐标符号和工件零点。"
+  default_prompt: "使用 $gb-shop-coordinates，右端面为零，向右为正，列出两道槽壁坐标并与左端复算。"

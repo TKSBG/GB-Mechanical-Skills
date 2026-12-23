@@ -1,0 +1,4 @@
+interface:
+  display_name: "国标版本检索"
+  short_description: "按标准号、中文关键词、发布日期与实施日查询机械制图、GPS 和工艺依据，识别待实施及废止版本。"
+  default_prompt: "使用 $gb-reference-search，按发图日查粗糙度表示法，哪些版本仍待实施？"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "毛坯与加工路线"
+  short_description: "规划车铣磨、制孔、线切割、热处理和光整顺序，制定工艺路线、工序简图和转序条件。"
+  default_prompt: "使用 $gb-machining-route，为带深孔和窄槽的阶梯轴比较加工路线，输出工序卡及待试切条件。"

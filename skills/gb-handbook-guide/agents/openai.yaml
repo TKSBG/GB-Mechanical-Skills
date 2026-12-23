@@ -1,0 +1,4 @@
+interface:
+  display_name: "设计与工艺手册查用"
+  short_description: "按零件功能定位机械设计、加工、检验手册的分卷与主题，核对选用条件并记录查表依据。"
+  default_prompt: "使用 $gb-handbook-guide，给薄壁轴套选加工和测量资料，列出查表前缺哪些信息。"
