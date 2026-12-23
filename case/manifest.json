@@ -1,0 +1,26 @@
+{
+  "mode": "DS-002-B",
+  "release": false,
+  "source_sha256": "b7fedeba8a16a469bd906a5736739b2ccdd2279921dc7dda0da8aa4a0108b28d",
+  "dimensions": 13,
+  "linked_controls": 20,
+  "route": "回转轴套",
+  "sha256": {
+    "after.pdf": "2f5fc7ef3786e253cd94bb082379cb5ed1c9d20eb7e86cfd63b98c112da5bc0b",
+    "allowances.csv": "ddcb8af4b45730f991bfefb192ded3bf772a1f9544a2f9efb83f0087b1599b46",
+    "coordinates.csv": "9d56430c1fe3f55965e2f7e3db249012c1384113bb3530643e19e227912204f6",
+    "drawing.dxf": "4c106b4cb764c33b9a31a01474122002b66daea84d25cb64a4483099a5c2dd4b",
+    "drawing.svg": "0d7889a116e3371ab68fb8dee1c3188757da649cbbabfd1ede5323bd3754d3ee",
+    "index.html": "f272ece418db6e6e7dbda77f6721440fb02d3d9f534a33533e00d010e6dbbfaa",
+    "inspection.csv": "75d7f86f9317ce2b0c6bcd8e0f1fe05be8224b3fd7c3605ed7564d7360953f3e",
+    "operations.csv": "1e1e06a8cbf9bd90f3ac9d28be254ccf999daa2b9b3d4b2dbb367afadf942ad5",
+    "process-review.json": "8a3e65d5ee6a5fa5bd3e3ddc8d6b8a6904b5ce4ee6cc9404650f6b6e581adcba",
+    "process.html": "93b6819ce85a6b2cca2617646cb9bb7be1d3f95049d636555ad4b9cb49b3efe0",
+    "projection.json": "76f50bab5b135c8d507b91ea98403378c4823cdba9c0f340ae3a47203422c42f",
+    "route.json": "cc8b736d8bad95aa057890a98a9e4bfee9485fb1c199105312ad9aa541943d5e",
+    "spindle.step": "b7fedeba8a16a469bd906a5736739b2ccdd2279921dc7dda0da8aa4a0108b28d",
+    "stages.svg": "4f4b6cf3fda9141a453590752de0cece500f57fcdb9dfc9fc8fa64a350e8e008",
+    "trace.json": "9e160f63a013202877ba8d3b173fe5426d7c34b8538cc64afcc428728cb150c5",
+    "workshop.json": "2de61f59584a202fd174ca4a43fb7644fdcfdb8ad0435cb7d9dd15ee6256fa82"
+  }
+}

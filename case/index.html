@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DS-002 · 从 STEP 到首件</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f4f6;font:15px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;color:#163147}
+header{background:#102c41;color:#fff;padding:16px max(18px,4vw);display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+header a{color:#99ece2}header strong{font-size:18px;flex:1}main{max-width:1520px;margin:auto;padding:22px 3.8vw}
+a{color:#04695d;text-decoration:none;font-weight:600}a:hover{text-decoration:underline}
+h1{font-size:clamp(23px,2.3vw,32px);margin:0 0 7px}p{margin:0 0 14px;color:#516678}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+button,select,nav a{background:white;cursor:pointer;border:1px solid #ccdadf;padding:7px 12px;border-radius:6px;color:#254357;font:inherit}
+nav a:hover,button:hover{border-color:#197769}
+button[aria-pressed=true]{background:#075e56;color:white;border-color:#075e56}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+#paper,aside{border-radius:10px;background:white;border:1px solid #d2dfe4;overflow:hidden}
+#paper svg,#paper img{width:100%;height:auto;display:block}#paper g[id]{cursor:pointer}#paper g.selected *{stroke:#d34215!important;stroke-width:.52!important}
+#paper g.selected text{fill:#c42e0c!important;stroke:none!important;font-weight:bold}
+#paper g.selected{filter:drop-shadow(0px 0px 1px #ff790983)}
+aside{padding:18px}select{width:100%;font-size:15px}small{color:#506a76;letter-spacing:.5px}h2{font-size:25px;line-height:1.35;overflow-wrap:anywhere;margin:16px 0 5px;color:#005b50}
+label{display:block;font-weight:600;margin-bottom:7px}
+dl{display:grid;grid-template-columns:72px minmax(0,1fr);gap:11px 8px;padding-top:14px;border-top:1px solid #d2e3ea}
+dt{color:#657b87}dd{margin:0;overflow-wrap:anywhere}aside a{display:inline-block;margin:5px 12px 0 0}footer{padding:19px 0 30px;font-size:14px;color:#516678}
+#back{margin:0 0 12px}#back a{margin-right:12px}#next,#prev{width:48%;margin-top:12px}#next{float:right}
+@media(max-width:870px){.grid{grid-template-columns:1fr}nav a,button{font-size:14px;padding:5px 9px}header{font-size:13px;gap:10px}main{padding:15px}h2{font-size:21px}aside{padding:15px}#paper{overflow-x:auto}#paper svg{min-width:610px}}
+@media print{body{background:white}header,nav,aside,footer,h1,p,#back{display:none}.grid{display:block}main{padding:0}}
+</style>
+<header><strong>GB Mechanical Skills</strong><a href="https://tksbg.github.io/GB-Mechanical-Skills/">查标准与技能 ↗</a><a href="https://github.com/TKSBG/GB-Mechanical-Skills">GitHub ↗</a></header>
+<main>
+<h1>一个槽怎样从图纸走到首检单？</h1>
+<p>DS-002 · 空心阶梯轴　选择图上标注或右侧特性，核对原始要求、负责工序和检验方法。橙色表示选中。</p>
+<nav>
+<button id="sheet" aria-pressed="true">二维投影</button><button id="ops" aria-pressed="false">六道工序</button>
+<a href="after.pdf" target="_blank" rel="noopener">中望原图 B ↗</a><a href="process.html" target="_blank" rel="noopener">工序卡与首检表 ↗</a>
+<a href="spindle.step" download>STEP ↓</a><a href="drawing.dxf" download>DXF ↓</a>
+</nav>
+<div class="grid">
+<div id="paper"><div id="drawing"><svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297">
+<title>GB Mechanical Skills / STEP projection / 教学草图，禁止加工</title>
+<style>@page{size:A3 landscape;margin:0}text{font-family:Arial,SimSun,"Noto Sans CJK SC",sans-serif;fill:#111}</style>
+<rect width="420" height="297" fill="white"/>
+<polyline points="25.00000,292.00000 415.00000,292.00000 415.00000,5.00000 25.00000,5.00000 25.00000,292.00000" fill="none" stroke="#111" stroke-width="0.5"/>
+<polyline points="210.00000,10.00000 210.00000,0.00000" fill="none" stroke="#111" stroke-width="0.5"/>
+<polyline points="210.00000,297.00000 210.00000,287.00000" fill="none" stroke="#111" stroke-width="0.5"/>
+<polyline points="0.00000,148.50000 30.00000,148.50000" fill="none" stroke="#111" stroke-width="0.5"/>
+<polyline points="410.00000,148.50000 420.00000,148.50000" fill="none" stroke="#111" stroke-width="0.5"/>
+<polyline points="235.00000,292.00000 415.00000,292.00000 415.00000,247.00000 235.00000,247.00000 235.00000,292.00000" fill="none" stroke="#111" stroke-width="0.5"/>
+<polyline points="290.00000,292.00000 290.00000,247.00000" fill="none" stroke="#111" stroke-width="0.5"/>
+<polyline points="340.00000,292.00000 340.00000,247.00000" fill="none" stroke="#111" stroke-width="0.5"/>
+<polyline points="235.00000,277.00000 415.00000,277.00000" fill="none" stroke="#111" stroke-width="0.25"/>
+<polyline points="235.00000,262.00000 415.00000,262.00000" fill="none" stroke="#111" stroke-width="0.25"/>
+<polyline points="315.00000,292.00000 315.00000,277.00000" fill="none" stroke="#111" stroke-width="0.25"/>
+<text transform="translate(262.5 254.5) rotate(0) scale(0.84 1)" font-size="4.148" text-anchor="middle" dominant-baseline="central">GB Mechanical Skills</text>
+<text transform="translate(262.5 269.5) rotate(0) scale(0.84 1)" font-size="4.148" text-anchor="middle" dominant-baseline="central">第一角画法    单位 mm</text>
+<text transform="translate(262.5 284.5) rotate(0) scale(0.84 1)" font-size="4.148" text-anchor="middle" dominant-baseline="central">教学草图   禁止加工</text>
+<text transform="translate(315 254.5) rotate(0) scale(0.84 1)" font-size="4.148" text-anchor="middle" dominant-baseline="central">材料 / MATERIAL</text>
+<text transform="translate(315 269.5) rotate(0) scale(0.84 1)" font-size="4.148" text-anchor="middle" dominant-baseline="central">45 钢</text>
+<text transform="translate(302.5 284.5) rotate(0) scale(0.84 1)" font-size="4.148" text-anchor="middle" dominant-baseline="central">A3</text>
+<text transform="translate(327.5 284.5) rotate(0) scale(0.84 1)" font-size="4.148" text-anchor="middle" dominant-baseline="central">1:1</text>
+<text transform="translate(377.5 254.5) rotate(0) scale(0.84 1)" font-size="4.636" text-anchor="middle" dominant-baseline="central">STEP   /   投影复核</text>
+<text transform="translate(377.5 269.5) rotate(0) scale(0.84 1)" font-size="6.344" text-anchor="middle" dominant-baseline="central">空心阶梯轴</text>
+<text transform="translate(377.5 284.5) rotate(0) scale(0.84 1)" font-size="5.734" text-anchor="middle" dominant-baseline="central">DS-002   /   B</text>
+<polyline points="273.51600,167.00000 275.00000,165.51600" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="269.51600,167.00000 275.00000,161.51600" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="265.51600,167.00000 275.00000,157.51600" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="261.51600,167.00000 274.51600,154.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="257.51600,167.00000 270.51600,154.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="253.51600,167.00000 266.51600,154.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="249.51600,167.00000 262.51600,154.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="245.51600,167.00000 258.51600,154.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="241.51600,167.00000 254.51600,154.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="232.51600,172.00000 233.00000,171.51600" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="240.00000,164.51600 250.51600,154.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="274.51600,130.00000 275.00000,129.51600" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="228.51600,172.00000 233.00000,167.51600" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="236.51600,164.00000 246.51600,154.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="270.51600,130.00000 275.00000,125.51600" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="224.51600,172.00000 242.51600,154.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="266.51600,130.00000 275.00000,121.51600" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="220.51600,172.00000 238.51600,154.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="262.51600,130.00000 275.00000,117.51600" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="216.51600,172.00000 234.51600,154.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="258.51600,130.00000 271.51600,117.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="212.51600,172.00000 230.51600,154.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="254.51600,130.00000 267.51600,117.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="208.51600,172.00000 226.51600,154.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="250.51600,130.00000 263.51600,117.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="204.51600,172.00000 222.51600,154.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="246.51600,130.00000 259.51600,117.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="200.51600,172.00000 218.51600,154.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="242.51600,130.00000 255.51600,117.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="196.51600,172.00000 214.51600,154.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="238.51600,130.00000 251.51600,117.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="192.51600,172.00000 210.51600,154.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="234.51600,130.00000 247.51600,117.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="175.51600,185.00000 179.00000,181.51600" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="188.51600,172.00000 206.51600,154.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="230.51600,130.00000 243.51600,117.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="171.51600,185.00000 179.00000,177.51600" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="184.51600,172.00000 202.51600,154.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="226.51600,130.00000 236.51600,120.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="167.51600,185.00000 179.00000,173.51600" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="180.51600,172.00000 198.51600,154.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="222.51600,130.00000 233.00000,119.51600" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="163.51600,185.00000 194.51600,154.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="218.51600,130.00000 233.00000,115.51600" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="159.51600,185.00000 190.51600,154.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="214.51600,130.00000 232.51600,112.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="155.51600,185.00000 186.51600,154.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="210.51600,130.00000 228.51600,112.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="155.00000,181.51600 182.51600,154.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="206.51600,130.00000 224.51600,112.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="155.00000,177.51600 178.51600,154.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="202.51600,130.00000 220.51600,112.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="154.51600,174.00000 174.51600,154.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="198.51600,130.00000 216.51600,112.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="150.51600,174.00000 170.51600,154.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="194.51600,130.00000 212.51600,112.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="146.51600,174.00000 166.51600,154.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="190.51600,130.00000 208.51600,112.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="142.51600,174.00000 162.51600,154.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="186.51600,130.00000 204.51600,112.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="138.51600,174.00000 158.51600,154.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="182.51600,130.00000 200.51600,112.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="134.51600,174.00000 154.51600,154.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="178.51600,130.00000 196.51600,112.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="130.51600,174.00000 150.51600,154.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="174.51600,130.00000 192.51600,112.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="126.51600,174.00000 146.51600,154.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="170.51600,130.00000 188.51600,112.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="122.51600,174.00000 142.51600,154.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="166.51600,130.00000 184.51600,112.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="118.51600,174.00000 138.51600,154.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="162.51600,130.00000 180.51600,112.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="114.51600,174.00000 134.51600,154.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="158.51600,130.00000 179.00000,109.51600" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="110.51600,174.00000 130.51600,154.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="154.51600,130.00000 179.00000,105.51600" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="109.00000,171.51600 126.51600,154.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="150.51600,130.00000 179.00000,101.51600" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="109.00000,167.51600 122.51600,154.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="146.51600,130.00000 177.51600,99.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="106.51600,166.00000 118.51600,154.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="142.51600,130.00000 173.51600,99.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="102.51600,166.00000 114.51600,154.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="138.51600,130.00000 169.51600,99.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="98.51600,166.00000 110.51600,154.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="134.51600,130.00000 154.51600,110.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="155.00000,109.51600 165.51600,99.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="94.51600,166.00000 106.51600,154.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="130.51600,130.00000 150.51600,110.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="155.00000,105.51600 161.51600,99.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="90.51600,166.00000 102.51600,154.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="126.51600,130.00000 146.51600,110.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="155.00000,101.51600 157.51600,99.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="86.51600,166.00000 98.51600,154.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="122.51600,130.00000 142.51600,110.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="82.51600,166.00000 94.51600,154.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="118.51600,130.00000 138.51600,110.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="78.51600,166.00000 90.51600,154.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="114.51600,130.00000 134.51600,110.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="74.51600,166.00000 86.51600,154.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="110.51600,130.00000 130.51600,110.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="70.51600,166.00000 82.51600,154.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="106.51600,130.00000 126.51600,110.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="69.00000,163.51600 78.51600,154.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="102.51600,130.00000 122.51600,110.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="69.00000,159.51600 74.51600,154.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="98.51600,130.00000 118.51600,110.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="69.00000,155.51600 70.51600,154.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="94.51600,130.00000 106.51600,118.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="109.00000,115.51600 114.51600,110.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="90.51600,130.00000 102.51600,118.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="109.00000,111.51600 110.51600,110.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="86.51600,130.00000 98.51600,118.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="82.51600,130.00000 94.51600,118.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="78.51600,130.00000 90.51600,118.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="74.51600,130.00000 86.51600,118.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="70.51600,130.00000 82.51600,118.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="69.00000,127.51600 78.51600,118.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="69.00000,123.51600 74.51600,118.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="69.00000,119.51600 70.51600,118.00000" fill="none" stroke="#111" stroke-width="0.18"/>
+<polyline points="69.00000,166.00000 69.00000,118.00000" fill="none" stroke="#111" stroke-width="0.5"/>
+<polyline points="109.00000,174.00000 109.00000,166.00000" fill="none" stroke="#111" stroke-width="0.5"/>
+<polyline points="109.00000,118.00000 109.00000,110.00000" fill="none" stroke="#111" stroke-width="0.5"/>
+<polyline points="155.00000,185.00000 155.00000,174.00000" fill="none" stroke="#111" stroke-width="0.5"/>
+<polyline points="155.00000,110.00000 155.00000,99.00000" fill="none" stroke="#111" stroke-width="0.5"/>
+<polyline points="179.00000,185.00000 179.00000,172.00000" fill="none" stroke="#111" stroke-width="0.5"/>
+<polyline points="179.00000,112.00000 179.00000,99.00000" fill="none" stroke="#111" stroke-width="0.5"/>
+<polyline points="233.00000,172.00000 233.00000,164.00000" fill="none" stroke="#111" stroke-width="0.5"/>
+<polyline points="233.00000,120.00000 233.00000,112.00000" fill="none" stroke="#111" stroke-width="0.5"/>
+<polyline points="240.00000,167.00000 240.00000,164.00000" fill="none" stroke="#111" stroke-width="0.5"/>
+<polyline points="240.00000,120.00000 240.00000,117.00000" fill="none" stroke="#111" stroke-width="0.5"/>
+<polyline points="275.00000,167.00000 275.00000,117.00000" fill="none" stroke="#111" stroke-width="0.5"/>
+<polyline points="155.00000,185.00000 179.00000,185.00000" fill="none" stroke="#111" stroke-width="0.5"/>
+<polyline points="109.00000,174.00000 155.00000,174.00000" fill="none" stroke="#111" stroke-width="0.5"/>
+<polyline points="179.00000,172.00000 233.00000,172.00000" fill="none" stroke="#111" stroke-width="0.5"/>
+<polyline points="240.00000,167.00000 275.00000,167.00000" fill="none" stroke="#111" stroke-width="0.5"/>
+<polyline points="69.00000,166.00000 109.00000,166.00000" fill="none" stroke="#111" stroke-width="0.5"/>
+<polyline points="233.00000,164.00000 240.00000,164.00000" fill="none" stroke="#111" stroke-width="0.5"/>
+<polyline points="69.00000,154.00000 275.00000,154.00000" fill="none" stroke="#111" stroke-width="0.5"/>
+<polyline points="69.00000,130.00000 275.00000,130.00000" fill="none" stroke="#111" stroke-width="0.5"/>
+<polyline points="233.00000,120.00000 240.00000,120.00000" fill="none" stroke="#111" stroke-width="0.5"/>
+<polyline points="69.00000,118.00000 109.00000,118.00000" fill="none" stroke="#111" stroke-width="0.5"/>
+<polyline points="240.00000,117.00000 275.00000,117.00000" fill="none" stroke="#111" stroke-width="0.5"/>
+<polyline points="179.00000,112.00000 233.00000,112.00000" fill="none" stroke="#111" stroke-width="0.5"/>
+<polyline points="109.00000,110.00000 155.00000,110.00000" fill="none" stroke="#111" stroke-width="0.5"/>
+<polyline points="155.00000,99.00000 179.00000,99.00000" fill="none" stroke="#111" stroke-width="0.5"/>
+<circle cx="340.0" cy="142.0" r="12.0" fill="none" stroke="#111" stroke-width="0.5"/>
+<circle cx="340.0" cy="142.0" r="24.0" fill="none" stroke="#111" stroke-width="0.5"/>
+<circle cx="340.0" cy="142.0" r="32.0" fill="none" stroke="#111" stroke-width="0.5"/>
+<circle cx="340.0" cy="142.0" r="43.0" fill="none" stroke="#111" stroke-width="0.5"/>
+<polyline points="64.00000,142.00000 279.00000,142.00000" fill="none" stroke="#111" stroke-width="0.18" stroke-dasharray="12 2 2 2"/>
+<polyline points="293.00000,142.00000 387.00000,142.00000" fill="none" stroke="#111" stroke-width="0.18" stroke-dasharray="12 2 2 2"/>
+<polyline points="340.00000,189.00000 340.00000,95.00000" fill="none" stroke="#111" stroke-width="0.18" stroke-dasharray="12 2 2 2"/>
+<text transform="translate(172 24) rotate(0) scale(0.84 1)" font-size="6.1" text-anchor="middle" dominant-baseline="central">B–B</text>
+<polyline points="340.00000,187.00000 340.00000,195.00000 329.00000,195.00000" fill="none" stroke="#111" stroke-width="0.6"/>
+<polygon points="329.00000,195.00000 334.20000,195.90000 334.20000,194.10000" fill="#111"/>
+<text transform="translate(340 201) rotate(0) scale(0.84 1)" font-size="5.2459999999999996" text-anchor="middle" dominant-baseline="central">B</text>
+<polyline points="340.00000,97.00000 340.00000,89.00000 329.00000,89.00000" fill="none" stroke="#111" stroke-width="0.6"/>
+<polygon points="329.00000,89.00000 334.20000,89.90000 334.20000,88.10000" fill="#111"/>
+<text transform="translate(340 83) rotate(0) scale(0.84 1)" font-size="5.2459999999999996" text-anchor="middle" dominant-baseline="central">B</text>
+<g id="C02"><title>C02</title>
+<polyline points="69.00000,116.00000 69.00000,83.00000" fill="none" stroke="#111" stroke-width="0.25"/>
+<polyline points="109.00000,108.00000 109.00000,83.00000" fill="none" stroke="#111" stroke-width="0.25"/>
+<polyline points="69.00000,85.00000 109.00000,85.00000" fill="none" stroke="#111" stroke-width="0.25"/>
+<polygon points="69.00000,85.00000 72.20000,85.45000 72.20000,84.55000" fill="#111"/>
+<polygon points="109.00000,85.00000 105.80000,84.55000 105.80000,85.45000" fill="#111"/>
+<text transform="translate(89.0 81.6) rotate(0) scale(0.84 1)" font-size="4.27" text-anchor="middle" dominant-baseline="central">40±0.05</text>
+</g>
+<g id="C03"><title>C03</title>
+<polyline points="69.00000,116.00000 69.00000,63.00000" fill="none" stroke="#111" stroke-width="0.25"/>
+<polyline points="155.00000,97.00000 155.00000,63.00000" fill="none" stroke="#111" stroke-width="0.25"/>
+<polyline points="69.00000,65.00000 155.00000,65.00000" fill="none" stroke="#111" stroke-width="0.25"/>
+<polygon points="69.00000,65.00000 72.20000,65.45000 72.20000,64.55000" fill="#111"/>
+<polygon points="155.00000,65.00000 151.80000,64.55000 151.80000,65.45000" fill="#111"/>
+<text transform="translate(112.0 61.599999999999994) rotate(0) scale(0.84 1)" font-size="4.27" text-anchor="middle" dominant-baseline="central">86±0.05</text>
+</g>
+<g id="C04"><title>C04</title>
+<polyline points="155.00000,97.00000 155.00000,83.00000" fill="none" stroke="#111" stroke-width="0.25"/>
+<polyline points="179.00000,97.00000 179.00000,83.00000" fill="none" stroke="#111" stroke-width="0.25"/>
+<polyline points="155.00000,85.00000 179.00000,85.00000" fill="none" stroke="#111" stroke-width="0.25"/>
+<polygon points="155.00000,85.00000 158.20000,85.45000 158.20000,84.55000" fill="#111"/>
+<polygon points="179.00000,85.00000 175.80000,84.55000 175.80000,85.45000" fill="#111"/>
+<text transform="translate(167.0 81.6) rotate(0) scale(0.84 1)" font-size="4.27" text-anchor="middle" dominant-baseline="central">24±0.05</text>
+</g>
+<g id="C05"><title>C05</title>
+<polyline points="240.00000,115.00000 240.00000,63.00000" fill="none" stroke="#111" stroke-width="0.25"/>
+<polyline points="275.00000,115.00000 275.00000,63.00000" fill="none" stroke="#111" stroke-width="0.25"/>
+<polyline points="240.00000,65.00000 275.00000,65.00000" fill="none" stroke="#111" stroke-width="0.25"/>
+<polygon points="240.00000,65.00000 243.20000,65.45000 243.20000,64.55000" fill="#111"/>
+<polygon points="275.00000,65.00000 271.80000,64.55000 271.80000,65.45000" fill="#111"/>
+<text transform="translate(257.5 61.599999999999994) rotate(0) scale(0.84 1)" font-size="4.27" text-anchor="middle" dominant-baseline="central">35±0.05</text>
+</g>
+<g id="C06"><title>C06</title>
+<polyline points="233.00000,110.00000 233.00000,86.00000" fill="none" stroke="#111" stroke-width="0.25"/>
+<polyline points="240.00000,115.00000 240.00000,86.00000" fill="none" stroke="#111" stroke-width="0.25"/>
+<polyline points="227.00000,88.00000 263.00000,88.00000" fill="none" stroke="#111" stroke-width="0.25"/>
+<polygon points="233.00000,88.00000 229.80000,87.55000 229.80000,88.45000" fill="#111"/>
+<polygon points="240.00000,88.00000 243.20000,88.45000 243.20000,87.55000" fill="#111"/>
+<text transform="translate(252 84.6) rotate(0) scale(0.84 1)" font-size="4.27" text-anchor="middle" dominant-baseline="central">7±0.05</text>
+</g>
+<g id="C01"><title>C01</title>
+<polyline points="69.00000,116.00000 69.00000,39.00000" fill="none" stroke="#111" stroke-width="0.25"/>
+<polyline points="275.00000,115.00000 275.00000,39.00000" fill="none" stroke="#111" stroke-width="0.25"/>
+<polyline points="69.00000,41.00000 275.00000,41.00000" fill="none" stroke="#111" stroke-width="0.25"/>
+<polygon points="69.00000,41.00000 72.20000,41.45000 72.20000,40.55000" fill="#111"/>
+<polygon points="275.00000,41.00000 271.80000,40.55000 271.80000,41.45000" fill="#111"/>
+<text transform="translate(172.0 37.60000000000002) rotate(0) scale(0.84 1)" font-size="4.27" text-anchor="middle" dominant-baseline="central">206±0.10</text>
+</g>
+<g id="D01"><title>D01</title>
+<polyline points="67.00000,166.00000 37.00000,166.00000" fill="none" stroke="#111" stroke-width="0.25"/>
+<polyline points="67.00000,118.00000 37.00000,118.00000" fill="none" stroke="#111" stroke-width="0.25"/>
+<polyline points="39.00000,166.00000 39.00000,118.00000" fill="none" stroke="#111" stroke-width="0.25"/>
+<polygon points="39.00000,166.00000 39.45000,162.80000 38.55000,162.80000" fill="#111"/>
+<polygon points="39.00000,118.00000 38.55000,121.20000 39.45000,121.20000" fill="#111"/>
+<text transform="translate(35.5 147) rotate(-90) scale(0.84 1)" font-size="4.27" text-anchor="middle" dominant-baseline="central">Ø48</text>
+<text transform="translate(33.6 137) rotate(-90) scale(0.84 1)" font-size="3.172" text-anchor="middle" dominant-baseline="central">0</text>
+<text transform="translate(37.1 137) rotate(-90) scale(0.84 1)" font-size="3.172" text-anchor="middle" dominant-baseline="central">−0.02</text>
+</g>
+<g id="C07"><title>C07</title>
+<polyline points="67.00000,154.00000 53.00000,154.00000" fill="none" stroke="#111" stroke-width="0.25"/>
+<polyline points="67.00000,130.00000 53.00000,130.00000" fill="none" stroke="#111" stroke-width="0.25"/>
+<polyline points="55.00000,154.00000 55.00000,130.00000" fill="none" stroke="#111" stroke-width="0.25"/>
+<polygon points="55.00000,154.00000 55.45000,150.80000 54.55000,150.80000" fill="#111"/>
+<polygon points="55.00000,130.00000 54.55000,133.20000 55.45000,133.20000" fill="#111"/>
+<text transform="translate(51.5 147) rotate(-90) scale(0.84 1)" font-size="4.27" text-anchor="middle" dominant-baseline="central">Ø24</text>
+<text transform="translate(49.6 137) rotate(-90) scale(0.84 1)" font-size="3.172" text-anchor="middle" dominant-baseline="central">+0.02</text>
+<text transform="translate(53.1 137) rotate(-90) scale(0.84 1)" font-size="3.172" text-anchor="middle" dominant-baseline="central">0</text>
+</g>
+<g id="D06"><title>D06</title>
+<polyline points="277.00000,167.00000 291.00000,167.00000" fill="none" stroke="#111" stroke-width="0.25"/>
+<polyline points="277.00000,117.00000 291.00000,117.00000" fill="none" stroke="#111" stroke-width="0.25"/>
+<polyline points="289.00000,167.00000 289.00000,117.00000" fill="none" stroke="#111" stroke-width="0.25"/>
+<polygon points="289.00000,167.00000 289.45000,163.80000 288.55000,163.80000" fill="#111"/>
+<polygon points="289.00000,117.00000 288.55000,120.20000 289.45000,120.20000" fill="#111"/>
+<text transform="translate(285.5 147) rotate(-90) scale(0.84 1)" font-size="4.27" text-anchor="middle" dominant-baseline="central">Ø50</text>
+<text transform="translate(283.6 137) rotate(-90) scale(0.84 1)" font-size="3.172" text-anchor="middle" dominant-baseline="central">0</text>
+<text transform="translate(287.1 137) rotate(-90) scale(0.84 1)" font-size="3.172" text-anchor="middle" dominant-baseline="central">−0.02</text>
+</g>
+<g id="D03"><title>D03</title>
+<polyline points="342.00000,185.00000 402.00000,185.00000" fill="none" stroke="#111" stroke-width="0.25"/>
+<polyline points="342.00000,99.00000 402.00000,99.00000" fill="none" stroke="#111" stroke-width="0.25"/>
+<polyline points="400.00000,185.00000 400.00000,99.00000" fill="none" stroke="#111" stroke-width="0.25"/>
+<polygon points="400.00000,185.00000 400.45000,181.80000 399.55000,181.80000" fill="#111"/>
+<polygon points="400.00000,99.00000 399.55000,102.20000 400.45000,102.20000" fill="#111"/>
+<text transform="translate(396.5 142) rotate(-90) scale(0.84 1)" font-size="4.27" text-anchor="middle" dominant-baseline="central">Ø86</text>
+</g>
+<g id="D04"><title>D04</title>
+<polyline points="188.00000,172.00000 195.00000,201.00000 207.00000,201.00000" fill="none" stroke="#111" stroke-width="0.25"/>
+<polygon points="188.00000,172.00000 188.31341,175.21625 189.18829,175.00507" fill="#111"/>
+<text transform="translate(201 198) rotate(0) scale(0.84 1)" font-size="4.27" text-anchor="middle" dominant-baseline="central">Ø60</text>
+</g>
+<g id="D05"><title>D05</title>
+<polyline points="236.50000,164.00000 237.00000,185.00000 249.00000,185.00000" fill="none" stroke="#111" stroke-width="0.25"/>
+<polygon points="236.50000,164.00000 236.12630,167.20980 237.02604,167.18838" fill="#111"/>
+<text transform="translate(243 182) rotate(0) scale(0.84 1)" font-size="4.27" text-anchor="middle" dominant-baseline="central">Ø44</text>
+</g>
+<g id="D02"><title>D02</title>
+<polyline points="324.00000,114.28719 302.00000,78.00000 314.00000,78.00000" fill="none" stroke="#111" stroke-width="0.25"/>
+<polygon points="324.00000,114.28719 322.72581,111.31752 321.95620,111.78411" fill="#111"/>
+<text transform="translate(308 75) rotate(0) scale(0.84 1)" font-size="4.27" text-anchor="middle" dominant-baseline="central">Ø64</text>
+</g>
+<g id="C08"><title>C08</title>
+<polyline points="134.00000,154.00000 134.00000,148.00000 146.00000,148.00000" fill="none" stroke="#111" stroke-width="0.25"/>
+<polygon points="134.00000,154.00000 134.45000,150.80000 133.55000,150.80000" fill="#111"/>
+<polyline points="146.00000,152.00000 164.00000,152.00000 164.00000,144.00000 146.00000,144.00000 146.00000,152.00000" fill="none" stroke="#111" stroke-width="0.25"/>
+<polyline points="154.00000,152.00000 154.00000,144.00000" fill="none" stroke="#111" stroke-width="0.25"/>
+<circle cx="150" cy="148" r="2" fill="none" stroke="#111" stroke-width="0.25"/>
+<polyline points="146.85000,150.80000 148.85000,145.20000" fill="none" stroke="#111" stroke-width="0.25"/>
+<polyline points="151.15000,150.80000 153.15000,145.20000" fill="none" stroke="#111" stroke-width="0.25"/>
+<text transform="translate(159 148) rotate(0) scale(0.84 1)" font-size="3.782" text-anchor="middle" dominant-baseline="central">0.01</text>
+<polyline points="55.00000,154.00000 55.00000,182.00000" fill="none" stroke="#111" stroke-width="0.25"/>
+<polygon points="55.00000,158.00000 57.10000,154.00000 52.90000,154.00000" fill="#111"/>
+<polyline points="51.00000,190.00000 59.00000,190.00000 59.00000,182.00000 51.00000,182.00000 51.00000,190.00000" fill="none" stroke="#111" stroke-width="0.25"/>
+<text transform="translate(55 186) rotate(0) scale(0.84 1)" font-size="4.27" text-anchor="middle" dominant-baseline="central">A</text>
+</g>
+<g id="C09"><title>C09</title>
+<polyline points="83.00000,166.00000 83.00000,196.00000 99.00000,196.00000" fill="none" stroke="#111" stroke-width="0.25"/>
+<polygon points="83.00000,166.00000 82.55000,169.20000 83.45000,169.20000" fill="#111"/>
+<polyline points="99.00000,200.00000 125.00000,200.00000 125.00000,192.00000 99.00000,192.00000 99.00000,200.00000" fill="none" stroke="#111" stroke-width="0.25"/>
+<polyline points="107.00000,200.00000 107.00000,192.00000" fill="none" stroke="#111" stroke-width="0.25"/>
+<polyline points="117.00000,200.00000 117.00000,192.00000" fill="none" stroke="#111" stroke-width="0.25"/>
+<polyline points="101.30000,198.80000 104.70000,193.20000" fill="none" stroke="#111" stroke-width="0.25"/>
+<polygon points="104.70000,193.20000 102.78589,195.19654 103.81163,195.81931" fill="#111"/>
+<text transform="translate(112 196) rotate(0) scale(0.84 1)" font-size="3.782" text-anchor="middle" dominant-baseline="central">0.02</text>
+<text transform="translate(121 196) rotate(0) scale(0.84 1)" font-size="4.148" text-anchor="middle" dominant-baseline="central">A</text>
+</g>
+<g id="C10"><title>C10</title>
+<polyline points="261.00000,167.00000 261.00000,203.00000 274.00000,203.00000" fill="none" stroke="#111" stroke-width="0.25"/>
+<polygon points="261.00000,167.00000 260.55000,170.20000 261.45000,170.20000" fill="#111"/>
+<polyline points="274.00000,207.00000 300.00000,207.00000 300.00000,199.00000 274.00000,199.00000 274.00000,207.00000" fill="none" stroke="#111" stroke-width="0.25"/>
+<polyline points="282.00000,207.00000 282.00000,199.00000" fill="none" stroke="#111" stroke-width="0.25"/>
+<polyline points="292.00000,207.00000 292.00000,199.00000" fill="none" stroke="#111" stroke-width="0.25"/>
+<polyline points="276.30000,205.80000 279.70000,200.20000" fill="none" stroke="#111" stroke-width="0.25"/>
+<polygon points="279.70000,200.20000 277.78589,202.19654 278.81163,202.81931" fill="#111"/>
+<text transform="translate(287 203) rotate(0) scale(0.84 1)" font-size="3.782" text-anchor="middle" dominant-baseline="central">0.02</text>
+<text transform="translate(296 203) rotate(0) scale(0.84 1)" font-size="4.148" text-anchor="middle" dominant-baseline="central">A</text>
+</g>
+<g id="C12"><title>C12</title>
+<polyline points="78.10000,113.00000 81.00000,118.00000 87.40000,107.00000 101.00000,107.00000" fill="none" stroke="#111" stroke-width="0.25"/>
+<polyline points="78.10000,113.00000 83.90000,113.00000" fill="none" stroke="#111" stroke-width="0.25"/>
+<text transform="translate(94.5 109.80000000000001) rotate(0) scale(0.84 1)" font-size="4.026" text-anchor="middle" dominant-baseline="central">Ra 1.6</text>
+</g>
+<g id="C13"><title>C13</title>
+<polyline points="244.10000,112.00000 247.00000,117.00000 253.40000,106.00000 267.00000,106.00000" fill="none" stroke="#111" stroke-width="0.25"/>
+<polyline points="244.10000,112.00000 249.90000,112.00000" fill="none" stroke="#111" stroke-width="0.25"/>
+<text transform="translate(260.5 108.80000000000001) rotate(0) scale(0.84 1)" font-size="4.026" text-anchor="middle" dominant-baseline="central">Ra 1.6</text>
+</g>
+<g id="C11"><title>C11</title>
+<polyline points="180.10000,149.00000 183.00000,154.00000 189.40000,143.00000 203.00000,143.00000" fill="none" stroke="#111" stroke-width="0.25"/>
+<polyline points="180.10000,149.00000 185.90000,149.00000" fill="none" stroke="#111" stroke-width="0.25"/>
+<text transform="translate(196.5 145.8) rotate(0) scale(0.84 1)" font-size="4.026" text-anchor="middle" dominant-baseline="central">Ra 1.6</text>
+</g>
+<g id="C14"><title>C14</title>
+<polyline points="361.10000,238.00000 364.00000,243.00000 370.40000,232.00000 384.00000,232.00000" fill="none" stroke="#111" stroke-width="0.25"/>
+<polyline points="361.10000,238.00000 366.90000,238.00000" fill="none" stroke="#111" stroke-width="0.25"/>
+<text transform="translate(377.5 234.8) rotate(0) scale(0.84 1)" font-size="4.026" text-anchor="middle" dominant-baseline="central">Ra 3.2</text>
+<text transform="translate(389 238) rotate(0) scale(0.84 1)" font-size="7.32" text-anchor="middle" dominant-baseline="central">(</text>
+<polyline points="391.00000,237.00000 394.00000,242.00000 400.00000,231.60000" fill="none" stroke="#111" stroke-width="0.25"/>
+<text transform="translate(403 238) rotate(0) scale(0.84 1)" font-size="7.32" text-anchor="middle" dominant-baseline="central">)</text>
+</g>
+<text transform="translate(33 232) rotate(0) scale(0.84 1)" font-size="5.856" text-anchor="start" dominant-baseline="central">技术要求</text>
+<text transform="translate(33 244) rotate(0) scale(0.84 1)" font-size="4.392" text-anchor="start" dominant-baseline="central">1    未注线性尺寸公差 ±0.10，未注角度公差 ±0.5°。</text>
+<text transform="translate(33 255) rotate(0) scale(0.84 1)" font-size="4.392" text-anchor="start" dominant-baseline="central">2    基准 A 取自直孔轴线。两端轴颈分别检查径向圆跳动。</text>
+<text transform="translate(33 266) rotate(0) scale(0.84 1)" font-size="4.392" text-anchor="start" dominant-baseline="central">3    以右端面定位环槽右壁，复查槽宽及槽底直径。</text>
+<text transform="translate(33 277) rotate(0) scale(0.84 1)" font-size="4.392" text-anchor="start" dominant-baseline="central">4    去毛刺，禁止擅加倒角。清洗并防锈。Ra 的单位为 μm。</text>
+<text transform="translate(235 236) rotate(0) scale(0.84 1)" font-size="4.148" text-anchor="start" dominant-baseline="central">检验时避开孔口过渡区</text>
+</svg>
+</div><div id="process" hidden><img src="stages.svg" alt="六道工序接收和转序状态"></div></div>
+<aside>
+<label for="controls">图样要求 · 20 项</label>
+<select id="controls"></select>
+<button id="prev">上一项</button><button id="next">下一项</button>
+<section aria-live="polite"><h2 id="raw"></h2><p id="note"></p>
+<dl><dt>形成工序</dt><dd id="op"></dd><dt>基准引用</dt><dd id="datum"></dd><dt>首检编号</dt><dd id="marks"></dd><dt>检验方法</dt><dd id="method"></dd><dt>DXF 句柄</dt><dd id="handle"></dd></dl></section>
+<small>下载可编辑记录</small><br>
+<a href="operations.csv">工序路线</a><a href="coordinates.csv">坐标</a><a href="allowances.csv">余量</a><a href="inspection.csv">首检</a>
+</aside></div>
+<footer>产品要求取自教学用 B 图。页面展示由同版 STEP 和显式标注计划生成的通用 DXF 预览。工艺为待核方案，测量栏为空，禁止据此生产。<br>
+<a href="projection.json">投影记录</a> · <a href="route.json">几何推断</a> · <a href="trace.json">逐项关联</a> · <a href="process-review.json">工艺复核</a> · <a href="manifest.json">文件校验</a></footer>
+</main>
+<script>
+const rows=[{"id": "C01", "title": "总长", "raw": "206 ±0.10", "unit": "mm", "method": "两端面间距，多母线复测", "datum": "", "operation": "OP30", "handles": ["125"], "checks": ["C01"]}, {"id": "C02", "title": "左轴颈长", "raw": "40 ±0.05", "unit": "mm", "method": "左端面至第一台肩", "datum": "", "operation": "OP30", "handles": ["F3"], "checks": ["C02"]}, {"id": "C03", "title": "左端至凸肩", "raw": "86 ±0.05", "unit": "mm", "method": "左端面至凸肩左侧", "datum": "", "operation": "OP30", "handles": ["FD"], "checks": ["C03"]}, {"id": "C04", "title": "凸肩宽", "raw": "24 ±0.05", "unit": "mm", "method": "凸肩左右两侧面间距", "datum": "", "operation": "OP30", "handles": ["107"], "checks": ["C04"]}, {"id": "C05", "title": "右轴颈长", "raw": "35 ±0.05", "unit": "mm", "method": "右端面至槽右壁，独立测量", "datum": "", "operation": "OP40", "handles": ["111"], "checks": ["C05"]}, {"id": "C06", "title": "环槽宽", "raw": "7 ±0.05", "unit": "mm", "method": "槽宽量具，沿周向多点", "datum": "", "operation": "OP40", "handles": ["11B"], "checks": ["C06"]}, {"id": "C07", "title": "直孔直径", "raw": "24.00–24.02", "unit": "mm", "method": "长杆内径量仪，多截面多方向", "datum": "", "operation": "OP20", "handles": ["13B"], "checks": ["C07"]}, {"id": "C08", "title": "直孔圆柱度", "raw": "0.01", "unit": "mm", "method": "圆柱度仪轴向与周向扫描，无基准", "datum": "", "operation": "OP20", "handles": ["172", "173", "174", "175", "176", "177", "178", "179", "17A", "17B", "17C", "17D"], "checks": ["C08"]}, {"id": "C09", "title": "左轴颈圆跳动", "raw": "0.02 对 A", "unit": "mm", "method": "绕 A 整周，逐截面取示差并附记录", "datum": "A", "operation": "OP30", "handles": ["17E", "17F", "180", "181", "182", "183", "184", "185", "186"], "checks": ["C09"]}, {"id": "C10", "title": "右轴颈圆跳动", "raw": "0.02 对 A", "unit": "mm", "method": "绕 A 整周，逐截面取示差并附记录", "datum": "A", "operation": "OP30", "handles": ["187", "188", "189", "18A", "18B", "18C", "18D", "18E", "18F"], "checks": ["C10"]}, {"id": "C11", "title": "直孔表面", "raw": "Ra 1.6", "unit": "μm", "method": "内孔粗糙度测头，避开孔口", "datum": "", "operation": "OP20", "handles": ["196", "197", "198"], "checks": ["C11"]}, {"id": "C12", "title": "左轴颈表面", "raw": "Ra 1.6", "unit": "μm", "method": "粗糙度仪，跨加工纹理取样", "datum": "", "operation": "OP30", "handles": ["190", "191", "192"], "checks": ["C12"]}, {"id": "C13", "title": "右轴颈表面", "raw": "Ra 1.6", "unit": "μm", "method": "粗糙度仪，跨加工纹理取样", "datum": "", "operation": "OP30", "handles": ["193", "194", "195"], "checks": ["C13"]}, {"id": "C14", "title": "其余表面", "raw": "Ra 3.2", "unit": "μm", "method": "粗糙度仪，短面先核测头与评定长度", "datum": "", "operation": "OP40", "handles": ["199", "19A", "19B", "19C", "19D", "19E"], "checks": ["C14.01", "C14.02", "C14.03", "C14.04", "C14.05", "C14.06", "C14.07", "C14.08", "C14.09", "C14.10", "C14.11"]}, {"id": "D01", "title": "左轴颈", "raw": "47.98–48.00", "unit": "mm", "method": "外径千分尺，多截面多方向", "datum": "", "operation": "OP30", "handles": ["12F"], "checks": ["D01"]}, {"id": "D02", "title": "左台阶", "raw": "64 ±0.10", "unit": "mm", "method": "外径千分尺，避开台肩", "datum": "", "operation": "OP30", "handles": ["16B"], "checks": ["D02"]}, {"id": "D03", "title": "凸肩", "raw": "86 ±0.10", "unit": "mm", "method": "外径千分尺，多截面多方向", "datum": "", "operation": "OP30", "handles": ["153"], "checks": ["D03"]}, {"id": "D04", "title": "右台阶", "raw": "60 ±0.10", "unit": "mm", "method": "外径千分尺，避开环槽", "datum": "", "operation": "OP30", "handles": ["15D"], "checks": ["D04"]}, {"id": "D05", "title": "槽底", "raw": "44 ±0.10", "unit": "mm", "method": "窄测头外径量具，验证槽壁避让", "datum": "", "operation": "OP40", "handles": ["164"], "checks": ["D05"]}, {"id": "D06", "title": "右轴颈", "raw": "49.98–50.00", "unit": "mm", "method": "外径千分尺，多截面多方向", "datum": "", "operation": "OP30", "handles": ["147"], "checks": ["D06"]}], $=id=>document.getElementById(id),sel=$('controls');
+const tips={C05:'从右端面到槽右壁，右端为零且向右为正时 Z = −35。',C06:'宽度给出两壁间距。配合 C05 才能得到左壁 Z = −42。',D05:'槽底直径单独控制，不能代替槽宽和槽的轴向定位。',D04:'该段长度由轴向尺寸链推得，极限为 53.70～54.30 mm。',C14:'通用表面要求分解为 11 处记录，逐面核实。'};
+function show(i){
+ sel.selectedIndex=(i+rows.length)%rows.length;
+ const r=rows[sel.selectedIndex];
+ document.querySelectorAll('#drawing g.selected').forEach(n=>n.classList.remove('selected'));
+ $(r.id).classList.add('selected');
+ $('raw').textContent=r.raw+' '+r.unit;
+ $('note').textContent=tips[r.id]||r.title;
+ $('op').textContent=r.operation+' → OP50 终检';
+ $('marks').textContent=r.checks.join('、');
+ $('method').textContent=r.method;
+ $('datum').textContent=r.datum||'见图样及工序说明';
+ $('handle').textContent=r.handles.join(' · ');
+}
+rows.forEach((r,i)=>{sel.add(new Option(r.id+'　'+r.title,r.id));$(r.id).addEventListener('click',()=>show(i))});
+sel.onchange=()=>show(sel.selectedIndex);$('prev').onclick=()=>show(sel.selectedIndex-1);$('next').onclick=()=>show(sel.selectedIndex+1);
+function tab(ops){
+ $('process').hidden=!ops;$('drawing').hidden=ops;
+ $('sheet').setAttribute('aria-pressed',!ops);$('ops').setAttribute('aria-pressed',ops);
+}
+$('sheet').onclick=()=>tab(false);$('ops').onclick=()=>tab(true);
+const pick=rows.findIndex(r=>r.id===location.hash.slice(1));
+show(pick>=0?pick:rows.findIndex(r=>r.id==='C05'));
+</script>
+</html>

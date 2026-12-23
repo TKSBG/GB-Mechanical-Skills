@@ -1,0 +1,350 @@
+[
+  {
+    "id": "C01",
+    "title": "总长",
+    "raw": "206 ±0.10",
+    "unit": "mm",
+    "method": "两端面间距，多母线复测",
+    "datum": "",
+    "operation": "OP30",
+    "handles": [
+      "125"
+    ],
+    "checks": [
+      "C01"
+    ]
+  },
+  {
+    "id": "C02",
+    "title": "左轴颈长",
+    "raw": "40 ±0.05",
+    "unit": "mm",
+    "method": "左端面至第一台肩",
+    "datum": "",
+    "operation": "OP30",
+    "handles": [
+      "F3"
+    ],
+    "checks": [
+      "C02"
+    ]
+  },
+  {
+    "id": "C03",
+    "title": "左端至凸肩",
+    "raw": "86 ±0.05",
+    "unit": "mm",
+    "method": "左端面至凸肩左侧",
+    "datum": "",
+    "operation": "OP30",
+    "handles": [
+      "FD"
+    ],
+    "checks": [
+      "C03"
+    ]
+  },
+  {
+    "id": "C04",
+    "title": "凸肩宽",
+    "raw": "24 ±0.05",
+    "unit": "mm",
+    "method": "凸肩左右两侧面间距",
+    "datum": "",
+    "operation": "OP30",
+    "handles": [
+      "107"
+    ],
+    "checks": [
+      "C04"
+    ]
+  },
+  {
+    "id": "C05",
+    "title": "右轴颈长",
+    "raw": "35 ±0.05",
+    "unit": "mm",
+    "method": "右端面至槽右壁，独立测量",
+    "datum": "",
+    "operation": "OP40",
+    "handles": [
+      "111"
+    ],
+    "checks": [
+      "C05"
+    ]
+  },
+  {
+    "id": "C06",
+    "title": "环槽宽",
+    "raw": "7 ±0.05",
+    "unit": "mm",
+    "method": "槽宽量具，沿周向多点",
+    "datum": "",
+    "operation": "OP40",
+    "handles": [
+      "11B"
+    ],
+    "checks": [
+      "C06"
+    ]
+  },
+  {
+    "id": "C07",
+    "title": "直孔直径",
+    "raw": "24.00–24.02",
+    "unit": "mm",
+    "method": "长杆内径量仪，多截面多方向",
+    "datum": "",
+    "operation": "OP20",
+    "handles": [
+      "13B"
+    ],
+    "checks": [
+      "C07"
+    ]
+  },
+  {
+    "id": "C08",
+    "title": "直孔圆柱度",
+    "raw": "0.01",
+    "unit": "mm",
+    "method": "圆柱度仪轴向与周向扫描，无基准",
+    "datum": "",
+    "operation": "OP20",
+    "handles": [
+      "172",
+      "173",
+      "174",
+      "175",
+      "176",
+      "177",
+      "178",
+      "179",
+      "17A",
+      "17B",
+      "17C",
+      "17D"
+    ],
+    "checks": [
+      "C08"
+    ]
+  },
+  {
+    "id": "C09",
+    "title": "左轴颈圆跳动",
+    "raw": "0.02 对 A",
+    "unit": "mm",
+    "method": "绕 A 整周，逐截面取示差并附记录",
+    "datum": "A",
+    "operation": "OP30",
+    "handles": [
+      "17E",
+      "17F",
+      "180",
+      "181",
+      "182",
+      "183",
+      "184",
+      "185",
+      "186"
+    ],
+    "checks": [
+      "C09"
+    ]
+  },
+  {
+    "id": "C10",
+    "title": "右轴颈圆跳动",
+    "raw": "0.02 对 A",
+    "unit": "mm",
+    "method": "绕 A 整周，逐截面取示差并附记录",
+    "datum": "A",
+    "operation": "OP30",
+    "handles": [
+      "187",
+      "188",
+      "189",
+      "18A",
+      "18B",
+      "18C",
+      "18D",
+      "18E",
+      "18F"
+    ],
+    "checks": [
+      "C10"
+    ]
+  },
+  {
+    "id": "C11",
+    "title": "直孔表面",
+    "raw": "Ra 1.6",
+    "unit": "μm",
+    "method": "内孔粗糙度测头，避开孔口",
+    "datum": "",
+    "operation": "OP20",
+    "handles": [
+      "196",
+      "197",
+      "198"
+    ],
+    "checks": [
+      "C11"
+    ]
+  },
+  {
+    "id": "C12",
+    "title": "左轴颈表面",
+    "raw": "Ra 1.6",
+    "unit": "μm",
+    "method": "粗糙度仪，跨加工纹理取样",
+    "datum": "",
+    "operation": "OP30",
+    "handles": [
+      "190",
+      "191",
+      "192"
+    ],
+    "checks": [
+      "C12"
+    ]
+  },
+  {
+    "id": "C13",
+    "title": "右轴颈表面",
+    "raw": "Ra 1.6",
+    "unit": "μm",
+    "method": "粗糙度仪，跨加工纹理取样",
+    "datum": "",
+    "operation": "OP30",
+    "handles": [
+      "193",
+      "194",
+      "195"
+    ],
+    "checks": [
+      "C13"
+    ]
+  },
+  {
+    "id": "C14",
+    "title": "其余表面",
+    "raw": "Ra 3.2",
+    "unit": "μm",
+    "method": "粗糙度仪，短面先核测头与评定长度",
+    "datum": "",
+    "operation": "OP40",
+    "handles": [
+      "199",
+      "19A",
+      "19B",
+      "19C",
+      "19D",
+      "19E"
+    ],
+    "checks": [
+      "C14.01",
+      "C14.02",
+      "C14.03",
+      "C14.04",
+      "C14.05",
+      "C14.06",
+      "C14.07",
+      "C14.08",
+      "C14.09",
+      "C14.10",
+      "C14.11"
+    ]
+  },
+  {
+    "id": "D01",
+    "title": "左轴颈",
+    "raw": "47.98–48.00",
+    "unit": "mm",
+    "method": "外径千分尺，多截面多方向",
+    "datum": "",
+    "operation": "OP30",
+    "handles": [
+      "12F"
+    ],
+    "checks": [
+      "D01"
+    ]
+  },
+  {
+    "id": "D02",
+    "title": "左台阶",
+    "raw": "64 ±0.10",
+    "unit": "mm",
+    "method": "外径千分尺，避开台肩",
+    "datum": "",
+    "operation": "OP30",
+    "handles": [
+      "16B"
+    ],
+    "checks": [
+      "D02"
+    ]
+  },
+  {
+    "id": "D03",
+    "title": "凸肩",
+    "raw": "86 ±0.10",
+    "unit": "mm",
+    "method": "外径千分尺，多截面多方向",
+    "datum": "",
+    "operation": "OP30",
+    "handles": [
+      "153"
+    ],
+    "checks": [
+      "D03"
+    ]
+  },
+  {
+    "id": "D04",
+    "title": "右台阶",
+    "raw": "60 ±0.10",
+    "unit": "mm",
+    "method": "外径千分尺，避开环槽",
+    "datum": "",
+    "operation": "OP30",
+    "handles": [
+      "15D"
+    ],
+    "checks": [
+      "D04"
+    ]
+  },
+  {
+    "id": "D05",
+    "title": "槽底",
+    "raw": "44 ±0.10",
+    "unit": "mm",
+    "method": "窄测头外径量具，验证槽壁避让",
+    "datum": "",
+    "operation": "OP40",
+    "handles": [
+      "164"
+    ],
+    "checks": [
+      "D05"
+    ]
+  },
+  {
+    "id": "D06",
+    "title": "右轴颈",
+    "raw": "49.98–50.00",
+    "unit": "mm",
+    "method": "外径千分尺，多截面多方向",
+    "datum": "",
+    "operation": "OP30",
+    "handles": [
+      "147"
+    ],
+    "checks": [
+      "D06"
+    ]
+  }
+]
