@@ -1,12 +1,21 @@
 # GB Mechanical Skills · STEP to drawings, process plans and inspection
 
-**The drawing still says 35 ±0.05. Both extension lines moved 1 mm. Would you send it to the shop?** [Move the dimension yourself](https://tksbg.github.io/GB-Mechanical-Skills/lab.html?lang=en#location), then follow the groove from a STEP solid to its cutter setup, inspection balloon and measurement record.
+**153 standards** (146 GB/T national standards and 7 JB/T machinery industry standards) · **4 handbooks** (12 volumes)
 
-[**Download the portable Skill**](https://github.com/TKSBG/GB-Mechanical-Skills/releases/latest/download/mechanical-engineering-drawing.zip) · [Six interactive experiments](https://tksbg.github.io/GB-Mechanical-Skills/lab.html?lang=en) · [Browse the drawing package](https://tksbg.github.io/GB-Mechanical-Skills/workbench/review.html) · [中文](README.md)
+[Browse 165 reference records across 15 topics](catalog/README.md). The catalog includes review guidance and links to official records and publishers. Full texts and proprietary tables are excluded.
+
+One portable Skill takes an engineering agent from a STEP solid to a drawing, process plan and first article records. **Run locally without a CAD session or MCP server.**
+
+- **Draw** the [guide sleeve](https://tksbg.github.io/GB-Mechanical-Skills/sleeve/review.html) with 11 editable dimensions from a STEP model and a design brief. Remove the groove location and the dimension plan fails even with the width intact.
+- **Check GD&T** with [two support pads that each vary by 0.01 mm yet exceed a shared 0.02 mm tolerance](docs/tolerance-walkthrough.md#english). Compare separate and common zones on the same measurements.
+- **Review** a drawing that [still reads 35 mm after both extension lines move](https://tksbg.github.io/GB-Mechanical-Skills/lab.html?lang=en#location). Find the shifted origins or [catch a roughness symbol pointing to the wrong surface](docs/surface-review.md#surface-callout-readback).
+- **Trace** [35 ±0.05 on the spindle](https://tksbg.github.io/GB-Mechanical-Skills/case/index.html#C05) to grooving at OP40 and final inspection at OP50. The example covers **6 operations, 20 balloons and 30 inspection points**.
+
+[**Download the portable Skill**](https://github.com/TKSBG/GB-Mechanical-Skills/releases/latest/download/mechanical-engineering-drawing.zip) · [Six interactive experiments](https://tksbg.github.io/GB-Mechanical-Skills/lab.html?lang=en) · [19 worked calculations](skills/mechanical-engineering-drawing/references/calculations.md) · [13 topic Skills](#install-individual-topics-and-search-locally) · [中文](README.md)
 
 [![A hollow stepped spindle and an excerpt from its reconstructed engineering drawing](docs/spindle-step-to-drawing.png)](https://tksbg.github.io/GB-Mechanical-Skills/workbench/review.html)
 
-One folder gives an engineering agent a review procedure, local Python tools, worked examples and a searchable Chinese standards catalog. Run the tools directly or use the Skill in your agent. The portable workflow needs no CAD session, MCP server or companion repository.
+[Spin the model](https://tksbg.github.io/DimSift/?lang=en#spindle/model) → [Explore the section drawing](https://tksbg.github.io/GB-Mechanical-Skills/case/index.html#C05) → [Download the DXF](https://tksbg.github.io/GB-Mechanical-Skills/workbench/drawing.dxf) → [Browse the drawing package](https://tksbg.github.io/GB-Mechanical-Skills/workbench/review.html)
 
 **What can it actually draw?** Rebuild the complete DS-002 teaching package, dimension a supported shaft or sleeve from a matching design brief, or project another single solid for review. The last path leaves dimensions open until you supply the engineering requirements.
 

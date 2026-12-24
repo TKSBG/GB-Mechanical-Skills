@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="搜索机械制图与加工工艺相关国标、行标和设计手册。独立下载各项 Agent Skills，查看从空心阶梯轴 STEP 到工程图、工序卡及首检记录的完整案例。">
-<title>机械制图与加工工艺 · GB Mechanical Skills</title>
+<title>机械工程图 Skill · 从 STEP 到加工与首检</title>
 <style>
 :root{--ink:#122d44;--muted:#4d6374;--sea:#026d62;--line:#d9e3e7;--mint:#76f0d1;--mono:ui-monospace,Consolas,monospace}
 *{box-sizing:border-box}
@@ -33,7 +33,12 @@ header .group{font-size:14px;gap:28px;color:#dce9ef}
 .kicker{display:flex;align-items:center;gap:11px;font:13px var(--mono);color:var(--mint);letter-spacing:1.4px}
 .kicker:before{content:"";background:currentColor;width:26px;height:2px}
 h1{font-size:clamp(30px,3.2vw,44px);letter-spacing:.4px;line-height:1.32;margin:13px 0 9px}
-.hero p{margin:0 0 25px;color:#c4d8e4}
+.hero p{margin:0 0 18px;color:#c4d8e4;max-width:34em}
+.inventory{display:grid;grid-template-columns:repeat(4,1fr);margin:16px 0 21px;border-block:1px solid #b1dfef33;padding:12px 0;gap:10px}
+.inventory>*{display:flex;flex-direction:column;text-align:left;align-items:flex-start;line-height:1.5;font-size:13px;color:#d9ecf4!important;white-space:nowrap}
+.inventory strong{font:700 27px/1.15 var(--mono);color:var(--mint);margin-bottom:4px}
+.inventory>*:hover{text-decoration:underline;text-underline-offset:4px}
+.inventory>*:focus-visible{outline-color:var(--mint)}
 .cta{gap:20px;flex-wrap:wrap;font-size:14px}
 .top .primary{padding:11px 18px;border-radius:7px;background:var(--mint);color:#0b3243;gap:15px}
 .top .primary:hover{background:#a7ffe8;color:#0b3243;text-decoration:none}
@@ -134,6 +139,9 @@ header .group{gap:10px}
 header .group .btn{font-size:13px}
 header .group .btn:first-child svg{display:none}
 .cta{font-size:13px;gap:12px}
+.inventory{gap:5px;margin:13px 0 17px;padding:10px 0}
+.inventory>*{font-size:clamp(11px,3.2vw,13px)}
+.inventory strong{font-size:23px}
 .top .primary{padding:9px 12px;gap:8px}
 
 .search input::placeholder{font-size:14px}
@@ -161,12 +169,18 @@ header .group{gap:8px}
 <div class="hero">
  <div class="wrap split">
   <div>
-    <div class="kicker">DS-002 · 空心阶梯轴</div>
-    <h1>机械制图与加工工艺</h1>
-    <p>从 STEP 到二维图、工序卡和首检，逐项追溯设计依据。<a href="lab.html" style="color:#91eddb;white-space:nowrap">动手试 6 个审图实验 ↗</a></p>
-    <div class="group cta"><a class="btn primary" href="case/index.html">交互读图<svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="workbench/review.html">查看审图和首检 ↗</a><a href="files/mechanical-engineering-drawing.zip" download>下载总技能 ↓</a></div>
+    <div class="kicker">机械工程图总 Skill　/　13 个独立专题</div>
+    <h1>从 STEP 到工程图与首检</h1>
+    <p>从三维模型生成剖视图，回读尺寸、复核公差。点选图上的 35±0.05，追到开槽工序和首件测量方法。</p>
+    <div class="inventory" role="group" aria-label="查询标准与手册题录，查看算例">
+      <button type="button" data-family="GB/T"><strong></strong>GB/T 国标</button>
+      <button type="button" data-family="JB/T"><strong></strong>JB/T 行标</button>
+      <button type="button" data-family="handbook"><strong></strong>手册卷册</button>
+      <a href="https://github.com/TKSBG/GB-Mechanical-Skills/blob/main/skills/mechanical-engineering-drawing/references/calculations.md"><strong>19</strong>计算算例 ↗</a>
+    </div>
+    <div class="group cta"><a class="btn primary" href="files/mechanical-engineering-drawing.zip" download>下载总 Skill<svg aria-hidden="true"><use href="#dl"/></svg></a><a href="lab.html">6 个审图实验 ↗</a><a href="workbench/review.html">图纸与首检 ↗</a></div>
   </div>
-  <a class="plate" href="case/index.html" aria-label="打开空心阶梯轴完整案例"><img alt="阶梯轴轴向剖视和端视投影示例" src="case/drawing.svg"></a>
+  <a class="plate" href="case/index.html#C05" aria-label="点选空心阶梯轴槽定位尺寸，查看对应的工序和测量要求"><img alt="阶梯轴轴向剖视和端视投影示例" src="case/drawing.svg"></a>
  </div>
 </div>
 </div>
@@ -319,12 +333,14 @@ function row({entry:e,i}){
  const actions=element('div','actions');
  const line=txt=>details.append(element('p','',txt));
  if(k==='skill'){
-  const prompt='使用 $'+id+'，'+e.prompt;
+  const prompt=e.prompt.includes('$'+id)?e.prompt:'使用 $'+id+'，'+e.prompt;
   const save=link('下载技能 ↓','files/'+id+'.zip',true);
   save.className='box';save.setAttribute('aria-label','下载技能 '+title);
   actions.append(link('使用说明 ↗',url),button('复制提示词',()=>copy(prompt)),save);
   line(prompt);
-  line('解压后将完整的技能文件夹放入智能体的技能目录。运行几何投影或工序程序另需安装配套项目。');
+  line(id==='mechanical-engineering-drawing'
+    ?'解压后保留完整文件夹。总 Skill 自带脚本和算例，首次按 scripts/requirements.txt 安装依赖，无需连接 CAD 或 MCP。'
+    :'解压后将完整的技能文件夹放入智能体的技能目录。需要运行整套出图和复核脚本时，可直接使用总 Skill。');
   if(refs?.length){
    const group=element('div','tags','相关资料');
    refs.forEach(r=>group.append(button(r,()=>jump(r,/^\d/.test(r)?'standard':'handbook'))));
@@ -358,6 +374,7 @@ function jump(query,category){
 function update(append=false){
  const raw=q.value.trim(),needle=norm(raw);
  const terms=raw.toLowerCase().split(/\s+/).map(norm).filter(Boolean);
+ const family=kind==='standard'&&/^(GB|JB)\/T$/i.test(raw)?raw.toUpperCase():null;
  const first=append?limit:0;
  const counts={all:0,skill:0,standard:0,handbook:0};
  limit=append?limit+pageSize:pageSize;
@@ -374,6 +391,7 @@ function update(append=false){
  const found=index.filter(d=>{
   const e=d.entry;
   if(topic.value&&e.topic!==topic.value||state.value&&e.status!==state.value)return false;
+  if(family&&e.kind==='standard'&&e.family!==family)return false;
   if(needle&&!d.text.includes(needle)&&!terms.every(term=>d.text.includes(term)))return false;
   counts.all++;counts[e.kind]++;
   return valid(e);
@@ -403,6 +421,12 @@ function update(append=false){
  $('more').textContent='再显示 '+Math.min(pageSize,Math.max(0,found.length-limit))+' 项';
  if(append)results.children[first]?.querySelector('h2 button')?.focus({preventScroll:true});
  updateURL();
+}
+for(const item of document.querySelectorAll('.inventory button')){
+ const family=item.dataset.family,books=family==='handbook';
+ const total=entries.filter(e=>books?e.kind==='handbook':e.family===family).length;
+ item.querySelector('strong').textContent=total;
+ item.onclick=()=>jump(books?'':family,books?'handbook':'standard');
 }
 document.querySelectorAll('.suggest button').forEach(b=>b.onclick=()=>jump(b.textContent));
 q.oninput=()=>update();

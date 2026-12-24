@@ -1,14 +1,23 @@
 # 机械工程图 Skill · 从 STEP 到加工与首检
 
-**给一根轴的三维模型，怎样让车工看得出槽开在哪里，让检验员知道该量哪一面？** GB Mechanical Skills 把投影、尺寸、公差、工序和检验记录按同一项设计要求串起来。点选图上的 **35±0.05**，就能沿着这条尺寸找到槽右壁、加工工序和首件检验方法。
+**153 项标准**（146 项 GB/T 国标、7 项 JB/T 机械行标） · **4 种手册**（12 卷/册） · [15 个主题，165 条题录与查阅指引](catalog/README.md)
 
-[**在线试 6 个审图实验**](https://tksbg.github.io/GB-Mechanical-Skills/lab.html)　·　[**下载总 Skill**](https://github.com/TKSBG/GB-Mechanical-Skills/releases/latest/download/mechanical-engineering-drawing.zip)　·　[**打开整套图纸与报告**](https://tksbg.github.io/GB-Mechanical-Skills/workbench/review.html)　·　[国标与手册检索](https://tksbg.github.io/GB-Mechanical-Skills/)　·　[English](README.en.md)
+GB Mechanical Skills 让 AI 从 STEP 实体生成剖视图，按设计要求标注轴套，回读 DXF、检查打印图，再把图上的尺寸与加工工序和首检记录逐项对应。**一个总 Skill 即可在本地运行，无需启动 CAD 或 MCP。**
+
+- **出图**　[带槽导向套](https://tksbg.github.io/GB-Mechanical-Skills/sleeve/review.html)从三维模型生成 11 个可编辑尺寸。删掉槽定位，哪怕槽宽还在，程序也会指出约束不足。
+- **公差设计**　[两块支承面各自的测点高差只有 0.01 mm，为什么仍会超出 0.02 mm 的共同公差带？](docs/tolerance-walkthrough.md) 用同一组测点比较独立与共同公差带，再看基准、配合与尺寸链怎样影响装配。
+- **审图**　[同时挪动两条尺寸界线](https://tksbg.github.io/GB-Mechanical-Skills/lab.html#location)，读数仍是 35 mm。脚本能查出起点偏移，还能在[粗糙度示例](docs/surface-review.md)中识别指错表面的 Ra 符号。
+- **工艺与首检**　点选[阶梯轴上的 35±0.05](https://tksbg.github.io/GB-Mechanical-Skills/case/index.html#C05)，从槽右壁追到 OP40 开槽和 OP50 复检。整套案例含 **6 道工序、20 个圈号、30 个检验点**。
+
+[**下载总 Skill**](https://github.com/TKSBG/GB-Mechanical-Skills/releases/latest/download/mechanical-engineering-drawing.zip)　·　[**在线试 6 个审图实验**](https://tksbg.github.io/GB-Mechanical-Skills/lab.html)　·　[**19 个公差与测量算例**](skills/mechanical-engineering-drawing/references/calculations.md)　·　[13 个专题 Skill](#总技能与-13-个独立专题)　·　[在线查标准](https://tksbg.github.io/GB-Mechanical-Skills/?kind=standard)　·　[English](README.en.md)
 
 [![DS-002 空心阶梯轴的三维模型与 STEP 重建图。青色尺寸分别控制环槽位置和宽度。](docs/spindle-step-to-drawing.png)](https://tksbg.github.io/GB-Mechanical-Skills/case/index.html#C05)
 
 [旋转三维模型](https://tksbg.github.io/DimSift/?lang=zh#spindle/model) → [点选剖视图上的尺寸](https://tksbg.github.io/GB-Mechanical-Skills/case/index.html#C05) → [下载可编辑 DXF](https://tksbg.github.io/GB-Mechanical-Skills/workbench/drawing.dxf) → [查看 A3 成图](https://tksbg.github.io/GB-Mechanical-Skills/workbench/drawing.pdf) → [打开 11 页工艺与检验卡](https://github.com/TKSBG/GB-Mechanical-Skills/releases/download/v0.2.0/DS-002-process-and-inspection.pdf)
 
-上图是教学件 DS-002/B。左侧为 [DimSift 的模型预览](https://github.com/TKSBG/DimSift/tree/main/examples/spindle)，右侧为脚本生成的剖视与端视摘录。教学件同时提供了模型、已知设计要求和工艺方案。**换自己的模型**，可以先做投影，再按支持范围补入设计要求。[带槽导向套 GA-01](https://tksbg.github.io/GB-Mechanical-Skills/sleeve/review.html) 展示了这一步。
+[查看教学件 DS-002/B 的完整图纸与报告](https://tksbg.github.io/GB-Mechanical-Skills/workbench/review.html)。左侧为 [DimSift 的模型预览](https://github.com/TKSBG/DimSift/tree/main/examples/spindle)，右侧为脚本生成的剖视与端视摘录。教学件同时提供了模型、已知设计要求和工艺方案。**换自己的模型**，可以先做投影，再按支持范围补入设计要求。[带槽导向套 GA-01](https://tksbg.github.io/GB-Mechanical-Skills/sleeve/review.html) 展示了这一步。
+
+**资料库怎么用？** 在 [15 个资料专题](catalog/README.md#分题浏览)里按标准号、工艺、主编或图面问题检索。手册涵盖成大先《机械设计手册》第七版 6 卷、王先逵《机械加工工艺手册》第 3 版 4 卷，以及《实用机械加工工艺手册》《制造业质量检验员手册》各 1 册。随包提供题录、用途、核对日期和来源链接，正文与表值请查原书原标准。
 
 ## 没有出图 Skill，直接让 AI 调 CAD 会漏掉什么？
 
