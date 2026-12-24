@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>工程图审查实验 · GB Mechanical Skills</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf3f5;color:#142e42;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+header{background:#0e283c;color:white}main,.bar{max-width:1200px;width:94%;margin:auto}.bar,nav,.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.bar,.row{justify-content:space-between}.bar{padding:16px 0;font:600 15px Consolas,monospace;letter-spacing:1px}header a{color:#a7eddf}
+h1{font-size:clamp(25px,3.4vw,40px);line-height:1.25;margin:8px 0 0;letter-spacing:-.6px}h2{font-size:22px;line-height:1.45;margin:12px 0}p{margin:9px 0 14px}
+a{color:#04685b;font-weight:600;text-decoration:none}a:hover{text-decoration:underline}button{font:inherit;color:inherit;cursor:pointer}
+small{color:#116a5d;font:600 14px Consolas,monospace;letter-spacing:1px}
+nav{gap:8px;margin:25px 0 18px}nav button{background:transparent;border:1px solid #bdcdd4;padding:8px 18px;border-radius:7px;font-weight:600}
+nav [aria-pressed=true],nav button:hover{color:white;background:#123950;border-color:#123950}
+article{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(310px,1fr);background:white;border:1px solid #d4e0e6;border-radius:12px;overflow:hidden}
+figure{min-width:0;margin:0;padding:24px;display:flex;flex-direction:column;justify-content:space-between}
+aside{padding:28px;background:#f9fbfc;border-left:1px solid #d5e0e5}
+.bad{color:#ac4018}.ok{color:#056956}#state{font:bold 16px Consolas,monospace}
+#steps{background:#dfebef;padding:4px;display:flex;border-radius:8px}#steps button{flex:1;font-weight:600;border:none;background:transparent;padding:10px 5px;border-radius:6px}#steps [aria-pressed=true]{background:white;box-shadow:0 1px 4px #29475e29}
+#graphic svg{width:100%;height:auto;display:block;margin:18px auto}
+#math{padding:13px;background:#e7eff3;border-radius:5px;white-space:pre-wrap;font:600 16px/1.65 Consolas,monospace;margin:15px 0}
+#reference a{display:block;margin:6px 0}footer{border-top:1px solid #bdcfd7;margin:26px 0 16px;padding:15px 0;color:#52697a;font-size:14px}
+.intro{padding-top:27px}#subtitle{color:#496173}button:focus-visible,a:focus-visible{outline:3px solid #099e92;outline-offset:2px}
+@media(max-width:820px){article{display:block}figure,aside{padding:18px}aside{border:0;border-top:1px solid #d5e0e5}nav button{flex:1 0 auto;padding:7px 12px}nav{margin:12px 0}.intro{padding-top:16px}#graphic svg{margin:10px 0}#steps button{font-size:14px}.bar{font-size:13px}.bar a{letter-spacing:0}h2{font-size:20px}}
+</style>
+<header><div class="bar"><a href="./index.html">GB Mechanical Skills</a><a id="lang"></a></div></header>
+<main>
+<div class="intro"><small>DRAWING REVIEW　/　01 — 06</small><h1 id="title"></h1><p id="subtitle"></p></div>
+<nav></nav>
+<article>
+<figure><div class="row"><small id="part"></small><span id="state"></span></div><div id="graphic"></div>
+<div id="steps"><button></button><button></button></div></figure>
+<aside aria-live="polite"><small id="code"></small><h2 id="question"></h2><div id="math"></div><p id="explanation"></p><div id="reference"></div></aside>
+</article>
+<footer id="footer"></footer>
+</main>
+<script>
+const en=new URLSearchParams(location.search).get('lang')==='en',t=(a,b)=>en?b:a;
+const $=id=>document.getElementById(id), GH='https://github.com/TKSBG/', repo=GH+'GB-Mechanical-Skills/blob/main/';
+document.documentElement.lang=t('zh-CN','en');
+document.title=t('工程图审查实验','Drawing review lab')+' · GB Mechanical Skills';
+$('lang').textContent=t('English','简体中文');
+$('title').textContent=t('同一张工程图，改一处会怎样？','Change one detail. What would you miss?');
+$('subtitle').textContent=t('任选一项，切换图下的两个条件。读数、图形和判断依据会一起变化。','Pick a check and switch the condition under the diagram. Each example shows the calculation behind the reading.');
+$('footer').textContent=t('教学示意，尺寸以 mm 计，图形未按打印比例。页面在本地重算示例，检查实际文件请打开各项源码和复现实验。没有连接 CAD、上传文件或签发图样。','Teaching diagrams in mm, not to print scale. The browser evaluates the examples locally. Follow the linked checks to inspect actual files. No CAD session, upload or production approval.');
+const ink='#15374c',hot='#b14623',teal='#007d72',soft='#8aa7b5';
+const text=(x,y,value,color=ink,size=19,align='middle')=>'<text x="'+x+'" y="'+y+'" fill="'+color+'" font-size="'+size+'" font-family="Segoe UI, Microsoft YaHei,sans-serif" font-weight="600" text-anchor="'+align+'">'+value+'</text>';
+const path=(d,color=ink,width=2,dash='')=>'<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>';
+const box=(x,y,w,h,fill='none',stroke=ink,sw=1.6)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" stroke="'+stroke+'" stroke-width="'+sw+'" fill="'+fill+'"/>';
+const dot=(x,y,color=ink,r=5)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+color+'"/>';
+const dim=(x,y,w,label,c)=>path('M'+x+' '+y+'h'+w,c)+text(x+w/2,y-11,label,c,24)+
+ '<path fill="'+c+'" d="M'+x+' '+y+'l16 -4v8z M'+(x+w)+' '+y+'l-16 -4v8z"/>';
+const svg=content=>'<svg role="img" aria-labelledby="question" viewBox="0 0 640 340"><defs><pattern width="10" height="10" id="hatch" patternUnits="userSpaceOnUse"><path d="M0 10L10 0" stroke="#bccfd7" stroke-width="1.2"/></pattern></defs>'+content+'</svg>';
+const cases=[
+['location',t('槽定位','Location'),'DS-002 / C05',t('35 mm 没变，为什么要退回？','Why reject a dimension that still reads 35 mm?'),
+[t('两起点同移 1 mm','Move both origins 1 mm'),t('对准原起点','Restore the origins')],b=>{
+const x=240-(b?0:1),y=x+35,dx=(x-240)*8,left=260+dx,right=540+dx;
+const graphic='<path d="M42 152H204V181H260V152H540V263H42" fill="url(#hatch)" stroke="'+ink+'" stroke-width="3"/>'+
+path('M42 286H583',soft,1.5,'16 4 3 4')+path('M260 142V48M540 142V48',soft,1.5,'4 4')+
+path('M'+left+' 152V60M'+right+' 152V60',b?teal:hot)+dim(left,74,280,'35 ±0.05',b?teal:hot)+dot(left,152,b?teal:hot)+dot(right,152,b?teal:hot)+
+text(230,224,t('槽右壁','Right wall'))+text(477,224,t('右端面','End face'))+text(316,320,t('点线为原图的两个起点','Dashed guides mark the intended origins'),ink,16);
+return [b,'C05  /  '+(b?'aligned':'origins'),graphic,y+' − '+x+' = '+(y-x)+' mm\nΔx = '+(x-240)+' mm',
+t('纸面图的两个 X 起点应为 240 和 275。两点等量移动时差值不变。回读器还要核对定义点、比例、文字模板与显示块。','The intended paper X coordinates are 240 and 275. A shared translation preserves the span. The DXF review also checks definition points, scale, text override and the displayed block.')]} ,
+[[t('打开真实标注','Open the actual callout'),'./case/index.html#C05'],[t('复现错位测试','Reproduce the test'),repo+'tests/test_dxf_review.py']]],
+['layout',t('视图排布','Layout'),'VIEW PLANNING',t('轮廓之间还有空间，尺寸能放下吗？','The outlines fit. Do the dimensions fit too?'),
+[t('拥挤方案','Crowded'),t('对正并补孔径','Align and add hole size')],b=>{
+const end=b?[178,50,280,152]:[152,34,259,147],cx=b?230:212,cy=b?100:96;
+const overlap=Math.max(0,160-end[0]),cover=Math.max(0,40-end[1]),shift=Math.abs(100-cy);
+const area=(a,c)=>box(a[0],185-a[3],a[2]-a[0],a[3]-a[1],c+'16',c,1);
+const graphic='<g transform="translate(91 9) scale(1.58)">'+box(0,0,290,185,'white',ink,1.1)+area([145,0,290,40],soft)+text(217,170,t('标题栏','TITLE'),ink,11)+area([12,55,160,152],teal)+area(end,b?teal:hot)+
+box(29,58,112,54,'white',ink,1.5)+box(60,58,20,54,'#d1e3e7',ink,1)+dot(cx,185-cy,ink,27)+dot(cx,185-cy,'white',25.5)+dot(cx,185-cy,ink,11)+dot(cx,185-cy,'white',10)+
+path('M8 85H285',teal,0.9,'8 3 1 3')+(b?'':box(152,38,8,92,'#e7835f88','none')+box(152,145,107,6,'#e7835f88','none'))+'</g>'+
+text(320,330,t('浅色区域含尺寸、引线和文字占位','Tinted envelopes reserve space for annotation'),ink,16);
+return [b,'plan_views.py',graphic,t('包络重叠 ','Overlap ')+overlap+' mm\n'+t('侵入标题栏 ','Title intrusion ')+cover+' mm\n'+t('端视偏离中心 ','Axis offset ')+shift+' mm',
+t('拥挤方案的裸轮廓相隔 44 mm，预留包络却相交 8 mm。移开端视图、对正中心并补入 hole-dia，才同时解决四项问题。示意中的包络和中心取自示例输入。','The bare outlines have 44 mm to spare in the crowded layout. Their annotated boxes overlap by 8 mm. The second proposal also realigns the view and supplies the missing hole-dia requirement.')]} ,
+[[t('查看两套布图输入','View both proposals'),repo+'skills/mechanical-engineering-drawing/assets/preflight/proposals.json'],[t('布图和剖切算法','Layout and section checks'),GH+'DimSift/blob/main/docs/view-planning.md']]],
+['leader',t('引线方向','Leader'),'DXF / F1',t('箭尖落在同一点，方向对吗？','Same endpoint. Same meaning?'),
+[t('从材料内指向外','Point out of material'),t('从空处指向材料','Point into material')],b=>{
+const dy=b?-1:1,proj=-dy, frame=b?58:260,c=b?teal:hot;
+const graphic=box(60,158,360,145,'url(#hatch)',ink,2)+path('M60 158H420',ink,4)+
+text(137,138,t('空处','Air'),soft,18)+text(137,224,t('材料','Material'),ink,19)+
+path('M260 158V'+frame+'H443',c,3)+'<path fill="'+c+'" d="M260 158 l-6 '+(dy*22)+' h12 z"/>'+
+box(443,frame-20,143,40,'white',ink,2)+path('M494 '+(frame-20)+'v40',ink)+path('M454 '+(frame+7)+'l8 -14h22l-8 14z',ink)+
+text(540,frame+7,'0.03')+text(312,144,'(56, 20)',ink,16)+path('M375 168V216',teal,2.5)+path('M368 205L375 216L382 205',teal,2.5);
+return [b,b?'F1 · direction':'F1 · wrong_direction',graphic,'u = (0, '+dy+')   n = (0, −1)\nu · n = '+proj,
+t('例中 Y 轴向上。先查落点到目标线段的距离，再将引线末段与给定的材料内法向归一化求点积。对轴线公差还要另查关联的直径尺寸。示意只演示方向。','Y points up. Test the distance to the target segment, then compare the unit approach with the supplied inward normal. An axis control needs the associated diameter dimension checked separately. The diagram isolates direction.')]} ,
+[[t('查看 A/B 版对象差异','Compare the two DXFs'),GH+'zwcad-mechanical-mcp'],[t('核查中望二级指令','Native commands'),GH+'zwcad-mechanical-mcp/blob/main/docs/native-commands.md']]],
+['surface',t('粗糙度','Surface'),'DS-002 / C12',t('Ra 1.6 写对了，位置也对吗？','Right Ra value. Right position?'),
+[t('参数移到长横线上方','Move Ra above the bar'),t('按样例恢复位置','Restore sample position')],b=>{
+const y=b?109.8:104.2,bar=107,dy=y-bar;
+const graphic=box(55,228,530,62,'url(#hatch)',ink,2)+path('M132 153L175.5 228L271.5 63H475.5M132 153H219',ink,3.4)+
+text(378,63+dy*15+10,'Ra 1.6',b?teal:hot,30)+path('M448 63V'+(63+dy*15),b?teal:hot,1.5,'4 5')+
+text(540,68,t('长横线','Bar'),soft,16)+dot(175.5,228,teal,5)+text(320,326,t('左轴颈表面 · 符号尖端应接触轮廓','Left journal · tip on the contour'),ink,17);
+return [b,'C12  /  SVG',graphic,'y(Ra) = '+y+'   y(bar) = 107\nΔy = '+dy.toFixed(1)+' mm',
+t('在这张图的 SVG 坐标中，向下为正。样例的参数锚点在长横线下方、长斜线右侧，还要检查符号尖端与实际表面、读向和例外范围。这是同一张示例图的几何复核。','SVG y increases downwards. This sample locates the Ra label below the bar and right of the long leg. Check the actual tip, reading direction and exceptions too. This test is specific to the teaching layout.')]} ,
+[[t('运行符号位置复核','Check the plotted symbols'),repo+'docs/surface-review.md'],[t('查看 B 图和通用要求','See the general callout'),'./case/index.html#C14']]],
+['zone',t('公差带','Zones'),'GD&T / A',t('两面分别合格，共用公差带呢？','Both pads fit separately. What if they share a zone?'),
+[t('分别评定','Separate zones'),t('共用公差带','Common zone')],b=>{
+const groups=[[10,20,10],[40,30,40]],span=g=>Math.max(...g)-Math.min(...g),size=b?span(groups.flat()):Math.max(...groups.map(span));
+let graphic=path('M62 35V290H590',ink)+text(90,24,'mm',soft,15);
+for(let i=0;i<5;i++){graphic+=path('M62 '+(290-i*54)+'H590',soft,1,'4 6')+text(31,296-i*54,(i/100).toFixed(2),ink,15)}
+graphic+=b?box(100,101,456,108,'#edaf8d44',hot):box(100,155,196,108,'#88d6c733',teal)+box(360,47,196,108,'#88d6c733',teal);
+groups.forEach((g,i)=>{g.forEach((val,j)=>graphic+=dot(136+260*i+j*62,290-val*5.4,b&&val!==20&&val!==30?hot:teal,7));graphic+=text(198+260*i,322,t('支承面 ','Pad ')+(1+i))});
+return [!b,'gdt  /  parallelism',graphic,(b?'0.040 − 0.010':'0.020 − 0.010')+' = '+(size/1000).toFixed(3)+' mm\n'+(size/1000).toFixed(3)+(size>20?' > ':' ≤ ')+'0.020 mm',
+t('两组点已相对同一基准 A 定向。共同带必须同时容纳两组点，彩框表示可选带宽。由功能与图样确定评定方式，不能为了通过而改要求。','The samples share the same datum orientation. The shaded width is the tolerance. A common zone has to contain both sets at once. Select the rule from the specification before measuring.')]} ,
+[[t('复算位置、平行度与配合','Run the tolerance examples'),repo+'docs/tolerance-walkthrough.md'],[t('输入样本','Input samples'),repo+'skills/mechanical-engineering-drawing/assets/tolerance/parallelism.json']]],
+['inspection',t('首件','Inspection'),'C05 / FAI',t('读数低于上限，可以签字吗？','A reading below the limit. Enough to accept?'),
+[t('读数 35.048','Reading 35.048'),t('读数 35.040','Reading 35.040')],b=>{
+const value=b?35040:35048,lo=value-4,hi=value+4,x=n=>68+(n-35032)*22,num=n=>(n/1000).toFixed(3);
+const graphic=box(68,109,x(35050)-68,103,'#d8efe9','none')+box(x(35050),109,134,103,'#f8e7df','none')+path('M464 65V250',hot,2,'5 4')+
+text(464,50,t('上限 35.050','Upper limit 35.050'),hot,19)+path('M'+x(lo)+' 160H'+x(hi),ink,4)+
+path('M'+x(lo)+' 147v26M'+x(hi)+' 147v26',ink,3)+dot(x(value),160,b?teal:hot,7)+
+text(x(value),137,num(value),ink,19)+text(x(lo),194,num(lo),ink,17)+text(x(hi),194,num(hi),ink,17)+text(320,285,t('上限附近局部放大 · 模拟数据','Upper limit detail · synthetic readings'),soft,17);
+return [hi<=35050,'C05  /  '+(hi<=35050?'within':'uncertain'),graphic,num(value)+' ± 0.004 mm\n['+num(lo)+', '+num(hi)+'] mm',
+t('按本例约定，整个测量区间都落在 34.950～35.050 mm 内才记为区间在内。跨界需复核。量具、校准等必要记录缺失时先记 pending。','This example compares the entire measurement interval with 34.950–35.050 mm. Straddling a limit requires review. Missing evidence such as instrument or calibration records keeps the row pending.')]} ,
+[[t('查看实测记录规则','Worksheet rules'),repo+'docs/first-article.md'],[t('打开空白实测表','Blank worksheet'),'./workbench/first-article.csv']]]
+];
+const nav=document.querySelector('nav'),stepButtons=Array.from(document.querySelectorAll('#steps button'));
+let current=0;
+function display(i,b){
+current=i;const [id,label,part,question,states,calc,links]=cases[i], [pass,code,drawing,formula,explanation]=calc(b);
+Array.from(nav.children).forEach((bt,j)=>bt.setAttribute('aria-pressed',String(j===i)));
+stepButtons.forEach((bt,j)=>{bt.textContent=states[j];bt.setAttribute('aria-pressed',String(j===Number(b)))});
+$('part').textContent=part;$('question').textContent=question;$('graphic').innerHTML=svg(drawing);
+$('math').textContent=formula;$('code').textContent=code;$('explanation').textContent=explanation;
+$('state').textContent=pass?t('本项相符','MATCH'):t('需要复核','REVIEW');$('state').className=pass?'ok':'bad';
+$('reference').replaceChildren(...links.map(([name,href])=>{let a=document.createElement('a');a.textContent=name+' ↗';a.href=href;return a}));
+$('lang').href='?lang='+t('en','zh')+'#'+id;
+}
+cases.forEach(([id,name],i)=>{let bt=document.createElement('button');bt.textContent='0'+(i+1)+'　'+name;bt.onclick=()=>{location.hash=id;display(i,false)};nav.append(bt)});
+stepButtons.forEach((bt,j)=>bt.onclick=()=>display(current,!!j));
+function openPage(){display(Math.max(0,cases.findIndex(row=>row[0]===location.hash.slice(1))),false)}
+window.addEventListener('hashchange',openPage);openPage()
+</script></html>

@@ -1,18 +1,39 @@
-# GB Mechanical Skills · 机械设计工程图
+# 机械工程图 Skill · 从 STEP 到加工与首检
 
-[**下载总 Skill**](https://github.com/TKSBG/GB-Mechanical-Skills/releases/latest/download/mechanical-engineering-drawing.zip) · [阶梯轴审查报告](https://tksbg.github.io/GB-Mechanical-Skills/workbench/review.html) · [导向套尺寸图](https://tksbg.github.io/GB-Mechanical-Skills/sleeve/review.html) · [首检圈号图](https://tksbg.github.io/GB-Mechanical-Skills/workbench/balloons.pdf)
+**给一根轴的三维模型，怎样让车工看得出槽开在哪里，让检验员知道该量哪一面？** GB Mechanical Skills 把投影、尺寸、公差、工序和检验记录按同一项设计要求串起来。点选图上的 **35±0.05**，就能沿着这条尺寸找到槽右壁、加工工序和首件检验方法。
 
-一个文件夹带齐 13 个专题的出图方法、标准和手册索引、计算程序与两套实物几何案例。无需安装 CAD 或 MCP。输入 STEP，查看投影、核对尺寸和公差，追到工序与首检记录。
+[**在线试 6 个审图实验**](https://tksbg.github.io/GB-Mechanical-Skills/lab.html)　·　[**下载总 Skill**](https://github.com/TKSBG/GB-Mechanical-Skills/releases/latest/download/mechanical-engineering-drawing.zip)　·　[**打开整套图纸与报告**](https://tksbg.github.io/GB-Mechanical-Skills/workbench/review.html)　·　[国标与手册检索](https://tksbg.github.io/GB-Mechanical-Skills/)　·　[English](README.en.md)
 
-**把槽宽标出来，车工就知道槽开在哪里了吗？** 打开轴的剖视图，点选 35 和 7 两个尺寸，沿着每个标注找到负责工序、测量方法和首检记录。
+[![DS-002 空心阶梯轴的三维模型与 STEP 重建图。青色尺寸分别控制环槽位置和宽度。](docs/spindle-step-to-drawing.png)](https://tksbg.github.io/GB-Mechanical-Skills/case/index.html#C05)
 
-[**在线查国标、手册和技能**](https://tksbg.github.io/GB-Mechanical-Skills/) · [**交互读图**](https://tksbg.github.io/GB-Mechanical-Skills/case/index.html#C05) · [下载安装包](https://github.com/TKSBG/GB-Mechanical-Skills/releases/latest) · [English](README.en.md)
+[旋转三维模型](https://tksbg.github.io/DimSift/?lang=zh#spindle/model) → [点选剖视图上的尺寸](https://tksbg.github.io/GB-Mechanical-Skills/case/index.html#C05) → [下载可编辑 DXF](https://tksbg.github.io/GB-Mechanical-Skills/workbench/drawing.dxf) → [查看 A3 成图](https://tksbg.github.io/GB-Mechanical-Skills/workbench/drawing.pdf) → [打开 11 页工艺与检验卡](https://github.com/TKSBG/GB-Mechanical-Skills/releases/download/v0.2.0/DS-002-process-and-inspection.pdf)
 
-[![点击图上标注，查看槽定位尺寸对应的加工工序和首检要求](docs/case.png)](https://tksbg.github.io/GB-Mechanical-Skills/case/index.html#C05)
+上图是教学件 DS-002/B。左侧为 [DimSift 的模型预览](https://github.com/TKSBG/DimSift/tree/main/examples/spindle)，右侧为脚本生成的剖视与端视摘录。教学件同时提供了模型、已知设计要求和工艺方案。**换自己的模型**，可以先做投影，再按支持范围补入设计要求。[带槽导向套 GA-01](https://tksbg.github.io/GB-Mechanical-Skills/sleeve/review.html) 展示了这一步。
 
-## 只装一个 Skill
+## 没有出图 Skill，直接让 AI 调 CAD 会漏掉什么？
 
-将 [mechanical-engineering-drawing](skills/mechanical-engineering-drawing/SKILL.md) 整个文件夹放入智能体的技能目录，例如 `~/.codex/skills/`。重开会话可用 `$mechanical-engineering-drawing`。也可以直接进入解压后的文件夹，在 Python 3.12 虚拟环境中执行。
+CAD 连接器能执行哪些动作，取决于它开放的接口。工程师还得决定该画哪些视图、标哪条尺寸、用什么依据、在哪个表面验收。**Skill 把这些决定写成步骤，脚本把其中可以量化的部分拿回来复查。**
+
+下表用实际出图中遇到的失误和可复现的反例比较两种工作方式。没有做不同模型之间的成功率测试。
+
+| 出图环节 | 直接画时容易遗漏 | 加入工作流后怎样验证 |
+|---|---|---|
+| 国标与样式 | 沿用旧模板，或看到新年份就换注法 | 按图样日期、合同和实施状态筛选标准，分别查表示法、参数和判定规则。保留[选版证据](catalog/README.md) |
+| 三维投影 | 只画截平面交线，孔底或槽后缘消失 | 对保留侧再做一次消隐投影。[双孔连杆实例](https://github.com/TKSBG/DimSift/blob/main/docs/view-planning.md)里，单看截交得到 4 段，完整剖视还有两条锪孔底边 |
+| 视图布局 | 视图都放得下，标完尺寸却压到图签。局部详图过大、缺取区边界 | [同一张图的两个方案](https://tksbg.github.io/GB-Mechanical-Skills/lab.html#layout)里，裸轮廓相隔 44 mm，标注包络却重叠 8 mm。另查投影对正、剖切索引、详图比例与尺寸归属 |
+| 尺寸与坐标 | 槽宽有了，位置依旧可变。坐标表没说从哪端起算 | 从独立要求清单查槽宽、槽底直径和轴向定位。让尺寸界线同移 1 mm，[读数仍是 35，起点已错](https://tksbg.github.io/GB-Mechanical-Skills/lab.html#location) |
+| 几何公差 | 框格文字正确，箭头却指反、轴线和表面混淆，或把共同要求拆开评定 | [检查箭尖和材料方向](https://tksbg.github.io/GB-Mechanical-Skills/lab.html#leader)，再核对基准顺序、公差带和测点。[两个面各差 0.01 mm，合起来可能超出 0.02 mm](docs/tolerance-walkthrough.md) |
+| 表面结构 | Ra 值对，参数位置错，符号悬空，甚至落在相邻槽底 | 按指定目标线段核对符号尖端、长横线、文字和通用要求。[运行 6 个故障样例](docs/surface-review.md) |
+| 机械版命令 | 能画出相似图形，却不清楚中望能否编辑、是否有关联 | 查工具清单、机械模块、命令提示和生成对象，保存重开后复核。[中望二级命令实录](https://github.com/TKSBG/zwcad-mechanical-mcp/blob/main/docs/native-commands.md) |
+| 最终审图 | 设计者知道意图，容易替图纸补齐没写的条件 | 单独检查 DXF 实体、PDF 字形与图线，再请没有设计上下文的读者还原零件。[一次实际盲读](docs/review.md)发现通孔两端测头避让长度仍未确定 |
+
+## 先用一个 Skill 跑通
+
+解压 [mechanical-engineering-drawing.zip](https://github.com/TKSBG/GB-Mechanical-Skills/releases/latest/download/mechanical-engineering-drawing.zip)。使用 Codex 时，把同名文件夹放到 `~/.codex/skills/`，保留里面的 `SKILL.md`、`scripts`、`assets` 和 `references`。重新打开会话后可以这样交代任务。
+
+> 用 $mechanical-engineering-drawing 读取这个轴套的 STEP 和设计要求。先选主视与剖切方案，再给出槽的定位、宽度和底径。逐项列出图面证据，找出还缺哪些配合和检测条件。把零件图、工艺卡和首检单分开交付。
+
+也可以直接用命令行。在解压后的 `mechanical-engineering-drawing` 文件夹内，用 Python 3.12 虚拟环境运行。完整出图首次安装依赖，之后可以离线执行，无需打开 CAD 或连接 MCP。
 
 ```sh
 python -m pip install -r scripts/requirements.txt
@@ -20,47 +41,148 @@ python scripts/draw.py demo --out out/spindle
 python scripts/draw.py verify out/spindle
 ```
 
-打开 `out/spindle/review.html`。先看 [DXF 回读](docs/dxf-review.md) 与 PDF 图面检查，再对照[工艺](docs/process.md)、[圈号](docs/balloons.md)和[实测表](docs/first-article.md)。另有 [19 个可运行算例](skills/mechanical-engineering-drawing/references/calculations.md)，覆盖尺寸链、配合、几何公差、装配与过程能力。检索和数值计算只需 Python 标准库。
+打开 `out/spindle/review.html`。要交纯零件图，取 `drawing.dxf` 和 `drawing.pdf`。圈号图、工序卡、坐标和首检表单独保存。复跑时选新目录，便于对照两版。`verify` 报告相对于清单新增、删去或改过的文件。
 
-### 换一根带槽导向套
+| 手头的资料 | 在总技能目录运行 | 可得到什么 |
+|---|---|---|
+| 自己的 STEP 单实体 | `python scripts/draw.py part part.stp --out out/part` | 第一角三视、中心剖视候选、未标尺寸的 DXF/PDF、几何证据和工艺建议 |
+| 规则轴套及独立设计要求 | `python scripts/draw.py shaft part.step --intent intent.json --out out/shaft` | 对照实体出尺寸和偏差、重开 DXF 复核、导出 A3 图纸 |
+| 同一件的两版模型 | `python scripts/draw.py compare old.step new.step` | 对比摘要、包络、体积、圆柱面。先统一坐标系，相同描述量不足以证明几何相同 |
+| 改过的 DXF | `python scripts/draw.py audit-dxf revised.dxf --projection out/spindle/projection.json --out out/check` | 针对同版教学件的量取值、界线起点、文字及显示块差异。自有图纸另配[独立要求表](docs/dxf-review.md) |
+| 打印 PDF | `python scripts/draw.py inspect revised.pdf --out out/ink` | 在页面上定位压线、叠字候选。扫描件、转曲文字和受限页面需人工复查 |
+| 独立读图任务 | `python scripts/draw.py blind revised.pdf --out out/reader` | 中性文件名、读图问题、空白记录和来源摘要。另请独立读者填写，保留先验信息声明 |
 
-[GA-01 模型](https://tksbg.github.io/GB-Mechanical-Skills/guide.step)含五段外圆和一个直通孔。[设计输入](examples/shaft/intent.json)独立给出 11 项控制。试着删掉 L04，槽宽仍在，程序会拒绝缺少轴向定位依据的方案。
+## 跟着一个环槽走完全程
+
+[![左侧绿色为本序加工区，橙圈为复测示例。右侧为 B 版首检圈号图摘录。](docs/trace-zh.png)](https://tksbg.github.io/GB-Mechanical-Skills/workbench/balloons.pdf)
+
+在[交互图](https://tksbg.github.io/GB-Mechanical-Skills/case/index.html#C05)选择下面三个编号。每项都能查到 DXF 图元句柄、形成工序、测量方法和首检记录。
+
+| 图纸要求 | 能确定的几何 | 工艺与检验 |
+|---|---|---|
+| [C05 · 35±0.05](https://tksbg.github.io/GB-Mechanical-Skills/case/index.html#C05) | 从右端量到槽右壁。右端面为零，向右为正，名义 Z = −35 mm | OP40 以右端定位，独立复测端面至槽壁 |
+| [C06 · 7±0.05](https://tksbg.github.io/GB-Mechanical-Skills/case/index.html#C06) | 槽左壁名义 Z = −35 − 7 = −42 mm | 用槽宽量具沿周向多点检查，不能靠底径推断 |
+| [D05 · Ø44±0.10](https://tksbg.github.io/GB-Mechanical-Skills/case/index.html#D05) | 槽底直径。此处 X 采用直径值 | 核实窄测头能否避开两侧槽壁 |
+
+**加工顺序改变了图上应出现的轮廓。** [六道工序](https://tksbg.github.io/GB-Mechanical-Skills/workbench/stages.svg)从来料、粗车制孔、精整基准孔到精车外形、开槽和清理首检。OP30 应保留槽处材料，OP40 才出现槽底。工艺计划核对各控制项何时形成、定位依据何时建立，以及末序是否覆盖全部复检。
+
+**尺寸链能推出 54 mm，图纸上要不要再标一道？** 从凸肩右壁到槽左壁的距离为 `206 − 86 − 24 − 35 − 7 = 54 mm`，独立极限组合为 **53.70～54.30 mm**。计算两壁距离时，先抵消共用的总长与定位项，槽宽仍是 6.95～7.05 mm。派生长度留在[坐标与极限表](https://tksbg.github.io/GB-Mechanical-Skills/workbench/coordinates.csv)，避免引入新的独立闭环。
+
+**20 个圈号为什么有 30 个检验点？** [C14 通用表面要求](https://tksbg.github.io/GB-Mechanical-Skills/case/index.html#C14)展开为 11 个具体表面，其余 19 个编号各留一行。查看[圈号和测点对应表](https://tksbg.github.io/GB-Mechanical-Skills/workbench/balloons.csv)。空表仍有 30 项待测。模拟读数 35.048 mm 配合扩展不确定度 0.004 mm，上界为 35.052 mm，跨过 35.050 mm。按[这个示例的判定约定](https://tksbg.github.io/GB-Mechanical-Skills/lab.html#inspection)列为不确定。
+
+## 从三维到图纸，程序具体做了什么？
+
+### 1　算投影，再选要表达的视图
+
+[读取实体](gbmech/draw_geometry.py)时检查单位、实体数量、包络、体积、圆柱面及轴向。剖视记录切平面原点、朝向观察者的法向、纸面向右的向量。平面与实体求交得到材料边界，再对保留半边实体做消隐计算，补上切面后方可见的轮廓。核对闭环、孔腔、可见线与虚线后才排剖面线。自由曲线可能被采样为折线，成图仍须复查。[投影原理与限制](docs/projection.md)
+
+布图时把尺寸、引线、详图、技术要求与标题栏的空间都算进去。比较候选视图各自表达了哪些独有特征。检查基本视图方向、中心线对正、详图取区边界和比例、剖切字母与投射方向。小槽确实看不清时才增加详图，并选择足以辨读的倍率。波浪断裂线、通用表面符号放在右下标题栏附近，属于本项目的版式选择。
+
+```sh
+python scripts/plan_views.py assets/preflight/proposals.json
+python scripts/section_hlr.py scripts/gbmech/sample/spindle.step --origin 0 0 0 --normal 0 -1 0 --right 1 0 0 --out section.json
+```
+
+第一条命令比较两份给定方案。`crowded` 有四项问题，`aligned` 通过清单检查。第二条命令分开输出截交、可见边和隐藏边。可跟着[原理教程](https://github.com/TKSBG/DimSift/blob/main/docs/view-planning.md)试改详图倍率。最终纸面效果还要看实际字体、引线和打印结果。
+
+### 2　用设计要求把轴套尺寸连起来
 
 ```sh
 python assets/shaft/make_step.py out/guide.step
 python scripts/draw.py shaft out/guide.step --intent assets/shaft/intent.json --out out/guide
-python scripts/draw.py part out/guide.step --out out/projection
 ```
 
-[轴套模式](docs/shaft.md)支持 1～8 段同轴圆柱和可选等径通孔。`part` 模式为其他单件生成未标尺寸的投影草案。倒角、圆角、偏孔等复杂特征和功能公差须独立设计。自动结果供复核，不可直接投产。
+[导向套 GA-01](https://tksbg.github.io/GB-Mechanical-Skills/sleeve/review.html)有 5 段外圆和一个直通孔。程序把两端和各台肩按轴向编为 6 个站点。[意图文件](examples/shaft/intent.json)里的 5 条独立长度必须连通所有站点而且没有闭环。加上 5 个外径与 1 个内径，得到 **11 个可编辑尺寸**。
 
-## 先看一根空心阶梯轴
+- L04 从右端量 38 mm 到槽右壁，L05 从右壁量 6 mm 到左壁。在输入副本中删掉 L04，槽宽还在，槽位无法唯一确定，程序拒绝这份尺寸方案。
+- 沿站点间唯一路径合并带方向的偏差，另一段长度为 `176 − 38 − 30 − 38 − 6 = 64 mm`，独立极限为 63.72～64.28 mm。换版后看 `projection.json` 的 `width_checks`。
+- [轴套模式](docs/shaft.md)支持 1～8 段完整同轴外圆、直肩、矩形环槽、实心或等径通孔，模型轴向可为 ±X、±Y、±Z。空心件取纵剖，实心轴取外观主视。偏孔、锥面、圆角、倒角和阶梯内孔需另做表达设计，保留真实结构再走 `part` 或专业 CAD 路径。
 
-[旋转三维模型](https://tksbg.github.io/DimSift/?lang=zh#spindle/model) → [中望机械版 A3 原图](examples/spindle/after.pdf) → [从 STEP 重建的 DXF](https://tksbg.github.io/GB-Mechanical-Skills/case/drawing.dxf) → [六道工序状态](https://tksbg.github.io/GB-Mechanical-Skills/case/stages.svg) → [工艺与首检卡](https://tksbg.github.io/GB-Mechanical-Skills/case/process.html)
+### 3　回读图元，核对标注指向了谁
 
-| 追踪什么 | 去哪里看 | 复核结果 |
-|---|---|---|
-| 槽在哪里 | [C05](https://tksbg.github.io/GB-Mechanical-Skills/case/index.html#C05) 和 [C06](https://tksbg.github.io/GB-Mechanical-Skills/case/index.html#C06) | 右端面到右壁 35±0.05，槽宽 7±0.05。右端为零、向右为正时两壁为 −42、−35 mm |
-| 右台阶有多长 | [改动公差试算](https://tksbg.github.io/DimSift/tolerance.html?lang=zh#spindle) | 206 − 86 − 24 − 7 − 35 = 54 mm。独立取限为 53.70～54.30 mm |
-| 槽何时形成 | [工序路线](https://tksbg.github.io/GB-Mechanical-Skills/case/operations.csv) | OP30 留实体，OP40 从右端定位开槽，OP50 独立复检 |
-| 通用粗糙度如何核验 | [C14](https://tksbg.github.io/GB-Mechanical-Skills/case/index.html#C14) | 展开为 11 个表面。整件 20 项要求对应 30 个首检记录位，实测留空 |
+[DXF 回读器](gbmech/dxf_review.py)重开文件，检查定义点、尺寸方向、比例因子 `DIMLFAC`、文字替代和最终显示块。只检查文字会漏掉指向错误，只量距离也会漏掉文字被手改。要求清单必须独立于待测图，否则已删的尺寸很容易从检查范围里一起消失。
 
-[独立读图与限制](docs/review.md) · [投影方法](docs/projection.md) · [工艺路线推断](docs/routes.md) · [卡片输入与审查](docs/process.md)
+<details>
+<summary><b>动手试错</b>　把 C05 的两条尺寸界线都向左移 1 mm，数字还能保持 35 吗？</summary>
 
-## 一次跑完整案例
+先运行上面的 `demo`。把下列程序保存成 `shift.py`，放在总技能目录中。它只向新文件写入改动。
 
-使用 Python 3.12 虚拟环境，在源码根目录执行。安装几何依赖后可离线运行。
+```python
+from pathlib import Path
+import json
+import ezdxf
+
+root = Path("out/spindle")
+index = json.loads((root / "projection.json").read_text(encoding="utf-8"))
+doc = ezdxf.readfile(root / "drawing.dxf")
+dim = doc.entitydb[index["annotation_handles"]["C05"][0]]
+dim.dxf.defpoint2 = (239, 180)
+dim.dxf.defpoint3 = (274, 180)
+print(dim.get_measurement())
+target = Path("out/shifted.dxf")
+if target.exists():
+    raise FileExistsError(target)
+doc.saveas(target)
+```
 
 ```sh
-python -m pip install ".[drawing]"
-python -m gbmech demo --out out/spindle
+python shift.py
+python scripts/draw.py audit-dxf out/shifted.dxf --projection out/spindle/projection.json --out out/recheck
 ```
 
-打开 `out/spindle/index.html`。程序读取[真实 STEP](examples/spindle/spindle.step)并计算剖切和消隐，生成带 13 个可编辑尺寸的 DXF、SVG 和几何证据。依据[受控教学输入](examples/spindle/workshop.json)与[显式工艺计划](examples/spindle/plan.json)生成工序图、卡片、坐标、余量表和首检记录。最后核对 20 个特性编号的图元句柄、工序归属和检验覆盖。换输出目录可保留旧版结果。
+纸面 X 起点从 240、275 换成 239、274，量取值仍为 35.0。第二条命令预期返回 1。打开 `out/recheck/dxf-review.html` 搜索 C05，可见 `origins` 差异。另有[删定位、改显示块、删中心线等测试](tests/test_dxf_review.py)。
 
-**换自己的零件**　运行 `python -m gbmech part part.step --out out/new-part`。单实体先出未标注视图与候选工艺。程序按圆柱面轴线和包络区分轴套、带偏置孔的回转件、多孔板和须人工分解的零件。看过功能要求和工艺条件后，按[计划字段](docs/process.md)组织独立输入，再用 `python -m gbmech process plan.json --out out/cards` 出表。示例专用标注和六阶段示意有几何限制。不要套用示例的材料、尺寸或公差。
+</details>
 
-**中望机械版**　原图供对照。自动重建的 DXF 使用通用图元，曲线可能离散化。原生 DWG 标注须在相应 CAD 环境建立、回读并打印复核。可另用[中望只读 MCP](https://github.com/TKSBG/zwcad-mechanical-mcp) 和 [DimSift](https://github.com/TKSBG/DimSift) 查 DXF 与 PDF。
+**几何公差。** 先辨认被控面、轴线或中心平面，再查引线落点、指向、基准次序、直径符号和公差带。DS-002 的通孔圆柱度为 0.01，旁边的 A 单独标识基准。两个轴颈的径向圆跳动才引用 A。公差数值不变时，改变所指对象或将共同带拆开，检验结论都可能不同。[查看实测点算例与算法](docs/tolerance-walkthrough.md)
+
+**表面结构。** 右轴颈的 `Ra 1.6` 左移 12 mm、下移 3 mm 后，尖端依然贴着一条粗实线，却指到了槽底。新加的[符号复验程序](docs/surface-review.md)会计算目标轮廓、文字相对长斜线和横线的位置，并单查 C14 通用要求的括号与占位。它只识别本案例的 SVG 排版。从**源码仓库根目录**运行下面两行可复验六项故意改错，脚本不改原图。
+
+```sh
+python skills/mechanical-engineering-drawing/scripts/draw.py demo --out work/spindle
+python examples/surface_review.py work/spindle/drawing.svg --challenge
+```
+
+**打印图与第三方读图。** [DimSift](https://github.com/TKSBG/DimSift)先找文字与矢量线条可能重叠的区域，再通过局部渲染比较墨迹，区分压到数字和穿过字间空隙。实际 A/B 教学轴从 4 处干涉候选变为 0 处。另给独立读者一份核过隐藏提示的打印图，封存其读数后再看模型。清晰、可解、符合设计意图分别记录。
+
+### 4　为什么接上中望 MCP，仍然可能调用不了机械二级命令？
+
+MCP 客户端只能调用服务已经公开的工具。中望机械版的菜单命令、对象接口和 MCP 的工具名处在不同层。核过的一版通用连接器能管理部分图框、公差框和表面符号，但没有逐一提供局部详图、剖切线和波浪线的专用工具。具体覆盖取决于版本、模块和接口参数。
+
+| 任务 | 中望机械版 2025 中文环境的命令线索 | 需要拿回来的证据 |
+|---|---|---|
+| 剖切与局部放大 | `ZWMSECTIONLINE`、`ZWMDETAIL` | 实际端点、视向、字母、取区边界和详图关联。曾遇到符号和标签已生成，自动捕捉却带偏剖切线 |
+| 圆角与引线 | `ZWMRADIUSDIM`、`ZWMNOTE` | 选中的弧、圆心、真实半径和引线折点。单独的 R 文字无法证明关联正确 |
+| 几何公差、基准、粗糙度 | `ZWMFCFRAME`、`ZWMDATUMID`、`ZWMSURFSYM` | 对象类型、框格字段、参数位置、箭头和受控要素 |
+| 中心线与波浪断裂 | `ZWMCENTERLINE`、`ZWMWAVILNESSLINE` | 轴线、图层、伸出量、收口和保留轮廓 |
+
+一次水平尺寸调用已经发出，CAD 还在等尺寸线位置。继续发送下一条指令会有被当作答案的风险。实际适配时要跟踪目标文档、当前命令、下一条提示、模态窗口和对象变化，保存重开再查关联。[看完整调用过程与历史证据](https://github.com/TKSBG/zwcad-mechanical-mcp/blob/main/docs/native-commands.md)
+
+同一教学轴有两种交付物。[中望机械版原图 B](examples/spindle/after.pdf)对应的历史 DXF 回读到 10 个尺寸实体、4 个原生表面符号和 3 个公差框。[公开 Skill 重建图](https://tksbg.github.io/GB-Mechanical-Skills/workbench/drawing.dxf)采用 13 个可编辑尺寸及通用图元，数量差异来自表达方式。总 Skill 独立运行，未打包本机中望写图扩展。另一个公开的 [ZWCAD Mechanical MCP](https://github.com/TKSBG/zwcad-mechanical-mcp) 提供只读复核。
+
+### 5　从公差设计到工序、首检
+
+回到总技能目录，按需要单独运行下面的模块。计算示例与表格复核只需要 Python 标准库。
+
+| 要回答的问题 | 模块怎样做 | 证据与入口 |
+|---|---|---|
+| 公差该收紧在哪一项？ | 带符号的极限叠加、受约束反例、多链分配、离散成本方案比较。孔轴筛选从用户提供的实际极限尺寸开始 | [19 个算例](skills/mechanical-engineering-drawing/references/calculations.md)，含装配位姿、已有仿真响应差分、过程能力与测量区间 |
+| 选车削还是多面装夹？ | 按外圆轴线、整周内圆柱、包络和偏置孔区分回转件、带偏置孔回转件、多孔板和复杂件 | [路线建议](docs/routes.md)。材料、毛坯、热处理、夹紧与试切能力需另确认 |
+| 翻面后坐标有没有镜像？ | 验证坐标轴的正交性、旋转矩阵行列式和四个不共面见证点。以工序尺寸极限扣除偏心和基准转移损失 | [装夹和余量](skills/mechanical-engineering-drawing/references/methods/machining-review.md)。坐标表不含机床运动指令 |
+| 怎样保证工艺卡还对应这版图？ | 核对 STEP、PDF、要求清单的文件摘要，再查工序归属、前置基准、换装坐标、余量与终检覆盖 | [工艺计划字段](docs/process.md) · [输入样例](examples/spindle/plan.json) |
+| 实测表是否可信？ | 对照同版报告核对固定列、工件号、仪器与记录。按输入证据区分待测、区间在内、在外或不确定 | [圈号覆盖](docs/balloons.md) · [实测表规则](docs/first-article.md) |
+
+```sh
+python scripts/draw.py calc assets/advanced/tolerance_optimizer.json
+python scripts/draw.py calc assets/tolerance/parallelism.json
+python scripts/allowance.py assets/preflight/allowance-pass.csv
+python scripts/setup.py assets/preflight/setup.json
+python scripts/draw.py process scripts/gbmech/sample/plan.json --out out/cards
+python scripts/draw.py prepare out/cards/process-review.json --out out/form
+python scripts/draw.py check out/cards/process-review.json out/form/first-article.csv --out out/blank
+```
+
+最后一行有意交回空表，预期返回 1，`pending` 为 30。实测时填副本，保留固定列与原始读数。新件要提供自己的工艺计划、检验点和测量条件。六工序简图和圈号位置受案例约束，不能直接移植。
 
 ## 总技能与 13 个独立专题
 
@@ -83,9 +205,13 @@ python -m gbmech demo --out out/spindle
 | [首件检验与判定](skills/gb-first-article/SKILL.md) | 把两端圆跳动和孔圆柱度拆成首件检查项，标明基准和测点。 | [ZIP](https://tksbg.github.io/GB-Mechanical-Skills/files/gb-first-article.zip) |
 | [无上下文独立读图](skills/gb-blind-read/SKILL.md) | 只给审图人打印图，先锁定读数，再与设计意图做差异清单。 | [ZIP](https://tksbg.github.io/GB-Mechanical-Skills/files/gb-blind-read.zip) |
 
-## 在网页、终端或 MCP 查资料
+## 国标和设计手册怎样参与出图
 
 [全部题录与来源](catalog/README.md)按 15 个专题组织。**2026-12-23 快照**含 146 项 GB/T、7 项 JB/T 和 4 种手册的 12 个分卷或单册。标准中 144 项现行、6 项待实施、3 项已废止。保存旧版是为了复核历史图样。查阅指引和工作方法为原创，未收录付费手册表格或标准全文。具体条款与取值须回到适用版本。
+
+例如审一处表面要求，要分别核对[表示法](https://std.samr.gov.cn/gb/search/gbDetailed?id=d4TgI8ZvHQA%3D&mode=p)、参数定义、测量条件和图样采用日期。遇到新版先看实施日与适用范围。查手册时记录书名、主编、版次、分卷、表号和适用条件。不要把手册推荐值直接写成图样验收限值。
+
+从源码仓库根目录执行，独立包中将 `python -m gbmech search` 换成 `python scripts/draw.py search`。
 
 ```sh
 python -m gbmech search "GB/T 1182" --kind standard
@@ -96,9 +222,11 @@ python -m gbmech search 定位 --kind skill --json
 
 离线搜索无需安装第三方库。多词以空格分隔，所有词都要匹配。`--date` 只给时间提示。日期越过快照时重新打开官方详情核验。例见[表面结构专题](skills/gb-surface-texture/SKILL.md)。
 
+**仓库工具与总 Skill 有两个入口。** 上面的 `scripts/draw.py` 在独立技能目录使用。以下命令从源码仓库根目录执行。`python -m gbmech demo --out out/basic` 运行基础投影与工序追溯，打开 `index.html`。需要圈号、PDF 检查和 `review.html` 时请运行总技能的 `demo`。
+
 选装 `python -m pip install ".[mcp]"`，将 MCP 客户端命令设为环境内的 Python，参数为 `["-m","gbmech.mcp"]`。只读工具 `gb_lookup` 支持 `{"query":"粗糙度","kind":"standard"}`，`gb_topic` 支持 `{"skill_id":"gb-step-projection"}`。两者均使用本地数据，不读取 CAD 会话。
 
-## 复验
+## 开发与复验
 
 ```sh
 python -m unittest discover -s tests -v
@@ -108,5 +236,7 @@ python tools/build_site.py site
 ```
 
 测试按环境跳过未安装的可选依赖。网站构建需要完整出图依赖，目标目录须为新目录。更新题录后运行 `python tools/index_skills.py`，再执行 `python tools/sync_master.py` 刷新独立包。欢迎用合成模型和可核验的官方链接补充案例。勿上传涉密图样。
+
+[DimSift 图面审查](https://github.com/TKSBG/DimSift) · [中望机械版 DXF 回读](https://github.com/TKSBG/zwcad-mechanical-mcp) · [EngGate 管理 Windows MCP 后端](https://github.com/TKSBG/EngGate)
 
 [Apache-2.0](LICENSE) · [示例来源](NOTICE) · 独立开源项目。教学资料不得用于生产放行。

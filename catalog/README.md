@@ -1,10 +1,21 @@
-# 从三维定义到首件检验 · 国标、行标与手册索引
+# 机械设计、制图与工艺资料库 · GB/T、JB/T 与手册索引
 
 [返回项目](../README.md) · [机器可读数据](sources.json)
 
 **2026 年 12 月 23 日核对。** 本页收录 146 项推荐性国家标准（GB/T）、7 项推荐性机械行业标准（JB/T）和 4 种手册的 12 个分卷或单册。153 项标准中，144 项现行、6 项即将实施、3 项已废止。各链接指向标准主管机构题录或出版社书目。按 Ctrl+F 搜索标准号、作者、图面问题或加工关键词。
 
 This dated index lists official metadata and original review prompts. Use the edition required by the contract and check the live record before release. A handbook entry identifies a book or volume. No licensed tables, full standards or textbook chapters are redistributed.
+
+## 从图上的疑问查到依据
+
+| 图上遇到的情况 | 先查什么 | 对应的复核方法 |
+|---|---|---|
+| 局部放大占满纸面，剖视仍缺一条孔底线 | [图纸布置](#图纸布置)、[视图与剖切](#视图与剖切) | [比较带标注的视图包络与保留体投影](https://github.com/TKSBG/DimSift/blob/main/docs/view-planning.md) |
+| 一条引线碰到轮廓，却指向了相邻面 | [几何公差](#几何公差)、[表面结构](#表面结构) | [找出符号的实际目标面](../docs/surface-review.md) |
+| 两个支承面单独检查合格，装配仍有问题 | [尺寸与配合](#尺寸与配合)、[测量与验收](#测量与验收) | [独立与共同公差带计算](../docs/tolerance-walkthrough.md) |
+| 槽宽齐全，却没有定位和复测依据 | [工艺规划](#工艺规划)、[工艺与检验手册](#工艺与检验手册) | [从槽两壁的坐标追到首件记录](../docs/process.md) |
+
+[网页按关键词筛选](https://tksbg.github.io/GB-Mechanical-Skills/) · [复现六个审图实验](https://tksbg.github.io/GB-Mechanical-Skills/lab.html)
 
 ## 怎么查
 

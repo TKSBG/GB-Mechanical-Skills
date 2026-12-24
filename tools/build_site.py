@@ -67,6 +67,7 @@ def build(site):
         "__CATALOG_JSON__", json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
     )
     (site / "index.html").write_text(html, encoding="utf8", newline="\n")
+    (site / "lab.html").write_bytes((ROOT / "web/lab.html").read_bytes())
     (site / ".nojekyll").touch()
     generate(site / "case")
     master = ROOT / "skills" / "mechanical-engineering-drawing"
