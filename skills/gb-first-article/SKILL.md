@@ -5,6 +5,8 @@ description: "从图样特征到首件记录逐项追溯，设计量具、测点
 
 # 首件检验与判定
 
+作者与维护者 [TKSBG](https://github.com/TKSBG) · [GB Mechanical Skills](https://github.com/TKSBG/GB-Mechanical-Skills/tree/main/skills/gb-first-article)
+
 ## 一项要求可能需要多条记录
 从产品定义列出直接尺寸、个别与通用表面要求、形位、材料与技术要求。把组合注法展开至每个实例。用同一特性编号关联图纸、工序、测量和记录。缺测量值时保存空白，零值必须来自真实读数。
 

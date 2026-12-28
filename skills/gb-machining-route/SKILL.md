@@ -5,6 +5,8 @@ description: "规划车铣磨、制孔、线切割、热处理和光整顺序，
 
 # 毛坯与加工路线
 
+作者与维护者 [TKSBG](https://github.com/TKSBG) · [GB Mechanical Skills](https://github.com/TKSBG/GB-Mechanical-Skills/tree/main/skills/gb-machining-route)
+
 ## 比较路线
 先问哪些面是功能面、尺寸链中的连接面和最终检测基准。按材料形态、批量、交货状态和可用设备比较路线，保留变形风险、基准传递次数、刀具净空、检测可达性和待试切条件。
 - 轴套检验内孔与外圆的功能关系。若以内孔定轴，比较先制孔再定位精车与预留精整后复找正。核查通孔偏斜、内胀夹具、薄壁回弹及槽后支承。

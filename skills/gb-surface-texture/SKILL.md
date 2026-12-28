@@ -5,6 +5,8 @@ description: "在出图和检验之间核对 Ra 等表面结构参数、图形�
 
 # 粗糙度与表面结构
 
+作者与维护者 [TKSBG](https://github.com/TKSBG) · [GB Mechanical Skills](https://github.com/TKSBG/GB-Mechanical-Skills/tree/main/skills/gb-surface-texture)
+
 ## 从工件表面出发
 按功能列出密封面、支承面、孔口、槽底和过渡面。把不同要求分配给具体表面，检查总体简化表示是否留下未覆盖或重复定义。通用符号可以放在标题栏附近方便查读，具体排版按采用版本与图框规范确定。项目偏好的右下角布局单列。例外表面的指示要明确。
 

@@ -1,5 +1,7 @@
 # 尺寸漏标与定位
 
+作者与维护者 [TKSBG](https://github.com/TKSBG) · [GB Mechanical Skills](https://github.com/TKSBG/GB-Mechanical-Skills/tree/main/skills/gb-dimension-audit)
+
 ## 先建独立清单
 不看图上标了几个数字，先从实体与装配定义提取每一处槽、孔、台阶和配合面。表格每行记录 ID、视图、大小、数量、位置起点、方向、终止、工艺过渡、来源、控制或参考性质。阵列须能恢复间距、总数和有功能要求的相位。
 

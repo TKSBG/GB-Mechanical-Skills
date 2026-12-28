@@ -1,5 +1,7 @@
 # 无上下文独立读图
 
+作者与维护者 [TKSBG](https://github.com/TKSBG) · [GB Mechanical Skills](https://github.com/TKSBG/GB-Mechanical-Skills/tree/main/skills/gb-blind-read)
+
 ## 隔离信息
 主审固定待审打印件的版次和摘要。在同一数据授权范围内，为独立读者另开无历史的会话。只交中性命名的可读 PDF 和下列任务。文件名、附带说明、答案和检查程序都不能泄露预期错误。避免在原件上涂改。没有独立会话时将结果标记为自审。
 

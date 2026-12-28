@@ -1,5 +1,7 @@
 # 工件坐标与换装
 
+作者与维护者 [TKSBG](https://github.com/TKSBG) · [GB Mechanical Skills](https://github.com/TKSBG/GB-Mechanical-Skills/tree/main/skills/gb-shop-coordinates)
+
 ## 记录坐标含义
 每套坐标给出工序、工件原点、坐标正向、右手性、单位、直径或半径模式、定位来源和版次。区分图纸纸面坐标、工件名义坐标、局部测量起点和机床补偿。坐标表不能覆盖图上独立的功能尺寸及公差。
 

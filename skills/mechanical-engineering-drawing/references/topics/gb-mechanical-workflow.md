@@ -1,5 +1,7 @@
 # 从三维模型到首件
 
+作者与维护者 [TKSBG](https://github.com/TKSBG) · [GB Mechanical Skills](https://github.com/TKSBG/GB-Mechanical-Skills/tree/main/skills/gb-mechanical-workflow)
+
 ## 先认清输入
 把图号、版次、单位、材料状态、模型摘要、投影法和发图日期写入工作记录。比较模型与图样，几何或基准冲突时保留两边证据。没有配合件、性能指标或检测条件的地方列成待确认项。给每条要求标记来源，如模型几何、图样、合同、计算或拟议工艺。
 

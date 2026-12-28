@@ -5,6 +5,8 @@ description: "从功能间隙和接触关系制定配合、基准、尺寸链和
 
 # 尺寸与几何公差设计
 
+作者与维护者 [TKSBG](https://github.com/TKSBG) · [GB Mechanical Skills](https://github.com/TKSBG/GB-Mechanical-Skills/tree/main/skills/gb-gps-tolerance)
+
 ## 功能预算
 列装配失效模式、最小间隙或最大过盈、工作温度、受载变形和允许误差。孔减轴的最小直径间隙取孔下限减轴上限。换算成单侧预算再扣同向径向损失，避免重复除二。对共享尺寸先合并带符号系数。没有功能限值时报告范围与最坏组合，不给合格结论。
 

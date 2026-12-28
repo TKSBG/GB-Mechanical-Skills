@@ -1,5 +1,7 @@
 # 机械工程图 Skill · 从 STEP 到加工与首检
 
+作者与维护者 [TKSBG](https://github.com/TKSBG) · [项目主页](https://github.com/TKSBG/GB-Mechanical-Skills) · [引用](CITATION.cff) · [项目来源](AUTHORS.md)
+
 **153 项标准**（146 项 GB/T 国标、7 项 JB/T 机械行标） · **4 种手册**（12 卷/册） · [15 个主题，165 条题录与查阅指引](catalog/README.md)
 
 GB Mechanical Skills 让 AI 从 STEP 实体生成剖视图，按设计要求标注轴套，回读 DXF、检查打印图，再把图上的尺寸与加工工序和首检记录逐项对应。**一个总 Skill 即可在本地运行，无需启动 CAD 或 MCP。**
@@ -13,7 +15,7 @@ GB Mechanical Skills 让 AI 从 STEP 实体生成剖视图，按设计要求标�
 
 [![DS-002 空心阶梯轴的三维模型与 STEP 重建图。青色尺寸分别控制环槽位置和宽度。](docs/spindle-step-to-drawing.png)](https://tksbg.github.io/GB-Mechanical-Skills/case/index.html#C05)
 
-[旋转三维模型](https://tksbg.github.io/DimSift/?lang=zh#spindle/model) → [点选剖视图上的尺寸](https://tksbg.github.io/GB-Mechanical-Skills/case/index.html#C05) → [下载可编辑 DXF](https://tksbg.github.io/GB-Mechanical-Skills/workbench/drawing.dxf) → [查看 A3 成图](https://tksbg.github.io/GB-Mechanical-Skills/workbench/drawing.pdf) → [打开 11 页工艺与检验卡](https://github.com/TKSBG/GB-Mechanical-Skills/releases/download/v0.2.0/DS-002-process-and-inspection.pdf)
+[旋转三维模型](https://tksbg.github.io/DimSift/?lang=zh#spindle/model) → [点选剖视图上的尺寸](https://tksbg.github.io/GB-Mechanical-Skills/case/index.html#C05) → [下载可编辑 DXF](https://tksbg.github.io/GB-Mechanical-Skills/workbench/drawing.dxf) → [查看 A3 成图](https://tksbg.github.io/GB-Mechanical-Skills/workbench/drawing.pdf) → [打开 11 页工艺与检验卡](https://github.com/TKSBG/GB-Mechanical-Skills/releases/latest/download/DS-002-process-and-inspection.pdf)
 
 [查看教学件 DS-002/B 的完整图纸与报告](https://tksbg.github.io/GB-Mechanical-Skills/workbench/review.html)。左侧为 [DimSift 的模型预览](https://github.com/TKSBG/DimSift/tree/main/examples/spindle)，右侧为脚本生成的剖视与端视摘录。教学件同时提供了模型、已知设计要求和工艺方案。**换自己的模型**，可以先做投影，再按支持范围补入设计要求。[带槽导向套 GA-01](https://tksbg.github.io/GB-Mechanical-Skills/sleeve/review.html) 展示了这一步。
 

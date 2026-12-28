@@ -5,6 +5,8 @@ description: "按零件功能定位机械设计、加工、检验手册的分卷
 
 # 设计与工艺手册查用
 
+作者与维护者 [TKSBG](https://github.com/TKSBG) · [GB Mechanical Skills](https://github.com/TKSBG/GB-Mechanical-Skills/tree/main/skills/gb-handbook-guide)
+
 ## 先定问题再定卷
 在安装包内用 `python scripts/search.py --kind handbook` 获取随包书目、版次和出版社入口。按主编、出版社、书名、卷次、ISBN 对照。不同书系独立判断版本。
 

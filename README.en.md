@@ -1,5 +1,7 @@
 # GB Mechanical Skills · STEP to drawings, process plans and inspection
 
+Created and maintained by [TKSBG](https://github.com/TKSBG) · [Repository](https://github.com/TKSBG/GB-Mechanical-Skills) · [Citation](CITATION.cff) · [Credits](AUTHORS.md)
+
 **153 standards** (146 GB/T national standards and 7 JB/T machinery industry standards) · **4 handbooks** (12 volumes)
 
 [Browse 165 reference records across 15 topics](catalog/README.md). The catalog includes review guidance and links to official records and publishers. Full texts and proprietary tables are excluded.

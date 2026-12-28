@@ -5,6 +5,8 @@ description: "按标准号、中文关键词、发布日期与实施日查询机
 
 # 国标版本检索
 
+作者与维护者 [TKSBG](https://github.com/TKSBG) · [GB Mechanical Skills](https://github.com/TKSBG/GB-Mechanical-Skills/tree/main/skills/gb-reference-search)
+
 ## 查什么
 从任务拆出检索词。标注粗糙度要同时查表示法、参数定义和评定方法。夹具定位符号和工艺流程符号分两组。先按编号族找候选，再核对名称、范围与对象。合同指定版本须单列。
 

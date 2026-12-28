@@ -1,5 +1,7 @@
 # 中望机械版标注回读
 
+作者与维护者 [TKSBG](https://github.com/TKSBG) · [GB Mechanical Skills](https://github.com/TKSBG/GB-Mechanical-Skills/tree/main/skills/gb-zwcad-review)
+
 ## 先认环境
 记录 CAD 版本、机械模块、图框、单位、比例和目标副本。查询安装版命令表。下表是 2025 中文机械版查找线索，跨版本先核对可用性和提示。不要执行未核实的宏。
 

@@ -68,6 +68,8 @@ def build(site):
     )
     (site / "index.html").write_text(html, encoding="utf8", newline="\n")
     (site / "lab.html").write_bytes((ROOT / "web/lab.html").read_bytes())
+    for name in ("LICENSE", "NOTICE", "AUTHORS.md", "CITATION.cff"):
+        (site / name).write_bytes((ROOT / name).read_bytes())
     (site / ".nojekyll").touch()
     generate(site / "case")
     master = ROOT / "skills" / "mechanical-engineering-drawing"

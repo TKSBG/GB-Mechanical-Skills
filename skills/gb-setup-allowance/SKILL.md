@@ -5,6 +5,8 @@ description: "校核装夹接触、转序裕量、毛坯偏心、热处理变形
 
 # 装夹与工序余量
 
+作者与维护者 [TKSBG](https://github.com/TKSBG) · [GB Mechanical Skills](https://github.com/TKSBG/GB-Mechanical-Skills/tree/main/skills/gb-setup-allowance)
+
 ## 先核定位
 给每个支承标出接触点、法向、约束的自由度和靠紧力。检查基准何时形成，后续会否切掉。核对夹紧变形、刀具退让、排屑和卸夹后的复测。工序图上的定位夹紧符号按适用版本查证。
 

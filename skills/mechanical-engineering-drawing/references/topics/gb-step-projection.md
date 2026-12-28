@@ -1,5 +1,7 @@
 # STEP 投影和剖切
 
+作者与维护者 [TKSBG](https://github.com/TKSBG) · [GB Mechanical Skills](https://github.com/TKSBG/GB-Mechanical-Skills/tree/main/skills/gb-step-projection)
+
 ## 从几何决定视图
 先量模型三个跨度、主轴方向与孔向。轴套比较外观加端视、轴向全剖加端视两案。板件先从加工面观察孔槽分布。写明去掉某一视图会丢失的特征。检查投影法，第一角的左视通常布置在主视右边，异位视图单独索引。
 

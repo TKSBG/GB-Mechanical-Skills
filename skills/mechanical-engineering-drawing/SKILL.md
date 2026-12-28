@@ -5,6 +5,8 @@ description: "机械设计工程图总入口。用于 STEP/STP 实体投影、�
 
 # 机械设计工程图
 
+作者与维护者 [TKSBG](https://github.com/TKSBG) · [GB Mechanical Skills](https://github.com/TKSBG/GB-Mechanical-Skills/tree/main/skills/mechanical-engineering-drawing)
+
 从用户要求的交付物倒推工作范围。只查公差时直接做计算与来源核对。收到整套出图任务时，依次完成模型核验、表达设计、设计要求、图纸复核、工艺和首检。每一步保留证据，未核准处写出影响与补证方法。
 
 ## 开始工作
